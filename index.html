@@ -249,25 +249,72 @@
   .tools-modal { display: none; padding: 20px; background: var(--paper); }
   .tools-modal.open { display: block; }
   .tool-card { border-bottom: 1px solid var(--border-ink); padding: 8px 0; font-size: 0.9rem; }
+  .sketch-frame {
+    float: right;
+    width: 175px;
+    height: 195px;
+    margin: 0 0 12px 16px;
+    background: #eadbc0;
+    border: 2px solid #5c4d3f;
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.2), inset 0 0 18px rgba(92,77,63,0.25);
+    padding: 6px;
+    transform: rotate(1.2deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sketch-caption {
+    font-size: 0.68rem;
+    font-style: italic;
+    color: var(--ink-muted);
+    text-align: center;
+    border-top: 1px dashed var(--border-ink);
+    width: 100%;
+    padding-top: 3px;
+  }
+  .region-select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 6px;
+    border: 1px solid var(--border-ink);
+    border-radius: 4px;
+    background: var(--paper);
+    font-family: inherit;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  @media (max-width: 550px) {
+    .sketch-frame { float: none; margin: 0 auto 14px auto; }
+  }
+  .lang-switch { margin-left: auto; display: flex; gap: 4px; align-items: center; padding-bottom: 4px; }
+  .lang-btn { background: #332922; color: #d8c8b0; border: 1px solid #4a3b31; border-radius: 4px; padding: 5px 10px; cursor: pointer; font-family: inherit; font-size: 0.8rem; font-weight: bold; }
+  .lang-btn:hover { background: #4a3b31; }
+  .lang-btn.on { background: var(--paper); color: var(--ink); }
+  .untranslated { font-size: 0.78rem; font-style: italic; color: var(--ink-muted); margin-bottom: 10px; }
 </style>
 </head>
 <body>
 
 <div class="book-wrapper">
   <div class="top-tabs" id="categoryTabs">
-    <button class="tab-btn active" onclick="setCategory('ALL', this)">Alle (200)</button>
-    <button class="tab-btn" onclick="setCategory('Folklore', this)">Folklore</button>
-    <button class="tab-btn" onclick="setCategory('Yokai', this)">Yokai</button>
-    <button class="tab-btn" onclick="setCategory('Demonology', this)">Demonology</button>
-    <button class="tab-btn" onclick="setCategory('WorldFolklore', this)">World</button>
-    <button class="tab-btn" onclick="setCategory('ModernCryptid', this)">Cryptids</button>
-    <button class="tab-btn" onclick="setCategory('DutchFolklore', this)">Nederland & Veluwe</button>
+    <button class="tab-btn active" onclick="setCategory('ALL', this)" data-i18n="tab_ALL">Alle (200)</button>
+    <button class="tab-btn" onclick="setCategory('Folklore', this)" data-i18n="tab_Folklore">Folklore</button>
+    <button class="tab-btn" onclick="setCategory('Yokai', this)" data-i18n="tab_Yokai">Yokai</button>
+    <button class="tab-btn" onclick="setCategory('Demonology', this)" data-i18n="tab_Demonology">Demonology</button>
+    <button class="tab-btn" onclick="setCategory('WorldFolklore', this)" data-i18n="tab_WorldFolklore">World</button>
+    <button class="tab-btn" onclick="setCategory('ModernCryptid', this)" data-i18n="tab_ModernCryptid">Cryptids</button>
+    <button class="tab-btn" onclick="setCategory('DutchFolklore', this)" data-i18n="tab_DutchFolklore">Nederland & Veluwe</button>
     <button class="tab-btn secret-tab" id="secretTabBtn" onclick="toggleSecretArchive(this)">🔒 Geheim Archief</button>
-    <button class="tab-btn" onclick="toggleToolsGuide(this)">🧰 22 Tools Gids</button>
+    <button class="tab-btn" onclick="toggleToolsGuide(this)" data-i18n="tab_tools">🧰 22 Tools Gids</button>
+    <div class="lang-switch" role="group" aria-label="Taal / Language">
+      <button class="lang-btn" data-lang="nl" onclick="setLang('nl')">NL</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    </div>
   </div>
 
   <div id="toolsGuideView" class="tools-modal">
-    <h2 style="margin-top:0; color:var(--accent-red);">Real-World Ghost Hunting Uitrusting (22 Tools)</h2>
+    <h2 style="margin-top:0; color:var(--accent-red);" data-i18n="tools_title">Real-World Ghost Hunting Uitrusting (22 Tools)</h2>
     <div id="toolsListContainer"></div>
   </div>
 
@@ -275,18 +322,21 @@
     <div class="left-page">
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 class="section-title">1. Bewijs Filter (12 Tools)</h3>
+          <h3 class="section-title" data-i18n="sec_evidence">1. Bewijs Filter (12 Tools)</h3>
           <button class="small-btn" onclick="resetFilters()">Reset</button>
         </div>
-        <div style="font-size:0.75rem; color:var(--ink-muted); margin-bottom:6px;">
+        <div style="font-size:0.75rem; color:var(--ink-muted); margin-bottom:6px;" data-i18n="ev_hint">
           1x klik = Gevonden (✓) | 2x klik = Uitgesloten (✗)
         </div>
         <div class="evidence-grid" id="evidenceButtons"></div>
       </div>
 
-      <div>
-        <h3 class="section-title">2. Zoek op Naam / Regio</h3>
-        <input type="text" id="searchBox" class="search-input" placeholder="Bijv. Velp, Biljoen, Banshee..." oninput="renderList()">
+     <div>
+        <h3 class="section-title" data-i18n="sec_origin">2. Herkomst & Zoeken</h3>
+        <select id="regionSelect" class="region-select" onchange="renderList()">
+          <option value="ALL">🌍 Alle Regio's & Landen</option>
+        </select>
+        <input type="text" id="searchBox" class="search-input" data-i18n-ph="search_ph" placeholder="" oninput="renderList()">
       </div>
 
       <div style="flex:1; display:flex; flex-direction:column;">
@@ -337,6 +387,180 @@ const REAL_WORLD_TOOLS = [
 ["Zout & Poedergrafiet", "Maakt voetstappen op de vloer zichtbaar zodra een entiteit erdoorheen loopt."],
 ["Ouijabord (Vervloekt)", "Communicatiebord om direct vragen te stellen ten koste van mentale gezondheid."]
 ];
+// ===== i18n (NL / EN) =====
+const EVIDENCE_EN = {
+  EMF5: "EMF Level 5", SpiritBox: "Spirit Box", UVFingerprints: "UV Fingerprints", GhostOrb: "Ghost Orbs",
+  GhostWriting: "Ghost Writing", FreezingTemps: "Freezing Temps", DOTSProjector: "D.O.T.S. Projector",
+  SLSSkeleton: "SLS Camera Skeleton", REMPodAlert: "REM-Pod Field Break", EVPRecording: "EVP Voice Recording",
+  OvilusWord: "Ovilus Word Response", ThermalAnomaly: "FLIR Thermal Image"
+};
+const TOOLS_EN = [
+  ["K-II / Mel EMF Meter", "Measures sudden spikes in electromagnetic fields (EMF Level 5)."],
+  ["P-SB7 Spirit Box", "Rapidly scans radio frequencies for live voice responses."],
+  ["UV Flashlight / Bulb", "Reveals invisible handprints, claw marks and footprints."],
+  ["Full-Spectrum Video Camera", "Captures floating orbs of light (Ghost Orbs) in night vision."],
+  ["Automatic Writing Book", "Notebook in which entities write messages or symbols."],
+  ["Infrared Thermometer", "Detects ice-cold spots and freezing temperatures (< 0°C)."],
+  ["Laser Grid / D.O.T.S.", "Projects green laser dots that reveal a walking silhouette."],
+  ["SLS Camera (Skeleton Tracker)", "Uses infrared structured light to draw a human 'stick-figure' skeleton."],
+  ["REM-Pod (Static Field)", "Antenna-topped cylinder that beeps and lights up when its static field is disturbed."],
+  ["Digital EVP Voice Recorder", "Records inaudible whispers that can only be heard on playback."],
+  ["Ovilus V Word Generator", "Converts environmental data into spoken words from an internal word bank."],
+  ["FLIR Thermal Camera", "Shows ice-cold or glowing thermal silhouettes in total darkness."],
+  ["Parabolic Microphone", "Picks up faint paranormal sounds and whispers through walls."],
+  ["Motion Light Ball (Cat Ball)", "Glowing ball that flashes brightly at the slightest physical touch."],
+  ["Copper Dowsing Rods", "19th-century copper rods that cross toward the entity's room."],
+  ["Séance Bell (Dead Bell)", "Classic bell that rings when a ghost exerts physical energy."],
+  ["Victorian Spirit Trumpet", "Metal cone that amplifies faint whispers during a séance."],
+  ["Crucifix & Sage (Smudge)", "Protective items to block or slow an imminent hunt."],
+  ["Salt & Graphite Powder", "Makes footsteps visible on the floor when an entity walks through it."],
+  ["Ouija Board (Cursed)", "Communication board for asking direct questions at the cost of sanity."]
+];
+// value = zoekterm die tegen de (Nederlandse) brondata wordt gematcht; label NL; EN-label staat in REGION_EN
+const REGIONS = [
+    ["Velp", "🇳🇱 Velp & Kasteel Biljoen"],
+    ["Veluwe", "🇳🇱 Veluwe & Veluwezoom"],
+    ["Gelderland", "🇳🇱 Gelderland & Arnhem"],
+    ["Brabant", "🇳🇱 Noord-Brabant & Kempen"],
+    ["Limburg", "🇳🇱 Limburg"],
+    ["Drenthe", "🇳🇱 Drenthe"],
+    ["Friesland", "🇳🇱 Friesland & Wadden"],
+    ["Holland", "🇳🇱 Noord- & Zuid-Holland"],
+    ["Japan", "🇯🇵 Japan (Yokai & Yurei)"],
+    ["Ierse", "🇮🇪 Ierland"],
+    ["Schot", "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Schotland"],
+    ["Engel", "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Engeland & Wales"],
+    ["Duit", "🇩🇪 Duitsland & Alpen"],
+    ["Noor", "🇳🇴 Scandinavië & Noorwegen"],
+    ["Slavisch", "🌍 Oost-Europa & Slavisch"],
+    ["Amerika", "🇺🇸 Noord-Amerika & Cryptids"],
+    ["Ars Goetia", "🕯️ Ars Goetia & Demonologie"],
+    ["Azi", "🌏 Azië (China, India, Filipijnen, Maleisië)"],
+    ["Afrika", "🌍 Afrika & Caribisch Gebied"]
+];
+const REGION_EN = {
+  Velp: "Velp & Biljoen Castle", Veluwe: "Veluwe & Veluwezoom", Gelderland: "Gelderland & Arnhem",
+  Brabant: "North Brabant & Kempen", Limburg: "Limburg", Drenthe: "Drenthe", Friesland: "Friesland & Wadden Islands",
+  Holland: "North & South Holland", Japan: "Japan (Yokai & Yurei)", Ierse: "Ireland", Schot: "Scotland",
+  Engel: "England & Wales", Duit: "Germany & the Alps", Noor: "Scandinavia & Norway", Slavisch: "Eastern Europe & Slavic",
+  Amerika: "North America & Cryptids", "Ars Goetia": "Ars Goetia & Demonology",
+  Azi: "Asia (China, India, Philippines, Malaysia)", Afrika: "Africa & the Caribbean"
+};
+const CATEGORY_NAMES = {
+  nl: { Folklore: "Folklore", Yokai: "Yokai", Demonology: "Demonologie", WorldFolklore: "Wereldfolklore", ModernCryptid: "Moderne Cryptide", DutchFolklore: "Nederlandse Folklore" },
+  en: { Folklore: "Folklore", Yokai: "Yokai", Demonology: "Demonology", WorldFolklore: "World Folklore", ModernCryptid: "Modern Cryptid", DutchFolklore: "Dutch Folklore" }
+};
+const I18N = {
+  nl: {
+    doc_title: "OmniMind Paranormal Field Journal ({total} Entiteiten)",
+    tab_ALL: "Alle ({total})", tab_Folklore: "Folklore", tab_Yokai: "Yokai", tab_Demonology: "Demonology",
+    tab_WorldFolklore: "World", tab_ModernCryptid: "Cryptids", tab_DutchFolklore: "Nederland & Veluwe",
+    tab_tools: "🧰 {n} Tools Gids", secret: "🔒 Geheim Archief", secretOpen: "🔓 Geheim Archief (Open)",
+    tools_title: "Real-World Ghost Hunting Uitrusting ({n} Tools)",
+    sec_evidence: "1. Bewijs Filter ({ev} Tools)", ev_hint: "1x klik = Gevonden (✓) | 2x klik = Uitgesloten (✗)",
+    sec_origin: "2. Herkomst & Zoeken", region_all: "🌍 Alle Regio's & Landen", search_ph: "Zoek op naam, herkomst of folklore…",
+    matches: "Mogelijke Entiteiten ({n})", none_title: "Geen entiteiten gevonden", none_text: "Pas je bewijs-filters of zoekterm aan.",
+    page: "Pagina {id} / {total}", h_lore: "Oorsprong & Folklore", h_behavior: "Paranormaal Gedrag", h_strength: "Sterkte", h_weak: "Zwakke Plek & Tegenspel",
+    note_prefix: "Onderzoeksnotitie: ",
+    st_threshold: "Aanvalsdrempel", st_duration: "Hunt Duur / Smudge", st_speed: "Snelheid (Basis / Zicht)", st_activity: "Activiteit / Drain / Blink",
+    prev: "Vorige Pagina", next: "Volgende Pagina", dossier: "Dossier {i} van {n} in selectie",
+    sk_fig: "Veldschets", sk_199: "Archief #1543 — Anhemsedevil2", sk_200: "Logboek #99 — Neonbomber",
+    s1543_t: "Geheim Archief #1543: Het Duivelshuis",
+    s1543_c: "Wanneer alle deuren in het pand tegelijk sluiten en een rode gloed verschijnt, sta je oog in oog met de Schaduwvorst van Arnhem. Blijf in beweging en gebruik direct Smudge Sticks.",
+    s99_t: "Veldlogboek #99: Hoogspannings-Anomalie",
+    s99_c: "Deze entiteit voedt zich met batterijen en zaklampen. Schakel onmiddellijk ALLE elektronische apparatuur uit zodra de meters uitslaan!",
+    untranslated: ""
+  },
+  en: {
+    doc_title: "OmniMind Paranormal Field Journal ({total} Entities)",
+    tab_ALL: "All ({total})", tab_Folklore: "Folklore", tab_Yokai: "Yokai", tab_Demonology: "Demonology",
+    tab_WorldFolklore: "World", tab_ModernCryptid: "Cryptids", tab_DutchFolklore: "Netherlands & Veluwe",
+    tab_tools: "🧰 {n} Tools Guide", secret: "🔒 Secret Archive", secretOpen: "🔓 Secret Archive (Open)",
+    tools_title: "Real-World Ghost Hunting Equipment ({n} Tools)",
+    sec_evidence: "1. Evidence Filter ({ev} Tools)", ev_hint: "1 click = Found (✓) | 2 clicks = Excluded (✗)",
+    sec_origin: "2. Origin & Search", region_all: "🌍 All Regions & Countries", search_ph: "Search by name, origin or folklore…",
+    matches: "Possible Entities ({n})", none_title: "No entities found", none_text: "Adjust your evidence filters or search term.",
+    page: "Page {id} / {total}", h_lore: "Origin & Folklore", h_behavior: "Paranormal Behavior", h_strength: "Strength", h_weak: "Weakness & Counterplay",
+    note_prefix: "Research note: ",
+    st_threshold: "Attack Threshold", st_duration: "Hunt Duration / Smudge", st_speed: "Speed (Base / Line of Sight)", st_activity: "Activity / Drain / Blink",
+    prev: "Previous Page", next: "Next Page", dossier: "Dossier {i} of {n} in selection",
+    sk_fig: "Field sketch", sk_199: "Archive #1543 — Anhemsedevil2", sk_200: "Logbook #99 — Neonbomber",
+    s1543_t: "Secret Archive #1543: The Devil's House",
+    s1543_c: "When every door in the building slams shut at once and a red glow appears, you are face to face with the Shadow Lord of Arnhem. Keep moving and use Smudge Sticks immediately.",
+    s99_t: "Field Log #99: High-Voltage Anomaly",
+    s99_c: "This entity feeds on batteries and flashlights. Switch off ALL electronic equipment the moment the meters spike!",
+    untranslated: "English translation of this entry is not available yet — showing the Dutch original."
+  }
+};
+// English texts per entity: GHOSTS_EN[id] = { culture, lore, behavior, strength, weakness }
+// Missing fields / entries fall back to the Dutch original.
+const GHOSTS_EN = {};
+
+let lang = (navigator.language || 'nl').toLowerCase().startsWith('nl') ? 'nl' : 'en';
+try { const saved = localStorage.getItem('lang'); if (saved === 'nl' || saved === 'en') lang = saved; } catch (e) {}
+
+function t(key, vars) {
+  let str = (I18N[lang] && I18N[lang][key]) || I18N.nl[key] || key;
+  if (vars) for (const k in vars) str = str.split('{' + k + '}').join(vars[k]);
+  return str;
+}
+function tv() { return { total: GHOSTS.length, n: REAL_WORLD_TOOLS.length, ev: Object.keys(EVIDENCE_LABELS).length }; }
+function gt(g, field) { const e = lang === 'en' ? GHOSTS_EN[g.id] : null; return (e && e[field]) || g[field]; }
+function evLabel(k) { return (lang === 'en' && EVIDENCE_EN[k]) || EVIDENCE_LABELS[k] || k; }
+function catName(c) { return (CATEGORY_NAMES[lang] || {})[c] || c; }
+
+function renderTools() {
+  const box = document.getElementById('toolsListContainer');
+  box.innerHTML = '';
+  REAL_WORLD_TOOLS.forEach((tool, i) => {
+    const pair = (lang === 'en' && TOOLS_EN[i]) || tool;
+    const div = document.createElement('div');
+    div.className = 'tool-card';
+    div.innerHTML = '<strong>' + pair[0] + ':</strong> ' + pair[1];
+    box.appendChild(div);
+  });
+}
+
+function buildRegions() {
+  const sel = document.getElementById('regionSelect');
+  const cur = sel.value || 'ALL';
+  sel.innerHTML = '';
+  const all = document.createElement('option');
+  all.value = 'ALL'; all.textContent = t('region_all');
+  sel.appendChild(all);
+  REGIONS.forEach(([val, nlLabel]) => {
+    const opt = document.createElement('option');
+    opt.value = val;
+    opt.textContent = (lang === 'en' && REGION_EN[val]) ? nlLabel.split(' ')[0] + ' ' + REGION_EN[val] : nlLabel;
+    sel.appendChild(opt);
+  });
+  sel.value = cur;
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = t('doc_title', tv());
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n, tv()); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.getElementById('secretTabBtn').textContent = t(showSecrets ? 'secretOpen' : 'secret');
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  Object.keys(EVIDENCE_LABELS).forEach(k => {
+    const el = document.getElementById('evl_' + k);
+    if (el) el.textContent = evLabel(k);
+  });
+  renderTools();
+  buildRegions();
+  const keep = currentIndex;
+  renderList();
+  if (keep > 0 && keep < filteredList.length) selectPage(keep);
+}
+
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem('lang', l); } catch (e) {}
+  applyLang();
+}
+
 // 1-op-1 exact uit OmniGhostDatabase.cpp:
 // [ID, GhostName, Category, OriginCulture, RealWorldLore, BehaviorSummary, UniqueStrength, UniqueWeakness, [Ev1,Ev2,Ev3], PrimaryTrait, Threshold, Duration, BaseSpd, LoSSpd, ActMult, SanityDrain, BlinkInt, SmudgeSec, bIsUltraRareLegend]
 const RAW_GHOSTS = [
@@ -582,19 +806,19 @@ function assignUniqueLoreEvidence(list) {
 function getSecretNote(g) {
   if (g.name === "Anhemsedevil2") {
     return {
-      title: "Geheim Archief #1543: Het Duivelshuis",
-      content: "Wanneer alle deuren in het pand tegelijk sluiten en een rode gloed verschijnt, sta je oog in oog met de Schaduwvorst van Arnhem. Blijf in beweging en gebruik direct Smudge Sticks."
+      title: t("s1543_t"),
+      content: t("s1543_c")
     };
   }
   if (g.name === "Neonbomber") {
     return {
-      title: "Veldlogboek #99: Hoogspannings-Anomalie",
-      content: "Deze entiteit voedt zich met batterijen en zaklampen. Schakel onmiddellijk ALLE elektronische apparatuur uit zodra de meters uitslaan!"
+      title: t("s99_t"),
+      content: t("s99_c")
     };
   }
   return {
-    title: "Onderzoeksnotitie: " + g.name,
-    content: g.weakness
+    title: t("note_prefix") + g.name,
+    content: gt(g, "weakness")
   };
 }
 
@@ -619,20 +843,12 @@ function initUI() {
     const btn = document.createElement('button');
     btn.className = 'ev-btn';
     btn.id = 'ev_' + key;
-    btn.innerHTML = '<span>' + label + '</span><span id="st_' + key + '"></span>';
+    btn.innerHTML = '<span id="evl_' + key + '">' + evLabel(key) + '</span><span id="st_' + key + '"></span>';
     btn.onclick = () => cycleEvidence(key);
     evContainer.appendChild(btn);
   });
 
-  const toolsContainer = document.getElementById('toolsListContainer');
-  REAL_WORLD_TOOLS.forEach(([tName, tDesc]) => {
-    const div = document.createElement('div');
-    div.className = 'tool-card';
-    div.innerHTML = '<strong>' + tName + ':</strong> ' + tDesc;
-    toolsContainer.appendChild(div);
-  });
-
-  renderList();
+  applyLang();
 }
 
 function cycleEvidence(key) {
@@ -654,6 +870,7 @@ function resetFilters() {
     document.getElementById('st_' + k).textContent = '';
   });
   document.getElementById('searchBox').value = '';
+  document.getElementById('regionSelect').value = 'ALL';
   renderList();
 }
 
@@ -668,7 +885,7 @@ function setCategory(cat, btnEl) {
 
 function toggleSecretArchive(btnEl) {
   showSecrets = !showSecrets;
-  btnEl.textContent = showSecrets ? '🔓 Geheim Archief (Open)' : '🔒 Geheim Archief';
+  btnEl.textContent = t(showSecrets ? 'secretOpen' : 'secret');
   if (showSecrets) setCategory('ULTRA', btnEl);
   else setCategory('ALL', document.querySelector('.tab-btn'));
 }
@@ -684,6 +901,7 @@ function toggleToolsGuide(btnEl) {
 
 function renderList() {
   const query = document.getElementById('searchBox').value.toLowerCase().trim();
+  const selectedRegion = document.getElementById('regionSelect').value.toLowerCase();
   const incEv = Object.keys(evState).filter(k => evState[k] === 'inc');
   const excEv = Object.keys(evState).filter(k => evState[k] === 'exc');
 
@@ -691,13 +909,14 @@ function renderList() {
     if (g.ultraRare && !showSecrets && activeCategory !== 'ULTRA') return false;
     if (activeCategory === 'ULTRA' && !g.ultraRare) return false;
     if (activeCategory !== 'ALL' && activeCategory !== 'ULTRA' && g.category !== activeCategory) return false;
-    if (query && !g.name.toLowerCase().includes(query) && !g.culture.toLowerCase().includes(query) && !g.lore.toLowerCase().includes(query)) return false;
+	if (selectedRegion !== 'all' && !g.culture.toLowerCase().includes(selectedRegion) && !g.lore.toLowerCase().includes(selectedRegion)) return false;
+    if (query && !(g.name + ' ' + g.culture + ' ' + g.lore + ' ' + gt(g, 'culture') + ' ' + gt(g, 'lore')).toLowerCase().includes(query)) return false;
     for (const e of incEv) if (!g.evidence.includes(e)) return false;
     for (const e of excEv) if (g.evidence.includes(e)) return false;
     return true;
   });
 
-  document.getElementById('matchCountTitle').textContent = 'Mogelijke Entiteiten (' + filteredList.length + ')';
+  document.getElementById('matchCountTitle').textContent = t('matches', { n: filteredList.length });
   const listEl = document.getElementById('candidateList');
   listEl.innerHTML = '';
 
@@ -720,16 +939,172 @@ function selectPage(idx) {
   });
   renderPage();
 }
+// Elk onderdeel komt uit een woord in de beschrijving. Kop zit rond (70,45), grond op y=132.
+const P=d=>'<path d="'+d+'"/>', F=(d,c,o)=>'<path d="'+d+'" fill="'+(c||'currentColor')+'" stroke="none" opacity="'+(o||.85)+'"/>';
+const C=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'+(c?' fill="'+c+'" stroke="none"':'')+'/>';
+const K='currentColor', HEAD=C(70,45,13), eye=(c,r)=>C(65,44,r,c)+C(75,44,r,c);
+const SKETCH_PARTS={
+// lichamen
+robe:HEAD+P('M60,57 Q50,90 44,130 L57,123 L70,132 L83,123 L96,130 Q90,90 80,57'),
+dress:HEAD+P('M62,58 L58,80 L40,132 Q70,124 100,132 L82,80 L78,58 M58,80 H82'),
+man:HEAD+P('M70,58 V96 M56,66 H84 L90,94 M56,66 L50,94 M70,96 L58,132 M70,96 L82,132'),
+shadow:F('M70,31 C86,31 86,54 80,58 Q98,66 96,132 H44 Q42,66 60,58 C54,54 54,31 70,31Z'),
+hound:HEAD+P('M58,55 Q38,80 44,130 H58 L62,95 M82,55 Q102,80 96,130 H82 L78,95 M96,112 Q120,112 114,86'),
+crawl:HEAD+P('M60,56 Q70,78 108,72 Q124,76 122,92 M64,66 L40,92 L24,128 M82,74 L66,104 L56,128 M108,74 L98,100 L110,128'),
+bird:HEAD+P('M60,56 Q46,90 70,112 Q94,90 80,56 M62,110 L58,130 L50,134 M78,110 L82,130 L90,134'),
+spider:HEAD+C(70,86,22)+P('M52,76 L28,56 L16,84 M50,86 L24,82 L14,116 M52,96 L32,104 L26,132 M88,76 L112,56 L124,84 M90,86 L116,82 L126,116 M88,96 L108,104 L114,132'),
+skull:C(70,44,16)+F('M61,39h7v8h-7zM72,39h7v8h-7z')+P('M60,58 H80 M64,55 V61 M70,55 V61 M76,55 V61'),
+ribs:P('M70,62 V110 M52,68 Q70,60 88,68 M54,78 Q70,70 86,78 M56,88 Q70,80 84,88 M70,110 L56,134 M70,110 L84,134'),
+mist:P('M60,40 Q70,24 82,40 Q100,70 86,96 Q106,112 90,128 M60,40 Q44,70 56,96 Q36,112 52,128'),
+snake:HEAD+P('M62,57 Q40,84 76,94 Q112,104 80,120 Q50,134 30,120 M78,57 Q60,80 88,88 Q126,108 88,128'),
+fish:HEAD+P('M60,56 Q56,84 66,98 Q70,118 48,132 Q70,128 76,130 Q92,134 98,122 Q80,120 78,98 Q86,80 80,56'),
+blob:P('M34,126 Q20,92 46,78 Q36,40 72,40 Q108,36 98,76 Q126,92 106,126 Q70,138 34,126Z'),
+golem:P('M56,30 H84 V54 H56Z M42,58 H98 V100 H42Z M42,62 L24,70 V106 H40 M98,62 L116,70 V106 H100 M50,100 V132 H66 V100 M74,100 V132 H90 V100'),
+wheel:C(70,76,46)+C(70,76,18)+P('M70,30V58 M70,94V122 M24,76H52 M88,76H116 M37,43L57,63 M83,89L103,109 M103,43L83,63 M57,89L37,109'),
+wall:P('M24,36H116V132H24Z M24,60H116 M24,84H116 M24,108H116 M54,36V60 M86,60V84 M54,84V108 M86,108V132'),
+ship:P('M20,96 H120 L104,120 H36Z M52,96V30 M90,96V44 M52,34 Q82,52 52,76 M90,48 Q112,62 90,82'),
+church:P('M46,132V82L70,60L94,82V132 M60,68V36L70,18L80,36V68 M70,18V6 M64,11H76 M62,132V108Q70,98 78,108V132'),
+flames:F('M70,16 Q94,52 82,62 Q108,70 94,108 Q70,138 46,108 Q32,72 58,62 Q46,48 70,16Z',null,.22),
+swarm:Array.from({length:22},(_,i)=>P('M'+(22+i*37%92)+','+(22+i*53%100)+'q5,-7 8,0q3,-7 8,0')).join(''),
+// ogen en gezicht
+eyes:eye(K,2.2),red:eye('#c0261c',3),orange:eye('#d9731a',4.5),black:eye(K,4.5),
+glow:eye('#c0261c',2.5)+C(65,44,5)+C(75,44,5),eye1:P('M52,44 Q70,28 88,44 Q70,60 52,44Z')+C(70,44,5,'#c0261c'),
+mouth:F('M63,51 Q70,64 77,51Z'),grin:P('M59,48 Q70,64 81,48 M62,52H78 M66,51V55 M70,52V57 M74,51V55'),
+slit:P('M56,47 Q70,58 84,47'),fangs:F('M64,51l3,7 2,-7zM71,51l3,7 2,-7z'),tongue:P('M70,52 Q66,66 76,76 Q80,82 74,84'),
+mask:F('M60,47h20l-3,11h-14z','#a89a86',1),
+// kop
+horns:F('M59,36Q44,28 46,10Q54,26 66,32ZM81,36Q96,28 94,10Q86,26 74,32Z'),
+ears:F('M57,38L52,18L66,33ZM83,38L88,18L74,33Z'),snout:P('M62,48 Q60,66 70,66 Q80,66 78,48')+C(66,61,1.5,K)+C(74,61,1.5,K),
+beak:F('M64,48L70,64L76,48Z'),hair:P('M60,36Q70,24 80,36 M60,36Q46,60 50,92 M80,36Q94,60 90,92 M64,32Q54,56 60,78'),
+veil:P('M48,92 Q44,24 70,26 Q96,24 92,92'),hood:F('M52,60Q46,22 70,20Q94,22 88,60Q84,32 70,32Q56,32 52,60Z'),
+hat:F('M42,34h56v5H42zM56,14h28v20H56z'),crown:P('M56,32L54,14L63,24L70,10L77,24L86,14L84,32Z'),
+helm:P('M55,46Q55,24 70,24Q85,24 85,46 M55,38H85 M70,38V52'),bowl:P('M58,34Q70,46 82,34Z M62,31q8,-5 16,0'),
+spade:P('M70,8 Q110,36 92,66 M70,8 Q30,36 48,66'),antlers:P('M62,33L50,12M54,19L40,18M52,16L52,4M78,33L90,12M86,19L100,18M88,16L88,4'),
+heads3:C(40,52,10)+C(100,52,10)+C(37,50,1.5,K)+C(43,50,1.5,K)+C(97,50,1.5,K)+C(103,50,1.5,K),
+// lichaamsdelen
+bat:F('M56,66Q30,28 6,44Q22,52 18,70Q34,64 34,82Q46,72 58,90ZM84,66Q110,28 134,44Q118,52 122,70Q106,64 106,82Q94,72 82,90Z',null,.45),
+wings:P('M56,64Q24,40 10,56L22,66L12,76L28,80L22,92Q44,92 56,84 M84,64Q116,40 130,56L118,66L128,76L112,80L118,92Q96,92 84,84'),
+claws:P('M44,92l-12,12m12,-12l-5,16m5,-16l2,16 M96,92l12,12m-12,-12l5,16m-5,-16l-2,16'),
+arms:P('M58,68H24l-6,6m6,-6v9 M82,68H116l6,6m-6,-6v9'),neck:P('M65,57Q20,70 40,98Q60,112 66,128 M75,57Q34,72 50,94Q72,108 76,128'),
+detached:F('M52,62h36v7H52z','#f4ecd8',1),held:C(104,92,11)+C(101,90,1.5,K)+C(108,90,1.5,K)+P('M82,66L108,106'),
+guts:P('M66,58q-12,16 0,28t-4,32 M72,58q12,18 -2,34t10,30 M76,56q22,20 8,40t8,24'),
+split:F('M30,88h80v10H30z','#f4ecd8',1)+P('M54,86l6,5 6,-5 6,6 6,-5 8,4'),nolegs:F('M20,98h100v40H20z','#f4ecd8',1)+P('M30,100H110'),
+spikes:P('M84,60l16,-8-8,15 18,0-14,10 18,8-18,3'),tails:P('M88,112Q132,116 122,66 M90,118Q140,134 134,90 M86,106Q112,92 108,56'),
+hooves:F('M46,126h14v9H46zM80,126h14v9H80z'),legs:P('M64,56Q36,84 46,134 M76,56Q104,84 94,134'),
+ribcage:P('M60,74h20M61,82h18M62,90h16'),belly:C(70,92,20),
+// attributen
+sword:P('M108,28V112 M99,96H117'),axe:P('M110,34V130 M110,38Q132,48 110,66'),scythe:P('M112,26V132 M112,28Q86,22 76,44'),
+sickles:P('M30,92Q8,84 20,62 M110,92Q132,84 120,62'),lantern:P('M104,70V82 M96,82H112V102H96Z')+C(104,92,4,'#d9a21a'),
+chain:[0,1,2,3,4,5,6].map(i=>'<ellipse cx="'+(24+i*15)+'" cy="'+(104+(i%2)*5)+'" rx="9" ry="4"/>').join(''),
+bell:P('M104,42Q104,24 114,24Q124,24 124,42L128,48H100Z')+C(114,52,2.5,K),violin:C(96,88,9)+C(104,76,7)+P('M108,71L122,54 M84,70L116,100'),
+horn:P('M80,52L118,38V62L80,56'),cloth:P('M88,96h30l-4,24h-24z')+F('M98,102q9,7 0,12q-8,-6 0,-12','#c0261c'),
+book:P('M94,78l15,6 15,-6v22l-15,6-15,-6z M109,84v22'),rod:P('M106,132L122,50m-9,6l14,-4m-16,14l14,-2'),
+coins:C(30,126,7)+C(42,128,7)+C(36,117,7)+C(104,128,7),cart:C(40,122,12)+C(100,122,12)+P('M22,106H118'),
+boat:P('M18,112H92L84,134H34Z M92,112l-6,8 8,4-10,10'),goat:P('M40,118Q70,104 100,118V134 M40,118V134 M100,118l14,-14 6,8 M114,104q2,-12 14,-10'),
+// omgeving
+water:P('M10,120q15,-8 30,0t30,0t30,0t30,0 M18,132q13,-7 26,0t26,0t26,0t26,0'),fog:P('M8,100q30,-10 62,0t62,0 M16,114q27,-9 54,0t54,0 M8,128q30,-8 62,0t62,0'),
+fire:F('M20,134Q10,112 24,98Q24,114 34,112Q34,94 46,88Q40,114 52,134ZM92,134Q82,114 98,90Q98,110 108,108Q112,98 120,96Q132,120 116,134Z','#b8431c',.75),
+snow:[[22,30],[116,26],[30,86],[118,92],[100,60],[40,54]].map(p=>P('M'+(p[0]-5)+','+p[1]+'h10m-5,-5v10m-3.5,-8.5l7,7m-7,0l7,-7')).join(''),
+bolt:F('M28,10L14,52H25L16,86L44,40H31L40,10ZM114,24L102,58H112L106,84L128,48H117L124,24Z','#b8860b'),
+moon:C(112,26,14),tree:P('M18,134V60 M18,92L4,70 M18,80L34,52 M122,134V70 M122,96L136,76 M122,86L106,62'),
+wheat:[12,22,32,108,118,128].map(x=>P('M'+x+',134V80m0,6l-5,-7m5,7l5,-7m-5,19l-5,-7m5,7l5,-7')).join(''),
+grave:P('M10,132V104Q22,88 34,104V132 M22,102v16m-6,-10h12'),mound:P('M6,134Q70,66 134,134'),
+tower:P('M8,134V40h6v-8h6v8h6v-8h6v8h4V134'),door:P('M30,134V20H110V134'),stairs:P('M4,134H26V120H48V106H70'),
+mirror:'<ellipse cx="70" cy="74" rx="48" ry="62"/>'+P('M96,26L80,56l12,10'),web:P('M0,0L70,70M0,40L40,0M0,70Q30,50 40,40Q50,30 70,0M140,0L90,50M140,44L96,0'),
+wind:P('M6,40h30q10,0 6,-9 M100,58h28q12,0 7,-10 M8,106h22q9,0 6,8'),sound:P('M104,44q8,9 0,18 M112,38q14,15 0,30 M36,44q-8,9 0,18 M28,38q-14,15 0,30'),
+objects:P('M12,38l18,-7 6,15-18,7z M108,22h16v18h-16z M108,92q14,-6 18,8q-12,10 -18,-8 M14,96v20h14'),
+knock:P('M16,50l12,6M14,66h14M16,82l12,-6M124,50l-12,6M126,66h-14M124,82l-12,-6'),
+flies:[[26,34],[112,44],[34,100],[106,104],[96,18]].map(p=>C(p[0],p[1],2.5,K)+P('M'+p[0]+','+p[1]+'q-9,-9 -5,1m5,-1q9,-9 5,1')).join(''),
+wisps:[[24,50],[114,36],[36,112],[108,100]].map(p=>F('M'+p[0]+','+(p[1]-12)+'q11,14 0,20q-11,-6 0,-20','#2f6f9f',.8)).join(''),
+stars:[[24,24],[44,10],[112,20],[124,60],[18,66]].map(p=>P('M'+(p[0]-4)+','+p[1]+'h8m-4,-4v8')).join(''),
+double:'<g transform="translate(26,6)" opacity=".4">'+HEAD+P('M60,57L46,130H94L80,57')+'</g>',
+steps:[[24,134],[40,126],[104,134],[120,126]].map(p=>F('M'+p[0]+','+p[1]+'a5,3 0 1,0 .1,0z')).join('')
+};
+// Recept per dossier (volgorde = ID 1..198). S = klein, L = reusachtig, T = lang en dun, TWIN = twee figuren.
+const SKETCH_RECIPES=`
+dress hair eyes mouth sound|blob eyes mouth objects knock|mist eyes|robe eyes double|robe skull claws grave|shadow fog|shadow S red claws moon|man held cart|man helm axe mound coins|dress hair eyes water sound
+robe fangs red grave moon|robe black mouth sound fog|shadow glow claws snow|hound ears snout glow moon|hound ears snout water hair|shadow red grin door|robe skull grave mound|man S ears grin wisps|dress hair cloth water|shadow S eyes grin moon
+man S hair eyes fire|man L antlers eyes tree|dress veil fog mound|man S hat eyes boat knock|man L horns fangs club
+robe hair black nolegs|dress hair red mouth door|blob eyes grin sound door|hound ears snout bolt red|blob eyes double tails
+robe hat red tower|dress hair mask slit scythe|dress S hair eyes mouth nolegs claws|spider hair eyes web fangs|hound ears snout tails eyes|man wings beak eyes wind|man bowl beak water eyes|dress detached hair fangs red|dress hair eyes snow wind|skull ribs L moon
+dress neck hair eyes door|wall eyes|wheel red mouth fire|crawl tongue eyes water|spider horns snout glow water|hound S ears eyes sickles wind|hound snout ears mist tails|hound ears fangs red chain|man horns red claws fangs|flames man glow bolt
+man S black mouth grave|dress hair red wind|eye1 fog mist|man crown heads3 eyes|man crown eyes horn|man horns red rod objects|shadow glow bolt|shadow bat black|man bat horns eyes mound|dress hair wings red moon
+man crown horns coins eyes|man horns eyes bat flies|man horns eyes mist book|man horns grin chain moon|snake L red fangs water|shadow bat red grave|dress hair bat grin moon|man wings snout claws wind|man horns snout fire|bird crown eyes stars
+bird beak red tower|man ears beak sword eyes|robe eyes snow fog mound|man S black arms grave|dress hair black water mouth|crawl spikes red claws moon|man T skull antlers claws snow|hound antlers snout red double|dress hair red fangs moon|detached hair guts glow
+dress hair claws red tower|dress split bat fangs red|man T ears snout hooves tree|mist eyes mouth objects|golem eyes|spider man grin web|man S red claws water moon|bird wings beak bolt|hound L fangs mouth water|man L hair eyes tree steps
+snake horns fangs water|man hat arms eyes fangs|man S ears grin objects|man belly neck mouth black|robe skull tree grave|man horns fangs claws sword|blob eye1 double|man eyes TWIN|shadow|shadow T hat moon
+man bat red|crawl bat hooves horns mouth|crawl claws eyes|man S hood black door|man eyes double TWIN|legs T eyes|robe spade orange fog|man S orange crawl|man T arms door bolt|man T hat grin door
+man S ears claws glow|man S snout black water bolt|hound L ears snout fangs glow|crawl black mouth tower|dress hair snake glow|mist eyes bell wall|blob mouth sound objects|dress veil black stairs|blob mouth knock objects|shadow eye1 door
+man horns red goat fire|ship fog|man S shadow red water|hound shadow chain red|wisps water fog|man flames eyes chain grave|man L eyes bell TWIN|shadow S red door|hound ears snout orange tree fog|man S hat eyes knock water
+robe eyes chain tower|dress veil eyes coins|man S crown hair mound sound|hound L snout fangs water mouth|fish hair eyes water|man horns red fire mound|robe eyes fog mound wind|dress veil eyes stairs|man ears snout claws glow moon|dress hair claws red wheat
+man T grin moon|robe hood eyes rod tree|man helm shadow water bell|flames man glow water|dress hat red tree broom|man hat black water tower|dress hair veil water fog|dress hair eyes water tree|dress crown eyes tower coins|dress veil fog mound wisps
+man hat eyes hound2 tree|robe skull water wisps|man hat eyes axe objects|blob eyes knock objects door|robe shadow red tree chain|church water bell|man hat eyes rod fire|man hood eyes boat fog|man helm sword eyes snow|man helm sword red fire
+man helm shadow red goat|robe hood lantern eyes|dress veil mouth tower|dress hair lantern water|bird crown beak fire sound|man helm shadow fog mound|blob eyes book knock tower|dress hair eyes chain tower|mist eyes mouth wall|shadow bird beak steps
+dress veil eyes stairs water|man helm axe water fog|robe hood skull scythe cart|dress veil hair snow wind|hound man ribcage red fog|swarm eyes moon|man crown ears eyes tree|man horns tongue chain rod|dress veil eye1 snow door|crawl belly eyes water
+dress S ears eyes knock fire|robe hat snout mortar tree|dress hair tree eyes sound|snake hair red tongue mound|dress hair orange fire fangs|hound ears snout mouth wind|dress bat hair mouth sound|bird beak wings red moon|shadow S arms red steps|man S ears eyes mound
+man hat boat water wind|man hair violin water eyes|dress shadow red fog|mirror shadow slit|shadow dress eyes snow mound|man T hat mouth sound wheat|dress hair claws tree eyes|crawl shadow ears fog`.trim().split(/[|\n]/);
+Object.assign(SKETCH_PARTS,{
+club:P('M108,90L118,42Q132,36 130,52L116,94'),broom:P('M96,132L120,56M96,132l-12,2m12,-2l-8,8m8,-8l2,10'),
+mortar:P('M44,104H96L88,134H52Z M108,60L92,108'),hound2:P('M6,134v-16q8,-12 18,0v16m-18,-16l-3,-9 9,6 M114,134v-16q8,-12 18,0v16m0,-16l3,-9-9,6')
+});
 
+function generateSketchFigure(g, ink) {
+  const tok = (SKETCH_RECIPES[g.id - 1] || 'robe eyes').split(' ');
+  let art = tok.map(k => SKETCH_PARTS[k] || '').join('');
+  const scale = tok.includes('S') ? [0.72, 0.72] : tok.includes('L') ? [1.1, 1.08] : tok.includes('T') ? [0.74, 1.06] : null;
+  if (scale) art = '<g transform="translate(70,134) scale(' + scale + ') translate(-70,-134)">' + art + '</g>';
+  if (tok.includes('TWIN')) art = [-28, 28].map(x => '<g transform="translate(' + (70 + x) + ',80) scale(.72) translate(-70,-80)">' + art + '</g>').join('');
+  return '<g color="' + ink + '" fill="none" stroke="' + ink + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + art + '</g>';
+}
+function generateEntitySketch(g) {
+  if (g.id === 199) {
+    return '<div class="sketch-frame">' +
+      '<svg viewBox="0 0 140 145" width="155" height="158" xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="M18,132 L18,55 Q70,12 122,55 L122,132" fill="none" stroke="#5c4d3f" stroke-width="1.4" stroke-dasharray="4,2"/>' +
+        '<path d="M54,36 Q38,18 32,8 Q48,16 60,31 Z" fill="#231c16"/>' +
+        '<path d="M86,36 Q102,18 108,8 Q92,16 80,31 Z" fill="#231c16"/>' +
+        '<path d="M46,48 Q70,22 94,48 L112,134 Q88,122 70,136 Q52,122 28,134 Z" fill="#231c16" opacity="0.88"/>' +
+        '<path d="M56,50 Q70,36 84,50 Q88,72 70,78 Q52,72 56,50 Z" fill="#120f0d"/>' +
+        '<ellipse cx="63" cy="54" rx="3.2" ry="1.8" fill="#d9261c"/>' +
+        '<ellipse cx="77" cy="54" rx="3.2" ry="1.8" fill="#d9261c"/>' +
+        '<circle cx="70" cy="72" r="58" fill="none" stroke="#8b261d" stroke-width="0.9" stroke-dasharray="2,3"/>' +
+      '</svg>' +
+      '<div class="sketch-caption">' + t('sk_199') + '</div>' +
+    '</div>';
+  }
+
+  if (g.id === 200) {
+    return '<div class="sketch-frame">' +
+      '<svg viewBox="0 0 140 145" width="155" height="158" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="70" cy="72" r="56" fill="none" stroke="#8b261d" stroke-width="1" stroke-dasharray="5,3"/>' +
+        '<polyline points="28,32 45,52 34,56 54,78" fill="none" stroke="#8b261d" stroke-width="1.6"/>' +
+        '<polyline points="112,32 95,52 106,56 86,78" fill="none" stroke="#8b261d" stroke-width="1.6"/>' +
+        '<path d="M52,46 Q70,24 88,46 L96,128 Q70,116 44,128 Z" fill="#231c16" opacity="0.82"/>' +
+        '<circle cx="63" cy="52" r="3" fill="#ff3b30"/><circle cx="77" cy="52" r="3" fill="#ff3b30"/>' +
+        '<line x1="60" y1="52" x2="80" y2="52" stroke="#ff3b30" stroke-width="1.2"/>' +
+      '</svg>' +
+      '<div class="sketch-caption">' + t('sk_200') + '</div>' +
+    '</div>';
+  }
+
+  const ink = g.ultraRare ? '#6e1410' : '#231c16';
+  return '<div class="sketch-frame">' +
+    '<svg viewBox="0 0 140 145" width="155" height="158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + g.name + '">' +
+      '<circle cx="70" cy="72" r="64" fill="none" stroke="' + ink + '" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.3"/>' +
+      generateSketchFigure(g, ink) +
+    '</svg>' +
+    '<div class="sketch-caption">Fig. #' + String(g.id).padStart(3, '0') + ' — ' + t('sk_fig') + '</div>' +
+  '</div>';
+}
 function renderPage() {
   const pageEl = document.getElementById('dossierPage');
   if (filteredList.length === 0) {
-    pageEl.innerHTML = '<div style="padding:40px; text-align:center; color:var(--ink-muted);"><h2>Geen entiteiten gevonden</h2><p>Pas je bewijs-filters of zoekterm aan.</p></div>';
+    pageEl.innerHTML = '<div style="padding:40px; text-align:center; color:var(--ink-muted);"><h2>' + t('none_title') + '</h2><p>' + t('none_text') + '</p></div>';
     return;
   }
 
   const g = filteredList.at(currentIndex);
-  const pillsHtml = g.evidence.map(e => '<span class="pill">🔍 ' + (EVIDENCE_LABELS[e] || e) + '</span>').join('');
+  const pillsHtml = g.evidence.map(e => '<span class="pill">🔍 ' + evLabel(e) + '</span>').join('');
   const note = getSecretNote(g);
   const ultraTag = g.ultraRare ? '<span class="ultra-badge">ULTRA-RARE 1%</span>' : '';
 
@@ -738,27 +1113,29 @@ function renderPage() {
       '<div class="page-header">' +
         '<div>' +
           '<h2 class="ghost-title">' + g.name + ultraTag + '</h2>' +
-          '<div class="ghost-meta">' + g.category + ' — ' + g.culture + '</div>' +
+          '<div class="ghost-meta">' + catName(g.category) + ' — ' + gt(g, 'culture') + '</div>' +
         '</div>' +
-        '<div class="page-badge">Pagina ' + g.id + ' / 200</div>' +
+        '<div class="page-badge">' + t('page', { id: g.id, total: GHOSTS.length }) + '</div>' +
       '</div>' +
       '<div class="evidence-pills">' + pillsHtml + '</div>' +
-      '<div class="lore-box"><h4>Oorsprong & Folklore</h4><div>' + g.lore + '</div></div>' +
-      '<div class="lore-box"><h4>Paranormaal Gedrag</h4><div>' + g.behavior + '</div></div>' +
-      '<div class="lore-box"><h4>Sterkte</h4><div>' + g.strength + '</div></div>' +
-      '<div class="lore-box"><h4>Zwakke Plek & Tegenspel</h4><div>' + g.weakness + '</div></div>' +
+	  (lang === 'en' && !GHOSTS_EN[g.id] ? '<div class="untranslated">' + t('untranslated') + '</div>' : '') +
+	  generateEntitySketch(g) +
+      '<div class="lore-box"><h4>' + t('h_lore') + '</h4><div>' + gt(g, 'lore') + '</div></div>' +
+      '<div class="lore-box"><h4>' + t('h_behavior') + '</h4><div>' + gt(g, 'behavior') + '</div></div>' +
+      '<div class="lore-box"><h4>' + t('h_strength') + '</h4><div>' + gt(g, 'strength') + '</div></div>' +
+      '<div class="lore-box"><h4>' + t('h_weak') + '</h4><div>' + gt(g, 'weakness') + '</div></div>' +
       '<div class="secret-note-box"><strong>📜 ' + note.title + ':</strong> ' + note.content + '</div>' +
       '<div class="stats-bar">' +
-        '<div>Aanvalsdrempel<strong>' + g.threshold + '% Sanity</strong></div>' +
-        '<div>Hunt Duur / Smudge<strong>' + g.duration + 's / ' + g.smudgeSec + 's</strong></div>' +
-        '<div>Snelheid (Basis / Zicht)<strong>' + (g.speed/100).toFixed(2) + ' / ' + (g.losSpeed/100).toFixed(2) + ' m/s</strong></div>' +
-        '<div>Activiteit / Drain / Blink<strong>' + g.actMult + 'x / ' + g.sanityDrain + '/s / ' + g.blinkInt + 's</strong></div>' +
+        '<div>' + t('st_threshold') + '<strong>' + g.threshold + '% Sanity</strong></div>' +
+        '<div>' + t('st_duration') + '<strong>' + g.duration + 's / ' + g.smudgeSec + 's</strong></div>' +
+        '<div>' + t('st_speed') + '<strong>' + (g.speed/100).toFixed(2) + ' / ' + (g.losSpeed/100).toFixed(2) + ' m/s</strong></div>' +
+        '<div>' + t('st_activity') + '<strong>' + g.actMult + 'x / ' + g.sanityDrain + '/s / ' + g.blinkInt + 's</strong></div>' +
       '</div>' +
     '</div>' +
     '<div class="page-nav">' +
-      '<button class="nav-btn" onclick="selectPage(' + (currentIndex - 1) + ')" ' + (currentIndex === 0 ? 'disabled' : '') + '>◀ Vorige Pagina</button>' +
-      '<span>Dossier ' + (currentIndex + 1) + ' van ' + filteredList.length + ' in selectie</span>' +
-      '<button class="nav-btn" onclick="selectPage(' + (currentIndex + 1) + ')" ' + (currentIndex >= filteredList.length - 1 ? 'disabled' : '') + '>Volgende Pagina ▶</button>' +
+      '<button class="nav-btn" onclick="selectPage(' + (currentIndex - 1) + ')" ' + (currentIndex === 0 ? 'disabled' : '') + '>◀ ' + t('prev') + '</button>' +
+      '<span>' + t('dossier', { i: currentIndex + 1, n: filteredList.length }) + '</span>' +
+      '<button class="nav-btn" onclick="selectPage(' + (currentIndex + 1) + ')" ' + (currentIndex >= filteredList.length - 1 ? 'disabled' : '') + '>' + t('next') + ' ▶</button>' +
     '</div>';
 }
 
