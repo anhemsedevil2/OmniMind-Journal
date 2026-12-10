@@ -493,7 +493,1408 @@ const I18N = {
   }
 };
 // === START_GHOSTS_EN ===
-const GHOSTS_EN = {};
+const GHOSTS_EN = {
+  "1": {
+    "culture": "Irish & Scottish Folklore",
+    "lore": "The Bean Sidhe is a female spirit from Celtic mythology whose piercing lamentation announces an imminent death within a family.",
+    "behavior": "During a hunt, focus exclusively on one selected target and ignore other players.",
+    "strength": "Her supernatural screams through the Parabolic Mic reduce the sanity of bystanders very quickly.",
+    "weakness": "During a hunt, all other players will ignore as long as their chosen target is in the building."
+  },
+  "2": {
+    "culture": "German & European Parapsychology",
+    "lore": "Literally \"rumur spirit\"; known from historical records for spontaneously throwing furniture, breaking crockery and knocking sounds without a physical source.",
+    "behavior": "Extremely physically active and can swing multiple objects simultaneously with high force through the room.",
+    "strength": "Can throw away multiple objects in one explosion, causing enormous sanity damage to players watching.",
+    "weakness": "In a completely empty room without loose objects he loses almost all his strength and activity."
+  },
+  "3": {
+    "culture": "Scottish Folklore",
+    "lore": "A transparent, floating ghost seen in Scottish sags just before or after the death of a traveler, often without leaving any footsteps.",
+    "behavior": "Floats above ground, leaves no footsteps and can suddenly teleport to any player.",
+    "strength": "Teleports regularly to a player on the folder giving a sudden EMF peak.",
+    "weakness": "Reacts heavily on salt; avoid salt lines and temporarily stop wandering after contact."
+  },
+  "4": {
+    "culture": "Classic Western Ghost Leather",
+    "lore": "A deceptive appearance that takes the form of the living or the dead to draw victims away from the group.",
+    "behavior": "Blinks very slowly during a hunt and immediately disappears when a picture is taken of him.",
+    "strength": "Watching a Phantom during a manifestation drains players' sanity twice as quickly.",
+    "weakness": "A successful photo immediately makes it disappear and prevents its visibility temporarily."
+  },
+  "5": {
+    "culture": "Medieval Europe",
+    "lore": "A vengeful corpse rose from the grave that returned to medieval chronicles to hunt down the living who had wronged him.",
+    "behavior": "Slowly moving when he sees no one, but sprints at deadly speed as soon as he spots a player.",
+    "strength": "As soon as he detects a player's line of vision or electronics, he overtakes almost every player.",
+    "weakness": "Slows immediately to crawl speed as players disappear from his line of vision and hide."
+  },
+  "6": {
+    "culture": "Greek & Roman Antiquity (Umbra)",
+    "lore": "In classical antiquity the shadow soul in the underworld that lives withdrawn in the dark and shines bright light or hustle.",
+    "behavior": "An extremely shy mind that stops almost all activity once multiple players are in the same room.",
+    "strength": "Hard to track down in large 8-16 player teams because he doesn't become active until everyone's gone.",
+    "weakness": "Can never start a hunt if one or more players are present in the same room."
+  },
+  "7": {
+    "culture": "Germanic & Scandinavian Folklore",
+    "lore": "The nightmare spirit that sits on the chest of sleeping people at night, brings suffocating dreams and controls the dark.",
+    "behavior": "Put power out of darkness; attacks much earlier in dark rooms and often switches off light switches.",
+    "strength": "Can already hunt at a high sanity (60%) when the room in which it is located is unenlightened.",
+    "weakness": "Enabling the lighting in his room drastically reduces his chance of attack and often forces him to move."
+  },
+  "8": {
+    "culture": "Irish Mythology",
+    "lore": "The decapitated horseman from Irish legends who carries his own head under his arm and stops at someone's door to call his name.",
+    "behavior": "Very aggressive hunter that breaks open doors and accelerates when players pronounce his name.",
+    "strength": "Move at constant, ruthless speed and can open closed indoor doors during a hunt.",
+    "weakness": "Players who stay completely silent during a hunt are harder to trace."
+  },
+  "9": {
+    "culture": "Ancient Sage",
+    "lore": "An undead warrior from the Viking age guarding his burial mound and treasures with superhuman power and a suffocating tomb cold.",
+    "behavior": "Heavy, slow warrior throwing objects down hard and dropping the ambient temperature very quickly.",
+    "strength": "Lower the room temperature extremely far below zero and cause severe sanity damage when interacting.",
+    "weakness": "Due to his heavy step, he can be heard coming from a long distance during a hunt."
+  },
+  "10": {
+    "culture": "Slavic Folklore",
+    "lore": "The restless spirit of a drowned young woman from Eastern European river and lake legends who lures travelers with singing into the water.",
+    "behavior": "Extremely active around bathrooms, cellars and springs; uses whispering to lure players.",
+    "strength": "Automatically activates taps and showers and has a larger detection radius for voice sound.",
+    "weakness": "Losing speed and aggression in dry, well-lit spaces far away from water."
+  },
+  "11": {
+    "culture": "Romanian Folklore",
+    "lore": "A restless soul from Transylvanian traditions who leaves his grave at night to tap life energy from the living.",
+    "behavior": "Gets stronger and faster as the average sanity of the team drops further.",
+    "strength": "The lower the sanity of the players, the higher its basic speed becomes during a hunt.",
+    "weakness": "When players keep their sanity high with medication or light, they remain slow and passive."
+  },
+  "12": {
+    "culture": "Balkans & Romanian Mythology",
+    "lore": "A cursed spirit from Eastern European folk tales who, through the voice, pronounces a creeping exhaustion of his victims.",
+    "behavior": "Cursed players who hear him through the Spirit Box of Parabolic Mic, which keeps their sanity running away.",
+    "strength": "Players who catch his whispering lose their sanity even in the light until they take medication.",
+    "weakness": "Smudge Sticks blinds him during a hunt one and a half times longer than normal spirits."
+  },
+  "13": {
+    "culture": "Old English & Norwegian Mythology (Vættr)",
+    "lore": "A pale, hateful tombbearer who paralyzes the living with an icy touch and controls shadows.",
+    "behavior": "Stays close to his favorite room and punishes players who enter his territory for a long time.",
+    "strength": "Leave a clear icy breath cloud and lower the body temperature of nearby players.",
+    "weakness": "Hardly strays far from his spawn room, making it easy to avoid on large maps."
+  },
+  "14": {
+    "culture": "North English Folklore (Yorkshire)",
+    "lore": "A monstrous black ghost dog with glowing eyes from Northern English legends, whose appearance on lonely paths predicts disaster.",
+    "behavior": "Extremely fast pursuit that goes off on player tracks and growls loudly in the vicinity.",
+    "strength": "Sprint directly to players moving only through corridors without group coverage.",
+    "weakness": "Stays at a distance when a large group of players stay together with bright flashlights."
+  },
+  "15": {
+    "culture": "Scottish Highlands",
+    "lore": "A shape-shifting water spirit from Scottish lochs that deceives travellers before dragging them to the depths.",
+    "behavior": "Manipulates doors and light sources to separate players in narrow corridors.",
+    "strength": "Causes frequent false manifestations to ambush players.",
+    "weakness": "Losing his speed advantage as soon as he's lured away from water pipes."
+  },
+  "16": {
+    "culture": "European Home & Kastfolklore",
+    "lore": "The age-old shadow that hides in closets, under beds and in dark corners to sow fear.",
+    "behavior": "Controls active cabinets and shelters during a hunt and pulls open doors.",
+    "strength": "Has a much higher chance of finding players hiding in closets without holding the door.",
+    "weakness": "Candles and UV light in a hiding place keep him at safe distance."
+  },
+  "17": {
+    "culture": "North German & Silesian Folklore",
+    "lore": "A restless dead man from 17th-century plague chronicles who draws his family from his grave to the dead kingdom.",
+    "behavior": "Gets more aggressive as more players in the lobby are injured or eliminated.",
+    "strength": "Each killed player lowers his required hunt threshold and extends his next hunt.",
+    "weakness": "As long as all players are alive, he has a long cooling-off period between hunts."
+  },
+  "18": {
+    "culture": "English & Celtic Folklore (Robin Goodfellow)",
+    "lore": "A whimsical nature and home spirit from English folk tales that leads travellers astray with strange lights and sounds.",
+    "behavior": "Plays with electronics and lets devices interfere at random places to confuse the team.",
+    "strength": "Causes equipment glitches at a greater distance than other spirits.",
+    "weakness": "His hunts are relatively short and he quickly scares back from Smudge Sticks."
+  },
+  "19": {
+    "culture": "Scottish Highlands",
+    "lore": "The 'washwoman at the front', an omen from the Scottish folklore washing the bloody clothes of those who will soon die.",
+    "behavior": "Leave clear handprints and tracks at doors and windows, but remain silent.",
+    "strength": "Almost always leave UV proof with any interaction with doors and switches.",
+    "weakness": "Very low hunt speed as long as players do not run into her direct line of sight."
+  },
+  "20": {
+    "culture": "German & Alpen-Folklore",
+    "lore": "A sneaking night spirit from German sags that hinders the breath of sleepers and causes confusion in the head.",
+    "behavior": "Causes severe visual and auditory hallucinations in low-sanitary players.",
+    "strength": "During his presence, players hear false footsteps and heartbeats, even without a hunt.",
+    "weakness": "Stays completely quiet in rooms where multiple flashlights or room lights are lit."
+  },
+  "21": {
+    "culture": "Slavic Huisfolklore",
+    "lore": "The ancient patron spirit of the house and the fireplace in Slavic traditions, which becomes furious when its home is disturbed.",
+    "behavior": "Keeps calm as long as players don't move anything, but explodes in anger when objects are picked up.",
+    "strength": "Every time players take objects out of his room, his anger rises immediately.",
+    "weakness": "When his room is left alone, he rarely attacks."
+  },
+  "22": {
+    "culture": "Slavic Bosmythology",
+    "lore": "The ancient lord of the forest who changes shape between blade of grass and treetop and leaves travellers lost.",
+    "behavior": "Often changes favorite room and adjusts its speed depending on the size of the room.",
+    "strength": "Moves very quickly in large open halls, gardens and corridors.",
+    "weakness": "Is slow and clumsy in small bathrooms, closets and tight bedrooms."
+  },
+  "23": {
+    "culture": "Dutch & Saxon Folklore (Veluwe / Drenthe)",
+    "lore": "Nebulous, wise women from the lowlands who appear at grave mounds and foggy moors to deceive intruders.",
+    "behavior": "Covers her room with dense fog and icy cold and reacts strongly to whispering.",
+    "strength": "Her manifestations in foggy spaces are hardly distinguishable from the environment.",
+    "weakness": "Reacts fairly and frequently on both the Spirit Box and the Ghost Writing Book."
+  },
+  "24": {
+    "culture": "North Sea & Baltic Sea Shipping Folklore",
+    "lore": "The mysterious ship spirit of the North Sea tradition that warns with knock signals of danger but brings disaster when it shows itself.",
+    "behavior": "Produces rhythmic knocking sounds on walls and doors and disrupts electrical wiring.",
+    "strength": "Can switch off fuses and main switches throughout the building from any room.",
+    "weakness": "As long as the main current stays on, its hunt speed is low."
+  },
+  "25": {
+    "culture": "Japanese Mythology & Folklore",
+    "lore": "A colossal, horn-bearing Japanese demon-ogre with unprecedented physical power that causes unrest and destruction where people come together.",
+    "behavior": "Extremely active when there are many players around and throws objects away with tremendous power.",
+    "strength": "The more players stand in his room, the more he manifests himself fully visible and objects swing.",
+    "weakness": "Due to its high visibility and almost constant presence during Hunts, it is easy to recognise."
+  },
+  "26": {
+    "culture": "Japanese Ghost Leather (Edo period)",
+    "lore": "A restless spirit that remains clung to the physical world by deep sorrow, resentment or violent death.",
+    "behavior": "Draws a heavy emotional cloud over the room causing players' sanity to plummet rapidly.",
+    "strength": "Suddenly a door can be completely closed and at the same time a huge blow to the sanity of bystanders.",
+    "weakness": "Smudge Sticks in his room is forcing him not to wander around for a long time."
+  },
+  "27": {
+    "culture": "Japanese Revenge Spirit Tradition",
+    "lore": "A vengeful spirit who dies with so much hatred that his curse affects anyone who comes into contact with the place of his death.",
+    "behavior": "Fear open fire; candles and lighters stop him, but as soon as the last flame goes out, he attacks immediately.",
+    "strength": "Can start a hunt at any time after blowing out three burning candles, regardless of the sanity.",
+    "weakness": "As long as there are burning candles in his neighborhood, he can't start a hunt."
+  },
+  "28": {
+    "culture": "Japanese Popular Stories",
+    "lore": "Supernatural appearances from the Japanese folklore attracted by human voices and noise in silent buildings.",
+    "behavior": "Gets extremely irritable when players talk around him, but is almost deaf at a distance during a hunt.",
+    "strength": "Can already attack at a very high sanity (80%) when players speak loudly in his room.",
+    "weakness": "During a hunt, he only hears voices and equipment within a very short radius of 2.5 meters."
+  },
+  "29": {
+    "culture": "Japanese Thundermythology",
+    "lore": "A lightning creature from Japanese mythology that demands thunderstorms and its energy feeds on electrical charges.",
+    "behavior": "Abnormally fast as soon as there is switched on electronic equipment near him.",
+    "strength": "Achieves top speed when players leave flashlights, EMF meters or cameras on.",
+    "weakness": "Disturbs electronics at a distance, so you can see his coming from afar."
+  },
+  "30": {
+    "culture": "Japanese Shape Changer-Lore",
+    "lore": "A devious shapeshifter from the Japanese folklore who temporarily changes his appearance to put hunters on the wrong foot.",
+    "behavior": "Sometimes leaves unique six-finger UV prints and changes models during a hunt.",
+    "strength": "Can take a completely different shape during a hunt for one flashing moment.",
+    "weakness": "Do not always leave UV marks and his prints disappear faster than usual."
+  },
+  "31": {
+    "culture": "Japanese Aristocratic Ghost Stories",
+    "lore": "The vindictive spirit of an unjustly dead noble from the Heian period who sounded stuck to the place of his death.",
+    "behavior": "Very territorial; rarely leaves his favorite room and only shows himself on camera when no one is watching.",
+    "strength": "His D.O.T.S. silhouette is only visible via a video camera when there are no players in the room.",
+    "weakness": "Hardly ever strays far from his starting room."
+  },
+  "32": {
+    "culture": "Japanese City Legend & Edo-Folklore",
+    "lore": "The 'woman with the split mouth' who hides her face with a mask or fan and haunts victims who answer wrong.",
+    "behavior": "Responds furiously to direct questions via the Spirit Box and sprints after a chosen victim.",
+    "strength": "Accelerates noticeably as soon as she hears a player talking via voice chat or Spirit Box.",
+    "weakness": "Losing her track faster when players put out their flashlight and turn the corner."
+  },
+  "33": {
+    "culture": "Modern Japanese Ghost Stories",
+    "lore": "The restless spirit of a young girl who crawls on her elbows after a fatal accident with a scratching sound.",
+    "behavior": "Low to the ground, silently in the shadows until she shoots at a lonely player at raging speed.",
+    "strength": "By her low profile hard to spot behind furniture during a hunt.",
+    "weakness": "Her distinctive ticking scratching sound betrays her direction from afar."
+  },
+  "34": {
+    "culture": "Japanese Spin-Yokai Folklore",
+    "lore": "A tempting yet deadly spin-yokai who unnoticed wraps her prey and isolates it from its companions.",
+    "behavior": "Wait patiently for one player to separate from the big team before she strikes.",
+    "strength": "In a group of 8 to 16 players she unfailingly steals the straggler from the row.",
+    "weakness": "When players stay in pairs or groups, they rarely dare to attack."
+  },
+  "35": {
+    "culture": "Japanese Vosgeest Mythology",
+    "lore": "An intelligent fox spirit with multiple tails that masters illusion, deception and mimic human presence.",
+    "behavior": "Creates false EMF signals and misleading sounds to lure researchers to the wrong floor.",
+    "strength": "Can play fake ghost events far away from his real room.",
+    "weakness": "Always leave reliable evidence in his actual core chamber."
+  },
+  "36": {
+    "culture": "Japanese Mountain & Martial Folklore",
+    "lore": "A winged mountain spirit from Japanese mythology who masters martial arts, storm winds and guarding sacred mountain passes.",
+    "behavior": "Moves rapidly through long corridors and throws open doors with jerky winds.",
+    "strength": "High basic speed and very short response time when entering his space.",
+    "weakness": "Blinks very visible during a hunt and likes honest direct pursuits."
+  },
+  "37": {
+    "culture": "Japanese River & Pond Folklore",
+    "lore": "An amphibious water-yokai with a water bowl on its head lurking near rivers and wet spots.",
+    "behavior": "Very active in bathrooms, cellars and areas with running water; sucks moisture out of the air.",
+    "strength": "Causes rapid temperature drop and water interactions in his favorite room.",
+    "weakness": "Losing his power as soon as he's lured to dry upper floors."
+  },
+  "38": {
+    "culture": "Japanese Night Folklore",
+    "lore": "A seemingly ordinary appearance whose head comes loose at night to hover through corridors looking for prey.",
+    "behavior": "Can make floating appearances during events while its physical source remains elsewhere.",
+    "strength": "Surprised players by appearing from unexpected angles without footsteps.",
+    "weakness": "His hunts are relatively short and his line of sight acceleration is limited."
+  },
+  "39": {
+    "culture": "Japanese Snowstorm-Legend",
+    "lore": "The ice-cold snowwoman from Japanese winter stories who brings lost travellers with her frozen breath to deep sleep.",
+    "behavior": "Lowers the temperature throughout the building and becomes deadly fast in freezing cold.",
+    "strength": "Achieves enormous speed in rooms below freezing point (below 0 degrees Celsius).",
+    "weakness": "In heated rooms with switched on fuse box she moves noticeably slower."
+  },
+  "40": {
+    "culture": "Japanese War & Hunger Folklore",
+    "lore": "A giant skeleton creature formed from the bones of unburied victims known for clapping his teeth in the darkness.",
+    "behavior": "Heavy, unstoppable entity that causes enormous sanity damage as soon as you hear its pounding sound.",
+    "strength": "His terrifying presence pulls down the sanity of an entire group at once.",
+    "weakness": "Moves slowly and is easily avoided by its heavy sound with sufficient distance."
+  },
+  "41": {
+    "culture": "Japanese Edo Ghost Stories",
+    "lore": "A ghost who stays inconspicuous during the day but at night stretches his neck endlessly to watch players from adjacent rooms.",
+    "behavior": "Can detect players and lower their sanity through walls and doors.",
+    "strength": "Has a larger observation radius for players in adjacent corridors.",
+    "weakness": "Low base speed once he starts a direct pursuit."
+  },
+  "42": {
+    "culture": "Japanese Travellersfolklore",
+    "lore": "An invisible wall-yokai who suddenly blocks the path of travellers at night and locks doors motionlessly.",
+    "behavior": "Master in blocking escape routes; locks and locks doors during events.",
+    "strength": "Can close multiple doors in one corridor at a time to split up teams.",
+    "weakness": "Very low walking speed and short hunting time."
+  },
+  "43": {
+    "culture": "Japanese Buddhist & People's Tradition",
+    "lore": "A burning bullcar wheel with a tormented face in the middle that rages through the streets and steals souls from those who watch.",
+    "behavior": "Extremely fast and chaotic mind blowing objects over during his raging patrols.",
+    "strength": "Huge base speed during a hunt, which makes hiding more important than running away.",
+    "weakness": "Candles and Smudge Sticks are slowing him down considerably."
+  },
+  "44": {
+    "culture": "Japanese House- & Badhuisfolklore",
+    "lore": "A strange yokai who sneaks in abandoned bath houses and damp cellars and leaves traces on tiles and mirrors.",
+    "behavior": "Leave exceptionally many UV traces in bathrooms, kitchens and cellars.",
+    "strength": "Almost every touch leaves a clear, long-lasting UV print.",
+    "weakness": "Relatively timid and has a low hunting threshold before he actually attacks."
+  },
+  "45": {
+    "culture": "Western Japanese Coastal Folklore",
+    "lore": "A ruthless sea monster with the head of an ox and the body of a spider paralyzing his victims with a deadly look.",
+    "behavior": "Brute powerhouse that throws objects away and unleashes long-term hunts.",
+    "strength": "Hunts last longer than average and he loses his line of vision less quickly.",
+    "weakness": "Due to his poor size he makes heavy footsteps and often turns off lights."
+  },
+  "46": {
+    "culture": "Japanese Bergwind-Folklore",
+    "lore": "Three sickle-bearing weasel that strikes at whirlwind speed without the victim immediately noticing what happened.",
+    "behavior": "Lightning-fast short bursts of activity followed by complete silence.",
+    "strength": "Sprint in short punches during a hunt which surprises players on straight pieces.",
+    "weakness": "Short hunting time of only 22 seconds."
+  },
+  "47": {
+    "culture": "Japanese Dream & Nightmare Folklore",
+    "lore": "A mythical creature that devours nightmares but also eats the hope and mental rest of people when hungry.",
+    "behavior": "Feeds with low sanity; The lower the mental state of the team, the more active it becomes.",
+    "strength": "Retracts passive sanity from players standing in the dark.",
+    "weakness": "Loses his aggression completely when players stay in well-lit spaces."
+  },
+  "48": {
+    "culture": "Japanese Curse & Sjamanismefolklore",
+    "lore": "A possessed dog spirit from ancient Japanese bewitching rituals that bites his target until his curse is fulfilled.",
+    "behavior": "Choose a target upon entry and keep following that player stubbornly through the building.",
+    "strength": "His target tracking is extremely accurate and he ignores distractions from other players.",
+    "weakness": "Smudge Sticks is breaking his focus on target immediately."
+  },
+  "49": {
+    "culture": "Christian & Western Demonology",
+    "lore": "An evil, unclean entity from classic exorcism chronicles who attacks with unsavory aggression living without provocation.",
+    "behavior": "The most aggressive hunter; can attack at any time regardless of the team's sanity.",
+    "strength": "Can start a hunt at 70% sanity or even at 100% via its unique attack skills, with minimal cooldown.",
+    "weakness": "Crucifixes have an enlarged protection radius (5 meters instead of 3 meters) against a Demon."
+  },
+  "50": {
+    "culture": "Arabic & Islamic Tradition",
+    "lore": "A creature created from smokeless fire that has superhuman speed, free will and a strong bond with energy.",
+    "behavior": "Used the electrical current of the building to fire at high speed on distant targets.",
+    "strength": "Travels at raging speed as soon as he sees a player remotely while the fuse box is on.",
+    "weakness": "Can never turn off the main switch and lose its speed advantage when the power is off."
+  },
+  "51": {
+    "culture": "Scandinavian & Demonological Lore",
+    "lore": "A restless spirit from northern European traditions that makes complaining noises at night but sneaks silently at its prey.",
+    "behavior": "Extreme silence during a hunt; His footsteps can't be heard until he's already close.",
+    "strength": "Footsteps and voices during a hunt are only audible within 12 meters.",
+    "weakness": "Produces much more psychic sounds on the Parabolic Microphone."
+  },
+  "52": {
+    "culture": "Oriental & Demonological Tradition",
+    "lore": "An entity that ages rapidly when it is in the vicinity of living souls, with its initial anger slowly decreasing.",
+    "behavior": "Starts the mission extremely fast and aggressively, but gets slower as players spend time with him.",
+    "strength": "At the beginning of the contract can attack 75% sanity at raging speed.",
+    "weakness": "The longer players stay in his room, the older, slower and weaker he gets."
+  },
+  "53": {
+    "culture": "Dutch & Belgian Demonology (De Ogen)",
+    "lore": "An all-seeing shadow entity from the Low Countries that is in fog and darkness and sees through every hiding place.",
+    "behavior": "Always know exactly where every player is hiding, but slows to crawl as soon as he gets close.",
+    "strength": "Hiding in cabinets does not work: It goes straight to the nearest player.",
+    "weakness": "As soon as he comes within a few meters of a player, his speed drops dramatically allowing you to easily turn him around."
+  },
+  "54": {
+    "culture": "Ars Goetia (Lemegaton)",
+    "lore": "The first king of hell in the Ars Goetia, depicted with three heads, ruling over invisibility and cunning deception.",
+    "behavior": "Can make itself invisible for long periods during manifestations and rarely show footsteps.",
+    "strength": "Very long invisibility phases during blinking in a hunt.",
+    "weakness": "Leave clear EMF 5 peaks at each interaction."
+  },
+  "55": {
+    "culture": "Ars Goetia & Pseudomonarchia Daemonum",
+    "lore": "A powerful king of demonology announced by trumpeting and master is in knowledge and manipulation.",
+    "behavior": "Controls the room with loud auditory manifestations and lowers the sanity of groups.",
+    "strength": "Can confuse large groups of players with false sound sources at the same time.",
+    "weakness": "Crucifixes block his attacks reliably."
+  },
+  "56": {
+    "culture": "Book Tobit & Talmudic Demonology",
+    "lore": "The demon of anger and destruction that disturbs domestic peace and crushes objects with violence.",
+    "behavior": "Extremely destructive; throws away objects and closes doors with maximum force.",
+    "strength": "High activity and accelerated rage-building when players enter his room.",
+    "weakness": "Short cooling time between events, making it easy to locate."
+  },
+  "57": {
+    "culture": "Dead Sea Roles & Classical Demonology",
+    "lore": "The demon of lawlessness and darkness that hates light and sabotages electronic tools.",
+    "behavior": "Constantly switches off the fuse box and room lights and feeds on total darkness.",
+    "strength": "Accelerates noticeably when the whole building is out of power.",
+    "weakness": "Losing power once power is restored and lights on."
+  },
+  "58": {
+    "culture": "Revelation & Hebrew Demonology",
+    "lore": "The angel of the abyss and destruction, associated with bottomless darkness and suffocating despair.",
+    "behavior": "Leave behind a heavy pressure atmosphere that steadily exhausts the sanity of each team member.",
+    "strength": "Longer hunting time of 40 seconds and high line of sight acceleration.",
+    "weakness": "Smudge Sticks will hold him for 100 seconds."
+  },
+  "59": {
+    "culture": "Book of Enoch",
+    "lore": "A fallen watchman who brought forbidden knowledge and was banished to the rugged desert of Dudael.",
+    "behavior": "Responds intensely to human communication and writes comprehensive warnings in the book.",
+    "strength": "Writes almost immediately to the Ghost Writing Book as soon as it's nearby.",
+    "weakness": "Doesn't like bright UV light and candles."
+  },
+  "60": {
+    "culture": "Mesopotamic & Hebrew Demonology",
+    "lore": "An ancient night demon from Babylonian and Hebrew texts wandering in the darkness and besieging single travellers.",
+    "behavior": "Preferably hunts isolated players in the dark and uses whisperings to lure them.",
+    "strength": "Can teleport to a player only on another floor.",
+    "weakness": "Stays away from large groups of players who stay close together."
+  },
+  "61": {
+    "culture": "New Testament & Medieval Demonology",
+    "lore": "The demon of greed and possession that reacts fiercely when researchers touch or take objects.",
+    "behavior": "Guards the objects in his room with extreme jealousy and attacks when stuff is moved.",
+    "strength": "Every time a player picks up an item in his room, his anger rises immediately.",
+    "weakness": "As long as players do not take anything from the building, he remains remarkably calm."
+  },
+  "62": {
+    "culture": "Old Near East & Demonology",
+    "lore": "The 'Lord of Flying', a powerful prince of demonology associated with decay, buzzing sounds and pollution.",
+    "behavior": "Fills the room with a ominous hum on the Parabolic Mic and lowers the room temperature.",
+    "strength": "Causes rapid sanity decline in its vicinity and gives strong EMF peaks.",
+    "weakness": "Smudge Sticks drive him straight out of his active room."
+  },
+  "63": {
+    "culture": "Ars Goetia & Grand Grimoire",
+    "lore": "A grandduke of hell who answers about past and future, but is known for his suffocating breath.",
+    "behavior": "Very communicative through Spirit Box and Ghost Writing, but punishes players who talk to him for too long.",
+    "strength": "Every Spirit Box question he answers significantly reduces the sanity of the questioner.",
+    "weakness": "High chance of quick proof that will make the contract easy to solve."
+  },
+  "64": {
+    "culture": "Medieval Demonology",
+    "lore": "The demon of ease and misleading inventions that appeases researchers with apparent rest before he strikes.",
+    "behavior": "Seems to be completely inactive for a long time, and then suddenly start a long, deadly hunt.",
+    "strength": "Low prior activity gives teams a false sense of security.",
+    "weakness": "Moves relatively slowly during his hunts."
+  },
+  "65": {
+    "culture": "Biblical & Demonological Tradition",
+    "lore": "A colossal primal being from the depths of the sea that stands for irrepressible chaos and overwhelming power.",
+    "behavior": "Dominates large spaces and cellars and affects all the water sources in the building.",
+    "strength": "Huge detection radius and high resistance to interruption during a hunt.",
+    "weakness": "Feels less at home in high attics far from the foundation."
+  },
+  "66": {
+    "culture": "Medieval Demonology (Cramer)",
+    "lore": "A night demon draining the life force of sleeping and exhausted victims.",
+    "behavior": "Focus on the player with the lowest sanity in the team and pursue it at high speed.",
+    "strength": "Accelerates significantly when he is chasing a player with less than 30% sanity.",
+    "weakness": "Players with high sanity (above 70%) are at significantly slower risk."
+  },
+  "67": {
+    "culture": "Medieval Demonology",
+    "lore": "A seductive night demon who with whispering voices and deceptive manifestations draws players away from their group.",
+    "behavior": "Uses frequent manifestations and Spirit Box voices to get players isolated.",
+    "strength": "Manifestations attract players magnetically and cause heavy sanity drain.",
+    "weakness": "Stay away from Crucifixes and bright flashlights."
+  },
+  "68": {
+    "culture": "Assyrian & Babylonian Demonology",
+    "lore": "The king of the demons of the southwest wind, known for its monstrous appearance and bringing fever and storms.",
+    "behavior": "Controls air currents, opens windows and doors and allows the temperature to swing.",
+    "strength": "Very fast movement through corridors and frequent door manipulations.",
+    "weakness": "Leave clear UV traces and EMF 5 peaks."
+  },
+  "69": {
+    "culture": "Old Canaanite & Demonological Lore",
+    "lore": "A dreaded antiquity entity associated with fire, sacrifice and unbearable cruelty.",
+    "behavior": "Just gets stronger by heat and reacts aggressively to electronics and light sources.",
+    "strength": "Unlike other spirits, he doesn't scare easily of fire and candles.",
+    "weakness": "Low base speed allowing teams to keep him at bay."
+  },
+  "70": {
+    "culture": "Ars Goetia (Prins of Hell)",
+    "lore": "A great prince from the Ars Goetia who appears in the form of a crowned owl and knows the secrets of stars and herbs.",
+    "behavior": "Watches players silently from dark corners before he suddenly strikes.",
+    "strength": "Minimum sound footsteps and sharp vision in the dark.",
+    "weakness": "Reacts very quiet and predictable as long as players do not run."
+  },
+  "71": {
+    "culture": "Ars Goetia (President of Hell)",
+    "lore": "A powerful president of hell who appears as a raven and is known for destroying buildings and deceiving enemies.",
+    "behavior": "Sabotizes doors, lights and equipment to break the coordination of large teams.",
+    "strength": "Disturbs radio and voice communication at a greater distance than usual.",
+    "weakness": "Always leave clear marks on doors and switches."
+  },
+  "72": {
+    "culture": "Ars Goetia (Markies of Hell)",
+    "lore": "A dreaded marquis of hell that appears with the head of a night owl and a sharp sword, notorious for sowing discord and bloodshed.",
+    "behavior": "A ruthless pursuer who becomes more aggressive when players are close together.",
+    "strength": "Accelerates when multiple players simultaneously walk in his line of sight.",
+    "weakness": "Spreading and staying out of sight breaks his pursuit fastest."
+  },
+  "73": {
+    "culture": "Malaysian & Indonesian Folklore",
+    "lore": "An evil nature and ancestor spirit from Southeast Asia that feeds on freezing cold and often wanders around foggy mountains and abandoned houses.",
+    "behavior": "Moves very quickly in cold rooms and slows down in warm rooms; blows visible ice breath during hunts.",
+    "strength": "Reaches top speed in spaces below freezing point and never needs line of vision acceleration.",
+    "weakness": "Never turns on the fuse box; In heated rooms he is extremely slow."
+  },
+  "74": {
+    "culture": "Scandinavian Nordic Folklore",
+    "lore": "The souls of unbaptized children from Swedish and Norwegian sages who jump at night and force them to carry to sacred ground.",
+    "behavior": "Slows down players in its direct shadow and whispers ominously in the dark.",
+    "strength": "Provides a noticeable heaviness and sanity loss to players who only walk in dark corridors.",
+    "weakness": "Bright flashlights and candles drive away its effect immediately."
+  },
+  "75": {
+    "culture": "Mexican & Latin American Folklore",
+    "lore": "The 'Crying Woman' wandering along rivers and canals while crying desperately for her lost children.",
+    "behavior": "Her heartbreaking crying is heard from a long distance through the Parabolic Mic and drains sanity.",
+    "strength": "Players can disorient with her howling and open cranes throughout the building.",
+    "weakness": "Because of her loud crying during a hunt, the whole team always knows exactly where she's going."
+  },
+  "76": {
+    "culture": "Puerto Rican & Latin American Folklore",
+    "lore": "A sneaking night predator with spines along the back that silently strikes in the dark and leaves deep claw marks.",
+    "behavior": "Extremely agile and fast hunter who strikes from ambush without prior warning.",
+    "strength": "High sprint speed and minimal electronic interference until it's already close.",
+    "weakness": "Leave clear UV claw marks and has a relatively short hunting time."
+  },
+  "77": {
+    "culture": "Algonquin & North American Folklore",
+    "lore": "A starving, man-eating winter spirit from the northern forests that brings with it insatiable hunger and bitter freezing cold.",
+    "behavior": "Ruthless chaser in the cold; the lower the temperature and the more players run, the faster he gets.",
+    "strength": "Unfamiliar speed in freezing rooms and very aggressive hunting style.",
+    "weakness": "Heat sources and illuminated spaces are slowing down his pursuit."
+  },
+  "78": {
+    "culture": "Navajo & Southwest American Tradition",
+    "lore": "A dark shapeshifter who takes the form and voice of animals or other people to deceive victims.",
+    "behavior": "Boat the behavior, speed and even ghost orbs of other entities.",
+    "strength": "Can change during a contract what spirit behavior he imitates, which makes identification difficult.",
+    "weakness": "Always shows Ghost Orbs as an additional landmark next to his three regular proofs."
+  },
+  "79": {
+    "culture": "Malaysian & Indonesian Ghost Stories",
+    "lore": "The vengeful spirit of a woman who died in childbirth, announced by the sweet smell of flowers that turns into smell.",
+    "behavior": "Switches between deceptive calmness and sudden, raging attacks as players approach her.",
+    "strength": "Can teleport behind players standing alone in a corridor.",
+    "weakness": "Smudge Sticks and bright flashlights disrupt her attack immediately."
+  },
+  "80": {
+    "culture": "Malaysian & Southeast Asian Folklore",
+    "lore": "A nocturnal appearance whose head floats through the darkness with a gently brilliant light.",
+    "behavior": "Leave floating orbs and tracks in dark rooms without ever making footsteps.",
+    "strength": "Fully silent movement over the floor during a hunt.",
+    "weakness": "Has a very clear visual appearance making it easy to spot."
+  },
+  "81": {
+    "culture": "Filipino Mythology",
+    "lore": "A fearful shapeshifter from the Philippines who remains unobtrusive during the day and strikes at night with superhuman agility.",
+    "behavior": "Master of ambush; changes during manifestations of form and moves silently.",
+    "strength": "High skill and fast turns during pursuits.",
+    "weakness": "Leave reliable UV tracks and Ghost Writing."
+  },
+  "82": {
+    "culture": "Filipino Visayas-Folklore",
+    "lore": "A winged night creature that splits into two and looks down on prey from rooftops and high floors.",
+    "behavior": "Very active on top floors and attics and shows clear shadows on the D.O.T.S. projector.",
+    "strength": "Fast movement between floors and high D.O.T.S. activity.",
+    "weakness": "Losing speed and activity in basements."
+  },
+  "83": {
+    "culture": "Filipino Forest & Bergfolklore",
+    "lore": "A long, lean figure with the head of a horse that lets travellers get lost in forests and abandoned buildings.",
+    "behavior": "Confound player navigation by closing doors and making false footsteps sound.",
+    "strength": "High walking speed through long corridors and frequent door interactions.",
+    "weakness": "Very predictable straight trails during a hunt."
+  },
+  "84": {
+    "culture": "Jewish Kabbalist & Eastern European Folklore",
+    "lore": "A restless, displaced soul clinging to living persons or objects to handle unfinished business.",
+    "behavior": "Attaches to a player or object and causes extreme activity around that particular person.",
+    "strength": "Causes high sanity loss in the player to which he temporarily attached.",
+    "weakness": "Smudge Sticks and candles break his bond to the player immediately."
+  },
+  "85": {
+    "culture": "Prague & Jewish Mystic Tradition",
+    "lore": "A rigid, clay-shaped colossus that performs tasks without emotion and is not stopped by ordinary obstacles.",
+    "behavior": "Indestructible, slow powerhouse that knocks doors open and causes heavy vibrations.",
+    "strength": "Is not delayed by doors and has a very long hunting time.",
+    "weakness": "Extremely low base speed allowing players to stay ahead of him on foot."
+  },
+  "86": {
+    "culture": "West African & Caribbean Folklore (Akan)",
+    "lore": "The cunning spin-trickster from Ashanti stories that with intelligence and webs of deception larger opponents are outsmarted.",
+    "behavior": "Set traps with doors and light switches to separate the team.",
+    "strength": "Highest interaction frequency with switches, doors and cameras.",
+    "weakness": "Low attack force and relatively low hunting speed."
+  },
+  "87": {
+    "culture": "Zulu & South African Folklore",
+    "lore": "A small, naughty but dangerous water and shadow spirit sneaking around invisible at night to torment the sleeping.",
+    "behavior": "Small build, quiet and extremely difficult to hit or spot behind furniture.",
+    "strength": "Very low visibility and rapid movement between shelters.",
+    "weakness": "Salt lines and bright lights disrupt his movements."
+  },
+  "88": {
+    "culture": "Xhosa & Zulu Mythology",
+    "lore": "The Lightning Bird from South African traditions that evokes thunderstorm and shoots electric charges at his target.",
+    "behavior": "Charges itself via electronics and thunderstorms, with extreme speed in illuminated rooms.",
+    "strength": "Causes frequent EMF 5-peaks and lightning-fast attacks near equipment.",
+    "weakness": "When all the electronics in his room are switched off, he falls back to normal speed."
+  },
+  "89": {
+    "culture": "Aboriginal Australian Mythology",
+    "lore": "A dreaded swamp and river creature from the Australian dream time stories whose deep roar paralyzes travellers with fear.",
+    "behavior": "Dominates damp spaces and cellars with deafening sounds that cause the sanity to sink.",
+    "strength": "Huge sanity drain when players hear his deep roar.",
+    "weakness": "Slowly outside his favorite room and sensitive to Smudge Sticks."
+  },
+  "90": {
+    "culture": "Australian Outback-Folklore",
+    "lore": "A giant, shy but territorially aggressive wilderness entity that leaves heavy footsteps and broken branches.",
+    "behavior": "Stays at a distance with large groups but attacks directly if his territory is occupied for too long.",
+    "strength": "Throws heavy objects with great power and makes loud heavy footsteps.",
+    "weakness": "Scared of large groups of players with bright flashlights."
+  },
+  "91": {
+    "culture": "Maori Mythology (New Zealand)",
+    "lore": "Powerful guardian spirits and deep-water monsters from the Maori tradition guarding sacred places against unrespectful intruders.",
+    "behavior": "Responds to disruption of his space; The more players scream or rumble, the faster they hunt.",
+    "strength": "Becomes extremely aggressive at high noise levels of the team.",
+    "weakness": "Silence and rest in his room keep his anger low."
+  },
+  "92": {
+    "culture": "Chinese Qing-Dynastie Folklore",
+    "lore": "A stifling vampire from Chinese ghost stories that moves with vast arms and sucks up life energy (Qi).",
+    "behavior": "Moves in rhythmic jumps with high linear speed but difficulty with sharp turns.",
+    "strength": "Extremely fast on straight corridors and sucks sanity empty in its immediate vicinity.",
+    "weakness": "Short line of vision angles and obstacles slow down his rhythmic propulsion considerably."
+  },
+  "93": {
+    "culture": "Chinese Demons & Spirit Leather",
+    "lore": "Malicious natural spirits from Chinese traditions that cause chaos when rules and balance are violated.",
+    "behavior": "Very unpredictable behaviour; quickly switches between total silence and explosive poltergeist activity.",
+    "strength": "High risk of double interactions and sudden EMF 5 peaks.",
+    "weakness": "Short hunting time and clear evidence."
+  },
+  "94": {
+    "culture": "Buddhist & Hindu Tradition",
+    "lore": "The 'hungry spirit' of Asian cosmology, tormented by unbelievable thirst and hunger by greed in a previous life.",
+    "behavior": "Is attracted to objects and equipment that players lay on the ground.",
+    "strength": "Moves and throws all the deposited tools into his room very quickly through space.",
+    "weakness": "Keep your equipment in hand to limit his aggression."
+  },
+  "95": {
+    "culture": "Hindu & Indian Folklore",
+    "lore": "An intelligent mind from ancient Indian stories that houses in cemeteries and imposes riddles and psychological trials on travellers.",
+    "behavior": "Responds intensely to the Spirit Box and answers questions with creepy precision.",
+    "strength": "Very fast Spirit Box and Ghost Writing response and high sanity drain on call.",
+    "weakness": "Low physical activity level as long as no one talks to him."
+  },
+  "96": {
+    "culture": "Hindu & Buddhist Mythology",
+    "lore": "A powerful, shape-shifting demonic warrior from the Ramayana who masters illusions and night ambush.",
+    "behavior": "Combines physical strength with misleading manifestations and high line of vision speed.",
+    "strength": "Very powerful high-speed hunter once he gets a player in sight.",
+    "weakness": "Crucifixes and candles significantly inhibit his rage structure."
+  },
+  "97": {
+    "culture": "Modern Paranormal Research Files",
+    "lore": "A mysterious, formless entity that immemorially copies the characteristics, sounds and behavior of any other known mind.",
+    "behavior": "Imitates a random other spirit from the encyclopedia every few minutes and always shows false Ghost Orbs.",
+    "strength": "Can change at any time between the speed of a Revenant, the aggression of a Demon or the throw of a Poltergeist.",
+    "weakness": "Always shows Ghost Orbs as the fourth fake evidence alongside his 3 real evidence."
+  },
+  "98": {
+    "culture": "Parapsychological Twin Phenomenon",
+    "lore": "Two inseparable minds that are simultaneously active in different places in a building to confuse researchers.",
+    "behavior": "One twin half stays in the main room (slowly), while the other strikes at a distance (fast).",
+    "strength": "Can simultaneously perform two interactions on different floors.",
+    "weakness": "The two halves clearly have different footsteps during hunts."
+  },
+  "99": {
+    "culture": "Modern sleep paralysis & Shadow symptoms",
+    "lore": "A cock-black, human-like shadow with no facial features that appears in eye corners and door openings and suddenly dissolves.",
+    "behavior": "Almost invisible in dark corridors and feeds on the extinction of all light sources.",
+    "strength": "Very hard to see during a hunt due to its dark silhouette and fast blinking phases.",
+    "weakness": "Bright flashlights and room lighting drive him out of a room."
+  },
+  "100": {
+    "culture": "Global Modern Shadow Notifications",
+    "lore": "A long shade with a wide-edged hat and long coat that is seen by thousands of witnesses worldwide at the foot of the body.",
+    "behavior": "Continues to observe calmly from a distance and causes suffocating paralysis and sanity decline.",
+    "strength": "The longer you look at him, the faster you fail sanity and the closer he teleports.",
+    "weakness": "Move steadily and quietly without sudden sprints."
+  },
+  "101": {
+    "culture": "Point Pleasant, West Virginia (1966)",
+    "lore": "A winged, human-like crypted with hypnotic red eyes that was seen just before major disasters and bridge collapses.",
+    "behavior": "Appears as a ominous omen and disrupts all electronic equipment around.",
+    "strength": "Extremely fast displacement and red eye-manifestations that sink the sanity of players.",
+    "weakness": "Short hunting time and leaves clear EMF 5 and D.O.T.S. tracks."
+  },
+  "102": {
+    "culture": "Pine Barrens, New Jersey",
+    "lore": "A winged creature with hooves, bat wings and a piercing scream that has been reported for centuries in the forests of New Jersey.",
+    "behavior": "Unsatisfied, loud entity raging through long corridors and piercing screams.",
+    "strength": "Very high base speed and frequent physical interactions with doors.",
+    "weakness": "His loud screams make him easy to follow on the Parabolic Mic."
+  },
+  "103": {
+    "culture": "Modern Internet & Bos-Sightings",
+    "lore": "A pale, emaciated human-like creature with long claws that sneaks on his hands and feet and spies on sleeping victims.",
+    "behavior": "Sneaking hunter who stays low on the ground and hits lonely players at explosive speed.",
+    "strength": "Almost inaudible until he launches the attack and sprints on his prey.",
+    "weakness": "Groups of three or more players who aim their flashlight at him slow him down."
+  },
+  "104": {
+    "culture": "Modern North American City legends",
+    "lore": "Kids with cock black eyes without iris knocking on doors at night and asking monotonous voice to be let in.",
+    "behavior": "Fits repeatedly on doors and windows and waits for players to open a door.",
+    "strength": "Once a player opens a door during his knock event, his anger rises directly to hunt level.",
+    "weakness": "Closed doors hold him back for a long time before he forces them."
+  },
+  "105": {
+    "culture": "German & Modern Paranormal Psychology",
+    "lore": "The exact doppelganger of a living person whose appearance in folklore is considered a ominous omen.",
+    "behavior": "Takes the appearance of one of the connected players in the lobby to mislead the team.",
+    "strength": "In an 8-16 player lobby he walks between the group without being noticed immediately until the hunt starts.",
+    "weakness": "Has no flashlight beam and gives a clear EMF result from close range."
+  },
+  "106": {
+    "culture": "Fresno, California (2007)",
+    "lore": "A thin, white shape without arms that consists almost entirely of long legs and is captured with a floating step on security cameras.",
+    "behavior": "Very clearly visible on cameras and D.O.T.S., but moving with a strange, floating pass.",
+    "strength": "Quiet footsteps and quick movement through open spaces.",
+    "weakness": "Relatively timid and has a low Hunt threshold."
+  },
+  "107": {
+    "culture": "Braxton County, West Virginia (1952)",
+    "lore": "A three-meter-high floating entity with glowing eyes and a kick-shaped cap, accompanied by a suffocating metallic nebula.",
+    "behavior": "Fills his room with electronic interference and lowers temperature and air quality.",
+    "strength": "Disturbs all flashlights and meters within a massive radius of 20 meters.",
+    "weakness": "Because of the heavy interference, you always know exactly which floor it is on."
+  },
+  "108": {
+    "culture": "Dover, Massachusetts (1977)",
+    "lore": "A small, pissy creature with a large watermelon-shaped head and glowing orange eyes crawling along stone walls.",
+    "behavior": "Shade but fast entity diving away for bright light and creeping along walls.",
+    "strength": "Hard to spot in dark corners and accelerates as soon as it is cornered.",
+    "weakness": "Short hunting time and high probability of D.O.T.S. sightings."
+  },
+  "109": {
+    "culture": "Modern Digital & Bos Mythology",
+    "lore": "An unnaturally long, faceless figure in a dark suit that disrupts electronic recordings and haunts victims.",
+    "behavior": "Causes heavy visual noise on cameras and teleports without footsteps behind players.",
+    "strength": "Looking at the entity causes immediate static noise and rapid sanity drain.",
+    "weakness": "Slow running speed; mostly uses teleportation during events."
+  },
+  "110": {
+    "culture": "Modern Nightly City Folklore",
+    "lore": "A strange figure with an unnaturally wide, rigid smile that approaches at night dancing through empty streets and corridors.",
+    "behavior": "Move in an unpredictable way and smile gently near lonely players.",
+    "strength": "Accelerates unexpectedly when players run away without looking back.",
+    "weakness": "Leave clear UV prints and Spirit Box responses."
+  },
+  "111": {
+    "culture": "Kelly-Hopkinsville, Kentucky (1955)",
+    "lore": "Small, metallic shiny creatures with pointed ears and claws besieged a farm for hours and floated in front of windows.",
+    "behavior": "Curious, hyperactive entity tapping windows and continuously moving objects.",
+    "strength": "Extremely high frequency of interaction with windows, doors and loose objects.",
+    "weakness": "Low aggression and short hunts as long as players don't panic."
+  },
+  "112": {
+    "culture": "Loveland, Ohio (1955-1972)",
+    "lore": "An upright amphibious cryptide along river banks that produced sparks and strange flashes of light before it disappeared into the water.",
+    "behavior": "Active near water pipes and cellars and produces small electrical sparks and EMF peaks.",
+    "strength": "Combines water affinity with strong EMF 5 and Ghost Orb activity.",
+    "weakness": "Slowly in dry areas on the upper floor."
+  },
+  "113": {
+    "culture": "Elkhorn, Wisconsin (1989",
+    "lore": "A powerful, wolf-like creature on two legs with glowing eyes observed along abandoned country roads and barns.",
+    "behavior": "Powerful, fast hunter that breaks open doors and sprints with high speed.",
+    "strength": "Heavy footsteps, high hunting speed and strong line of sight acceleration.",
+    "weakness": "Smudge Sticks and Crucifixes are holding him back reliably."
+  },
+  "114": {
+    "culture": "Modern Caves & Tunnel-Sightings",
+    "lore": "A pale, oblong cave creature that moves with unnatural agility over ceilings, walls and dark cellars.",
+    "behavior": "Feels at home in basements, tunnels and narrow corridors where he strikes at a very fast rate.",
+    "strength": "Extra high speed in cellars and corridors without daylight.",
+    "weakness": "Bright light blinds him and slows his pursuit."
+  },
+  "115": {
+    "culture": "Classic & Modern Mythological Cryptide",
+    "lore": "A terrifying apparition whose direct look causes victims to freeze as petrified from fear of death.",
+    "behavior": "Delays players who look directly in their face during a manifestation or hunt.",
+    "strength": "Direct eye contact during a manifestation causes severe sanity drain and disorientation.",
+    "weakness": "Looking away or looking to the ground completely prevents its gaze effect."
+  },
+  "116": {
+    "culture": "Borley Rectory, England (1929)",
+    "lore": "Inspired by the most famous haunted house in England, known for written messages on walls, ringing bells and ghosts.",
+    "behavior": "Communicates intensively through written texts, ringing sounds and sudden cold spots.",
+    "strength": "Almost always writes first in the Ghost Writing Book and leaves clear UV tracks.",
+    "weakness": "Predictable behavior and average hunting speed."
+  },
+  "117": {
+    "culture": "Adams, Tennessee (1817.1921)",
+    "lore": "One of the most famous poltergeist issues in American history, where an invisible voice spoke, sang and cast objects.",
+    "behavior": "Combines clear Spirit Box voices with aggressive poltergeist throws.",
+    "strength": "Very active with both sound and physical objects in each room.",
+    "weakness": "Responds fairly to all research tools that quickly gathers evidence."
+  },
+  "118": {
+    "culture": "Raynham Hall, Norfolk (1936)",
+    "lore": "The famous veiled ghost appearance on the oak staircase of Raynham Hall, captured on one of the most famous ghost pictures ever.",
+    "behavior": "Hovers stately over stairs and embroidery and likes to appear on cameras.",
+    "strength": "Increased demonstration opportunities on stairs and in central halls.",
+    "weakness": "Very quiet, slow hunt speed."
+  },
+  "119": {
+    "culture": "Brimsdown, London (1977-1979)",
+    "lore": "A notorious British poltergeist-business characterized by knocking sounds in walls, flying toys and a deep, grating voice.",
+    "behavior": "Hits on walls, throws objects away and speaks with a heavy voice through the Spirit Box.",
+    "strength": "Huge physical activity when multiple players are in the room.",
+    "weakness": "Losing his energy in empty spaces without loose objects."
+  },
+  "120": {
+    "culture": "Modern Paranormal Observation Files",
+    "lore": "A silent, all-knowing presence that researchers observe from shadows and only strikes when all the evidence is gathered.",
+    "behavior": "Stays calm during the investigation, but gets furious as soon as the team captures the 2nd or 3rd piece of evidence.",
+    "strength": "Every time players register a piece of evidence increases his anger and hunt speed permanently.",
+    "weakness": "As long as no evidence has been registered, he is extremely passive and slow."
+  },
+  "121": {
+    "culture": "Limburg & Brabant (18th Century)",
+    "lore": "The infamous ghostly predator gang from Limburg sages who rode on fiery goats through the night sky and made a dark pact on lonely heath fields.",
+    "behavior": "Extremely fast, restless appearance that rages through corridors in stormy bumps and breaks open doors.",
+    "strength": "Very high basic speed and aggressive door-manipulation when players are gathered in large groups.",
+    "weakness": "Crucifixes and candles break their dark pact and drastically reduce their attack force."
+  },
+  "122": {
+    "culture": "Dutch Maritime Folklore (17th Century)",
+    "lore": "The cursed ghost ship of Captain Willem van der Decken that is doomed forever Cape the Good Hope to sail in a glowing red mist.",
+    "behavior": "Covers his room with ice-cold sea fog, shows heavy footsteps and disrupts all electronics.",
+    "strength": "Causes severe sanity drain and EMF failures in any room with water pipes or basements.",
+    "weakness": "Move steadily and predictable without sudden sprints."
+  },
+  "123": {
+    "culture": "Zeeland & Flemish Waterfolklore",
+    "lore": "An evil water and plague spirit from Zeeland who jumps on the shoulders at night and becomes heavy until they fall exhausted.",
+    "behavior": "Slows down nearby players during a hunt with an invisible, heavy pressure on their shoulders.",
+    "strength": "Players within 6 meters of the Ossaert cannot sprint and lose quickly sanity.",
+    "weakness": "Flights through running water or lighting a Smudge Stick shakes him off immediately."
+  },
+  "124": {
+    "culture": "Brabant & Flemish People's Tradition",
+    "lore": "A shapeshifting demonic dog or black ghost with rattling chains that jumps travellers at lonely intersections.",
+    "behavior": "Announced by rattling chains; sprints on isolated players with enormous speed.",
+    "strength": "Extremely fast line of sight pursuit and loud chain noises that sow panic.",
+    "weakness": "Through his rattling chains you can hear him coming from far before the hunt begins."
+  },
+  "125": {
+    "culture": "Drenthe & Overijsselse Veenfolklore",
+    "lore": "Floating bluish flames over swamps and peatlands, according to popular belief the restless souls of unbaptized children or surveyors.",
+    "behavior": "Hovers silently through rooms like a misleading orb that draws players away from the exit.",
+    "strength": "Creates fake light sources and Ghost Orbs to ambush researchers.",
+    "weakness": "Very low physical force and scares back from bright flashlights."
+  },
+  "126": {
+    "culture": "North Brabant & Peel-Sagen",
+    "lore": "The spirit of an unfair surveyor from the Peel who at night like a fiery, glowing stature with a burning measuring chain moves his boundary stones.",
+    "behavior": "Leave burning tracks and electronic interferences as soon as players move objects into his room.",
+    "strength": "Extremely territorial; attack almost immediately when someone takes stuff from his room.",
+    "weakness": "His glowing appearance is visible even in the pitch dark."
+  },
+  "127": {
+    "culture": "Drenthe Heide- & Hondsrug-Sagen (Schoonoord)",
+    "lore": "The two infamous giant noovers of the Ellertsveld who trapped travellers on the moors with tense wires and bells.",
+    "behavior": "Used sounds and door traps to isolate players from the team before he strikes.",
+    "strength": "Can suddenly close indoor doors as one player enters a room.",
+    "weakness": "Because of its rigid size, it makes heavy, slow footsteps."
+  },
+  "128": {
+    "culture": "Old Dutch & Frisian Huisfolklore",
+    "lore": "A sneaking night spirit from Frisian and Dutch folk tales that crawls through the keyhole to suffocate sleepers.",
+    "behavior": "Can sneak through closed doors and empty the sanity of players in dark bedrooms.",
+    "strength": "Doesn't lose speed at closed indoor doors and hunts much earlier in the dark.",
+    "weakness": "Bright lighting and open doors significantly reduce his activity."
+  },
+  "129": {
+    "culture": "Veluwese & Gelderse Sagen (Arnhem / Velp)",
+    "lore": "A pitch black ghost dog with fiery eyes that appears on foggy Veluwe forest paths and estates as ominous omens.",
+    "behavior": "High-speed chaser on long passages and outer trails that constantly hunt his target.",
+    "strength": "Extremely high sprint speed once he gets a player in sight.",
+    "weakness": "Stays at a distance with large groups of players who shine flashlights on him."
+  },
+  "130": {
+    "culture": "Wadden Islands & Zuiderzee-Folklore",
+    "lore": "The whimsical ship and beach spirit of the Wadden Islands that warns with knock signals but locks caskets and doors in case of trouble.",
+    "behavior": "Manipulates doors, light switches and electronics to throw researchers on the wrong foot.",
+    "strength": "Highest speed of interaction with switches and doors throughout the building.",
+    "weakness": "Relatively low hunting speed and short hunting time."
+  },
+  "131": {
+    "culture": "Gelderse Kasteelsagen (Doorwerth)",
+    "lore": "The restless spirit from the cellars of Castle Doorwerth on the Rhine, known for heavy chains, icy tour and sudden appearances.",
+    "behavior": "Dominates cellars and stone corridors with freezing cold and heavy poltergeist activity.",
+    "strength": "Lowers the temperature in cellars and adjacent rooms extremely quickly.",
+    "weakness": "Moves slowly and predictable on upper floors."
+  },
+  "132": {
+    "culture": "Frisian Sagen (Stavoren / IJsselmeer)",
+    "lore": "The proud, cursed merchant's widow whose pride led to the downfall of Stavors, whose spirit still watches over riches and objects.",
+    "behavior": "Reacts furiously when players pick up objects and throws valuables through the room.",
+    "strength": "Any interaction of players with items increases her anger and sanity drain.",
+    "weakness": "Leave clear Ghost Writing and EMF 5 tracks if you leave her room alone."
+  },
+  "133": {
+    "culture": "Brabant Kempen-Sagen (Hoogeloon)",
+    "lore": "The ancient king of the earth in the Brabant Kempen whose death was announced with a mysterious voice over the heath.",
+    "behavior": "Very communicative via the Spirit Box but remains almost invisible in low shadows.",
+    "strength": "Quickly responds to the Spirit Box and moves silently at eye level.",
+    "weakness": "Very low aggression and short hunts as long as players remain respectful."
+  },
+  "134": {
+    "culture": "Dutch Polder- & Haarlemmermeer-Folklore",
+    "lore": "The dreaded personification of the advancing water that swallowed for centuries Dutch dikes and polders before the ground tame him.",
+    "behavior": "Ruthless, fast water entity that opens cranes and hunts players into damp spaces.",
+    "strength": "Extreme speed in cellars, bathrooms and rooms with running water.",
+    "weakness": "In dry rooms with heating on, he loses his speed."
+  },
+  "135": {
+    "culture": "North Holland Chronicles (1403)",
+    "lore": "The mysterious sea creature that was captured in the Purmer Lake after a stormy flood and silently lived among the people but always longed back to the sea.",
+    "behavior": "Silent, melancholic entity that slowly exhausts the sanity of players and suddenly strikes.",
+    "strength": "Silent footsteps and strong attraction on single players.",
+    "weakness": "Leave clear UV prints and D.O.T.S. silhouettes."
+  },
+  "136": {
+    "culture": "Rijk van Nijmegen & Berg en Dal Sagen",
+    "lore": "The dark figure from Nijmegen hills that defends his soul and hill with fire, sulfur smell and sudden rage outbursts.",
+    "behavior": "Very aggressive demonic entity that shuts doors and sabotages the fuse box.",
+    "strength": "High hunting threshold and rapid rage-building when players enter his room.",
+    "weakness": "Crucifixes and Smudge Sticks block him very effectively."
+  },
+  "137": {
+    "culture": "Veluwezoom (Rheden / Velp)",
+    "lore": "The lonely, mist-hulled stature that at dusk wanders over the hills of the Posbank and leaves walkers in the dense mist lost.",
+    "behavior": "Appears in dense mist, disrupts orientation and moves at unpredictable speed.",
+    "strength": "Blinks very slowly during a hunt and is difficult to follow in dark corridors.",
+    "weakness": "Reliable on both Spirit Box and D.O.T.S. Projector."
+  },
+  "138": {
+    "culture": "Gelderse Kasteelfolklore (Vases)",
+    "lore": "The grieving white appearance of Castle de Cannenburch that floats over the courtyard and stairs at night in search of her lost lover.",
+    "behavior": "Floats quietly over stairs and galleries and leaves icy spots.",
+    "strength": "No audible footsteps during events and quick sanity drain at eye contact.",
+    "weakness": "Very calm as long as players don't scream or disturb her room."
+  },
+  "139": {
+    "culture": "Limburg & Kempische Weerwolf-Sagen",
+    "lore": "The cursed shapeshifter from Limburgish folk tales who takes on a wolf-like form at full moon with a belt.",
+    "behavior": "Explosive animal hunter sprinting at unprecedented speed on line of sight.",
+    "strength": "Highest line of sight acceleration in his category and aggressive assault force.",
+    "weakness": "Always leave clear UV claw marks on doors."
+  },
+  "140": {
+    "culture": "Achterhoekse & Twente Oogstfolklore",
+    "lore": "The mysterious field demon from the Achterhoek who hides among the high choirs and grabs anyone who enters her domain carelessly.",
+    "behavior": "Wait patiently in her favorite room and strike mercilessly as soon as a player gets too close.",
+    "strength": "Extremely dangerous within her own room with rapid attack response.",
+    "weakness": "Hardly ever leave her favorite room to hunt on other floors."
+  },
+  "141": {
+    "culture": "Antwerp & Scheldt-Folklore",
+    "lore": "The giant, shape-shifting plague that towers over houses and streets at night and scares drunks and night owls.",
+    "behavior": "Can change size and speed depending on the size of the room in which it is running.",
+    "strength": "In large halls and open spaces he is fast and unmissable.",
+    "weakness": "In tight rooms and corridors he moves clumsy and slow."
+  },
+  "142": {
+    "culture": "Limburgse & Maaslandse Sagen (Rutten / Tongeren)",
+    "lore": "The ancient shadow of pilgrimage from the Maasland, which wanders around in quiet chapels and old farmhouses and responds to spells.",
+    "behavior": "Very sensitive to ritual objects; Responds violently to Crucifixes and Smudge Sticks.",
+    "strength": "Causes strong EMF peaks and writes extensive messages in the book.",
+    "weakness": "Loves silence; loud noises and crowds force him to attack."
+  },
+  "143": {
+    "culture": "Peel & Venlo Sagen (Black Water)",
+    "lore": "The drowned knights and monks of the Black Water near Venlo, where according to the saga bells still ring under the dark water.",
+    "behavior": "Show ghostly bell and water sounds on the Parabolic Mic and pull sanity down.",
+    "strength": "Combination of ice cold temperature and strong water interactions.",
+    "weakness": "Relatively low walking speed on dry upper floors."
+  },
+  "144": {
+    "culture": "Frisian Forests & Veen-Sagen",
+    "lore": "A burning, floating form of the Frisian Forests that rages through locks and paths at night and follows whoever challenges him to the front door.",
+    "behavior": "Responds directly to provocation and voice with a fast chase.",
+    "strength": "As soon as players call his name or challenge him through Spirit Box, his anger rises.",
+    "weakness": "As long as no one challenges him, he stays at a safe distance."
+  },
+  "145": {
+    "culture": "North Brabant Kempen (Hapert / Bladel)",
+    "lore": "The infamous witch leader of the Brabant Kempen, who, according to the sage after her death, was still at the Witches Tree over the heath.",
+    "behavior": "Curses players who enter her room and pulls their sanity down in the dark very quickly.",
+    "strength": "High sanity drain and aggressive response to voice through the Spirit Box.",
+    "weakness": "Smudge Sticks and burning candles break her curse immediately."
+  },
+  "146": {
+    "culture": "Rozendaal & Velp (Rosendael Castle)",
+    "lore": "The restless shadow around the Deceivers and the old tower of Castle Rosendael, where betrayal and drowned love echoed for centuries.",
+    "behavior": "Manipulates water sources and doors to separate researchers.",
+    "strength": "Automatically activates cranes and leaves clear EMF 5 and UV tracks.",
+    "weakness": "Moving slowly outside damp spaces and cellars."
+  },
+  "147": {
+    "culture": "Velp & Rozendaal (Beekhuizerbeek)",
+    "lore": "The nebula-like women's stylus that floats along the streams and streams between Velp and Rozendaal at dusk and lures hikers into the swamp.",
+    "behavior": "Floats silently along water wells and pulls down the sanity of lonely researchers.",
+    "strength": "No audible footsteps during events and strong attraction on single players.",
+    "weakness": "Bright lighting and group formation keep her completely at bay."
+  },
+  "148": {
+    "culture": "Velp (Veluwezoom & Landgoed Billion)",
+    "lore": "The tragic appearance from the famous Velpse sage of Beautiful Ann, which at dusk strolls along the Beekhuizerbeek and the avenues around Castle Billion.",
+    "behavior": "Appears like a bright, deceptive figure that lures players to cold spaces before she strikes.",
+    "strength": "Her manifestations cause a rapid sanity decline in anyone who looks directly at her.",
+    "weakness": "Blinks very visible during a hunt and is sensitive to Smudge Sticks."
+  },
+  "149": {
+    "culture": "Velp (Castle Billion, founded 1530)",
+    "lore": "The proud noble splendor from the baroque towers and the large hall of Castle Billion in Velp, who still guards her art treasures and peace.",
+    "behavior": "Guards her favorite room with jealousy and knocks over objects once players move something.",
+    "strength": "Every touch of objects in her room accelerates her anger and next attack.",
+    "weakness": "Leave clear Ghost Writing and UV tracks when players remain calm."
+  },
+  "150": {
+    "culture": "Ede (Ginkelse Heide & Oud-Reemst)",
+    "lore": "The mist spirits around the prehistoric tombs at the Ginkelse Heide near Ede, where in the case of ground mist forms from the heath rise and travelers circle.",
+    "behavior": "Gets stronger when a large group of players come together and envelops the room with icy fog.",
+    "strength": "Very active in groups of 4 or more players and reduces the temperature very quickly.",
+    "weakness": "Spread out in small pairs and bright light reduce her activity."
+  },
+  "151": {
+    "culture": "Ede & Veluwse Forests",
+    "lore": "The cursed nobleman of the Gelderse sage who was damned by his father to rage through the woods of Edesh for eternity.",
+    "behavior": "Unstoppable, furious pursuer who with the barking of ghost dogs storms at his prey.",
+    "strength": "Extremely high sprint speed once he gets a player in sight.",
+    "weakness": "Through the loud crying of his mob, his approach is audible from a great distance."
+  },
+  "152": {
+    "culture": "Veenendaal (Inner Field & The Blue Hell)",
+    "lore": "The restless spirit from the marshy Inner Field between Veenendaal and Ede, where peat cutters disappeared in the treacherous peat bog and danced lightly at night.",
+    "behavior": "Move quietly over damp floors and cellars and attract players with cold and darkness.",
+    "strength": "Accelerates in unenlightened, cold spaces and leaves icy footprints.",
+    "weakness": "Bright flashlights and heated rooms slow him down considerably."
+  },
+  "153": {
+    "culture": "Veenendaal (Veenendaalse Vaart & Grebbelinie)",
+    "lore": "The exhausted shadow from the old Veenendaal peat graveyards that with heavy clogs poundes through corridors and tools swing through space.",
+    "behavior": "Heavy physical poltergeist throwing heavy objects and releasing strong EMF 5 peaks.",
+    "strength": "Can throw away multiple objects at once when players provoke him.",
+    "weakness": "Low base speed so teams can easily avoid him during a hunt."
+  },
+  "154": {
+    "culture": "Brummen (Old IJsselstreek & Ghost Farm)",
+    "lore": "The notorious poltergeist from the old farm traditions of Brummen, known for unexplained animal sounds, rattling doors and flying household goods.",
+    "behavior": "Extremely noisy poltergeist throwing doors and objects through the room.",
+    "strength": "Highest frequency of interaction with doors and loose objects in his room.",
+    "weakness": "In an empty room without loose items, he loses almost all his power."
+  },
+  "155": {
+    "culture": "Brums & Prost (The Ghost Tree)",
+    "lore": "The dark appearance bound to the ancient Brummen Ghost Tree, where, according to popular belief, fevers, curses and nightly shadows were chained.",
+    "behavior": "Hangs on to isolated players and descends the room temperature very quickly.",
+    "strength": "Causes heavy sanity drain on players who only walk through dark corridors.",
+    "weakness": "Smudge Sticks and candles break his curse immediately."
+  },
+  "156": {
+    "culture": "Brummen & Zutphen (Kanonsdijk / IJssel)",
+    "lore": "According to the old IJsselsage, a church sank here in the depths on Christmas night; On quiet nights still sounds from the water bells and singing.",
+    "behavior": "Show ghostly bell and singing sounds on the Parabolic Mic and control water sources.",
+    "strength": "Can open taps and hypnotize players with his song and drain sanity.",
+    "weakness": "Slowly outside his favorite room and easily locate via audio."
+  },
+  "157": {
+    "culture": "Animals (Landgoed Hof te Dieren & Veluwezoom)",
+    "lore": "The restless shadow from the lost hunting lock history of Hof te Dieren, where for centuries princes hunted the Veluwezoom before the lock burned down.",
+    "behavior": "Sneaking hunter spying on his target from dark corners at high speed.",
+    "strength": "Strong line of vision acceleration in long corridors and stairwells.",
+    "weakness": "Fear open fire and burning candles through the memory of the lock fire."
+  },
+  "158": {
+    "culture": "Westervoort (IJssel- en Rijnmonding)",
+    "lore": "The silent ferryman from old Westervoort river stories who shows up at night at foggy crossing where Rijn and IJssel split.",
+    "behavior": "Covers his space with cold river fog and manipulates doors to block players' way.",
+    "strength": "Very active in cellars and corridors and significantly lowers the temperature.",
+    "weakness": "Stand by, slow pace during a hunt."
+  },
+  "159": {
+    "culture": "Pigeons (Havezate De Skiphorst)",
+    "lore": "The armored knight of De Magerhorst in Duiven, who fell into a deadly duel during a Christmas night and whose vengeful spirit is still around.",
+    "behavior": "Heavy armored warrior with audible metal clatter that breaks open doors and doesn't stop.",
+    "strength": "Do not be delayed by closed interior doors and cause high sanity damage.",
+    "weakness": "Through the loud clatter of his armor and sword you hear him coming from afar."
+  },
+  "160": {
+    "culture": "Pigeons (Havezate De Ploen)",
+    "lore": "The heavily wounded rival from Duiven whose castle De Ploen burned down in a mysterious way after his duel, and whose shadow competes forever with De Skiphorst.",
+    "behavior": "Furious, restless appearance that disrupts electronics and patrols rooms in a hurry.",
+    "strength": "High base speed and frequent EMF 5 peaks at each interaction.",
+    "weakness": "Candles and Smudge Sticks chase him right back into the shadows."
+  },
+  "161": {
+    "culture": "Loenen & Veluwezoom (Castle Ter Horst)",
+    "lore": "The black armored warrior from ancient Veluwe chronicles who rides at night on the forest roads between Loenen and Dieren.",
+    "behavior": "Heavy, determined pursuit that breaks open doors and knows no mercy at line of sight.",
+    "strength": "High line of vision acceleration and heavy footprints affecting the sanity of bystanders.",
+    "weakness": "Crucifixes and Smudge Sticks are slowing him down."
+  },
+  "162": {
+    "culture": "Groningen (Abdij of Aduard)",
+    "lore": "The silent Cistercian monk from the ancient abbey history that floats through stone corridors with a lantern.",
+    "behavior": "Communicates intensely through written texts and leaves ice cold places in quiet corridors.",
+    "strength": "Writes very quickly in the book and lowers the room temperature very quickly.",
+    "weakness": "Very low walking speed as long as players remain calm and quiet."
+  },
+  "163": {
+    "culture": "'s-Heerenberg (House Bergh Castle)",
+    "lore": "The grieving white shadow on the tilts and stairs of Castle Huis Bergh on the Gelderse border.",
+    "behavior": "Floats silently over stairs and embroidery and suddenly appears behind players.",
+    "strength": "No footstep sounds during manifestations and strong sanity drain at eye contact.",
+    "weakness": "Bright flashlights let her dissolve in the shadows."
+  },
+  "164": {
+    "culture": "Ameland (Hollum / Rixt van het Oerd)",
+    "lore": "The damned beach jutster Rixt van het Oerd who lured a lantern to the sandbanks and found her own son on the beach.",
+    "behavior": "Lures players with misleading orbs and whispering to remote rooms.",
+    "strength": "High manifestation frequency and strong attraction on lonely players.",
+    "weakness": "Losing her speed as soon as she's lured out of damp spaces."
+  },
+  "165": {
+    "culture": "Zutphen & Gelderse IJsselstreek",
+    "lore": "The dreaded fire and fire sign from ancient Gelder city legends, announced by the crow of a ghostly rooster.",
+    "behavior": "Unsatisfied, fiery entity overloading electronics and flashing lights.",
+    "strength": "High activity with electrical devices and strong EMF 5 results.",
+    "weakness": "Candles and Smudge Sticks strongly inhibit his rage-building."
+  },
+  "166": {
+    "culture": "Rhenen & Wageningen (Grebbeberg)",
+    "lore": "The quiet guards of the Grebbeberg and the Grebbeline, where in foggy nights shadows still pass the old ramparts.",
+    "behavior": "Watches players from dark corners and reacts to radio communication.",
+    "strength": "Strong Spirit Box and EMF activity and high resistance to interruption.",
+    "weakness": "Low base speed so players can easily avoid him."
+  },
+  "167": {
+    "culture": "Betuwe (Castle Valuenburg / Faust legend)",
+    "lore": "The notorious poltergeist connected to the castle of Doctor Faustus in Waardenburg, known for flying books and hellish knocking sounds.",
+    "behavior": "Extremely active poltergeist throwing books, chairs and objects through the room with great force.",
+    "strength": "Can throw away multiple objects at once and write aggressively in the book.",
+    "weakness": "In a room without loose objects, his danger drops dramatically."
+  },
+  "168": {
+    "culture": "Gelderland (Loevestein Castle)",
+    "lore": "The spirit of a prisoner who still wanders through the thick walls and towers of Loevestein Castle in search of freedom.",
+    "behavior": "Manipulates doors and locks and leaves clear UV handprints on walls.",
+    "strength": "Lock doors behind players regularly to lock them in rooms.",
+    "weakness": "Short hunting time and predictable running pattern."
+  },
+  "169": {
+    "culture": "Edinburgh, Scotland (17th Century)",
+    "lore": "The restless souls from the underground, bricked alleys of old Edinburgh, known for whispering and touching in the dark.",
+    "behavior": "Feels at home in tight corridors and cellars and reduces the temperature very quickly.",
+    "strength": "Extra high speed in narrow corridors and cellars.",
+    "weakness": "Losing its power in large, open and well lit halls."
+  },
+  "170": {
+    "culture": "Tower of London, England",
+    "lore": "The dark shade from the historic dungeon of the Tower of London, accompanied by the scratch of ravens and heavy footsteps.",
+    "behavior": "Guard his room with heavy footsteps and throw doors close to intruders.",
+    "strength": "High sanity drain when players stay in his room for a long time.",
+    "weakness": "Leave clear EMF 5 and Ghost Writing tracks."
+  },
+  "171": {
+    "culture": "French & Norman Castle",
+    "lore": "The famous White Woman from French castles who appears on bridges and stairs to announce disaster or betrayal.",
+    "behavior": "Hovers over stairs and reacts intensely to human voices.",
+    "strength": "Increased manifestation opportunities when players talk in her vicinity.",
+    "weakness": "Low hunting speed and clear D.O.T.S. sightings."
+  },
+  "172": {
+    "culture": "Northumbria, England (793)",
+    "lore": "The spirit of a fallen Viking warrior on the rugged North Sea coast, shrouded in ice-cold sea nebula and struggle.",
+    "behavior": "Aggressive hunter who accelerates in cold rooms and brutally throws objects away.",
+    "strength": "Strong cold appearance and rapid rage build-up.",
+    "weakness": "Heat and light inhibit his pursuit."
+  },
+  "173": {
+    "culture": "Breton Mythology (France)",
+    "lore": "The dreaded servant of the death from Brittany who with his squatting death cart at night picks up the souls of the dying.",
+    "behavior": "Choose one target at the start and pursue that player with unbearable precision.",
+    "strength": "His chosen target can barely hide from him during a hunt.",
+    "weakness": "Ignores other players completely as long as his chosen target lives."
+  },
+  "174": {
+    "culture": "Gaelic & Scottish Winter Mythology",
+    "lore": "The ancient veiled winter witch from Scottish and Irish mythology who brings storms, frost and darkness across the land.",
+    "behavior": "Controls the temperature of the entire building and reaches top speed in freezing cold.",
+    "strength": "Extreme speed in rooms below freezing.",
+    "weakness": "Very slow in heated rooms."
+  },
+  "175": {
+    "culture": "Orkney Islands, Scotland",
+    "lore": "The most feared sea monster from the Scottish island folklore, a skinless horseman entity spreading disease and suffocating vapour.",
+    "behavior": "Very dangerous, fast water and coastal entity that exhausts electronics and players.",
+    "strength": "High base speed and heavy sanity drain in its vicinity.",
+    "weakness": "Fresh water and Smudge Sticks force him away."
+  },
+  "176": {
+    "culture": "Scottish & Irish Highlands",
+    "lore": "The restless swarm of unforgived souls rushing through the sky at night like a dark cloud to drag lonely victims.",
+    "behavior": "Moves rapidly between rooms and attacks when one player is left behind.",
+    "strength": "Can change favorite room unexpectedly during the contract.",
+    "weakness": "Groups of players who stay close to each other keep the Sluagh at bay."
+  },
+  "177": {
+    "culture": "German & Danish Romantic Folklore",
+    "lore": "The dark Elf King from Germanic forest legends who with sweet promises and whispering seduces travellers in the dark.",
+    "behavior": "Used whispering Spirit Box voices to lure players and drain their sanity.",
+    "strength": "High Spirit Box activity and strong sanity drain in unlit rooms.",
+    "weakness": "Bright lights break his spell immediately."
+  },
+  "178": {
+    "culture": "Alpine & Central European Winterfolklore",
+    "lore": "The horned winter demon from the Alps punishing troublemakers with rattling chains and rods in the dark December nights.",
+    "behavior": "Aggressive, heavy chaser who knocks open doors and becomes furious with noise.",
+    "strength": "Accelerates noticeably when players scream or flip objects.",
+    "weakness": "Through his rattling chains you hear him coming from a long distance."
+  },
+  "179": {
+    "culture": "Austrian & South German Folklore",
+    "lore": "The mysterious winter goddess and spirit appearance from the Alps who inspects houses during the Twelve Nights on order and silence.",
+    "behavior": "Punish teams who make mess or throw stuff, but leave teams alone.",
+    "strength": "High anger-building when players throw items on the ground.",
+    "weakness": "Stays remarkably passive when the team works neatly and quietly."
+  },
+  "180": {
+    "culture": "Slavic River & Molenfolklore",
+    "lore": "The old water spirit from Russian and Czech folk tales that lives near watermills and deep pools and pulls intruders down.",
+    "behavior": "Controls water pipes, bathrooms and cellars and leaves cold tracks.",
+    "strength": "Increased speed in damp spaces and frequent water interactions.",
+    "weakness": "Slow and clumsy on dry upper floors."
+  },
+  "181": {
+    "culture": "Slavic House & Shadowfolklore",
+    "lore": "A small, restless house spirit that lives behind stoves and cellars and keeps residents awake at night with ticking and scratching sounds.",
+    "behavior": "Hyperactive with small objects, light switches and doors in dark rooms.",
+    "strength": "Very high rate of interaction which allows for quick gathering of evidence.",
+    "weakness": "Low assault force and short hunts."
+  },
+  "182": {
+    "culture": "Slavic Forest & Witch Folklore",
+    "lore": "The enigmatic, feared forest witch from Eastern European fairy tales that brings both wisdom and destruction to those who enter her domain.",
+    "behavior": "Unpredictable entity that seems to speak spells through the Spirit Box and let objects float.",
+    "strength": "Combines poltergeist throws with heavy sanity drain.",
+    "weakness": "Smudge Sticks and candles keep her at safe distance."
+  },
+  "183": {
+    "culture": "Romanian Bosmythology",
+    "lore": "The 'Mother of the Forest' from Romanian legends who with complaining voices deceives travellers in the dark but sometimes spares lost.",
+    "behavior": "Boots human voices and footsteps to separate players.",
+    "strength": "Can make false voices sound at a distance from her position.",
+    "weakness": "Very predictable straight trails during a hunt."
+  },
+  "184": {
+    "culture": "Old Greek Mythology",
+    "lore": "A cursed figure of Greek antiquity waiting in dark caves and ruins for her prey and approaching with sizzling sounds.",
+    "behavior": "Sneaky hunter with high line of sight looking for isolated players.",
+    "strength": "Accelerates explosively as soon as she gets a player in sight.",
+    "weakness": "Bright flashlights slow her pursuit."
+  },
+  "185": {
+    "culture": "Greek Underworld-Folklore",
+    "lore": "A shape-shifting demon from the result of Hekate sneaking up on travellers at night with flaming eyes.",
+    "behavior": "Switches visibility and speed during manifestations and disrupts electronics.",
+    "strength": "Can suddenly accelerate during a hunt when electronics are on nearby.",
+    "weakness": "Turn off flashlights to break her trail."
+  },
+  "186": {
+    "culture": "Irish & Welsh Celtic Folklore",
+    "lore": "A whimsical, nocturnal shapeshifter from Celtic stories who takes travelers on wild night trips.",
+    "behavior": "Very unpredictable motion speed and playful but dangerous interactions.",
+    "strength": "High interaction rate with doors, lights and loose items.",
+    "weakness": "Short hunting time and clear evidence."
+  },
+  "187": {
+    "culture": "Welsh Mythology",
+    "lore": "The winged, misty witch from Wales who taps windows with leather wings and calls the name of who soon dies.",
+    "behavior": "Taps windows, floats silently through corridors and lowers the sanity with her call.",
+    "strength": "No audible footsteps and strong sanity drain at manifestations.",
+    "weakness": "Low base speed during direct pursuit."
+  },
+  "188": {
+    "culture": "South German & Swabian Folklore",
+    "lore": "A big, raving night spirit from South German folk tales that brings children and night owls who stay outside after sunset.",
+    "behavior": "Feeds with darkness; the darker the building, the faster and more aggressive it becomes.",
+    "strength": "High base speed when the fuse box is off.",
+    "weakness": "In well lit corridors he moves slowly and hesitantly."
+  },
+  "189": {
+    "culture": "German & Rhineland-Palatinate",
+    "lore": "A sneaking shadow spirit from the Rhineland that jumps travellers on the back and gets heavier every step.",
+    "behavior": "Delays players who are in their immediate vicinity and withdraws their stamina.",
+    "strength": "Players within 5 meters can't run away during a hunt.",
+    "weakness": "Bright flashlights and candles drive its heaviness directly."
+  },
+  "190": {
+    "culture": "Icelandic & Faroese Folklore",
+    "lore": "The 'Hidden People' from Iceland sage that lives invisible next to the people and becomes furious when his resting place is disturbed.",
+    "behavior": "Almost completely invisible until the moment of the attack, but very honest with evidence.",
+    "strength": "Very long invisibility phases during blinking in a hunt.",
+    "weakness": "Hardly attacks as long as players don't scream in his room."
+  },
+  "191": {
+    "culture": "Norwegian Coast & Fisheries Folklore",
+    "lore": "The spirit of a drowned sailor in oilcoat from Norwegian coastal legends who sails half a boat and predicts storm.",
+    "behavior": "Leaves salty traces of moisture and freezing cold and is extremely active around bathrooms and cellars.",
+    "strength": "Strong water and cold interactions and high sanity drain.",
+    "weakness": "Slowly in dry rooms."
+  },
+  "192": {
+    "culture": "Norwegian Waterval-Folklore",
+    "lore": "A mysterious water spirit at waterfalls and streams playing enchanting violin music to attract listeners into the water.",
+    "behavior": "Produces ghostly musical tones on the Parabolic Mic that disorient players.",
+    "strength": "Lowers the sanity of players who capture his music via audio equipment.",
+    "weakness": "Relatively low hunting speed."
+  },
+  "193": {
+    "culture": "Medieval Norway (Trondheim)",
+    "lore": "An historic night ghost from Nordic chronicles who tortured sleeping guards with suffocating visions.",
+    "behavior": "Causes severe visual disturbance and sanity loss in dark rooms.",
+    "strength": "Already hunting at 60% sanity in the dark.",
+    "weakness": "Lighting in the room almost completely stops her aggression."
+  },
+  "194": {
+    "culture": "Japanese Shadow-Yokai Tradition",
+    "lore": "A shadowy variant of Japanese city legends hiding in mirrors and dark corridors to someone speaking.",
+    "behavior": "Reacts explosively to voice and sprint through long corridors.",
+    "strength": "High sprint speed in voice detection.",
+    "weakness": "Silence makes him almost blind at a distance."
+  },
+  "195": {
+    "culture": "Indian & Himalayan-Folklore",
+    "lore": "A shadow from the mountains that descends to settlements by night, and whose shadow brings exhaustion and cold.",
+    "behavior": "Leave behind an icy shadow that weakens players and drains sanity.",
+    "strength": "Strong cold appearance and fast sanity drain.",
+    "weakness": "Bright lighting and fire drive her out immediately."
+  },
+  "196": {
+    "culture": "Venezuelan & Colombian Llanos-Folklore",
+    "lore": "The 'Whisperer/Fluiter', a long, lean form that whistles a ominous melody; It sounds close, then he's far away. It sounds far away, then he's standing next to you.",
+    "behavior": "Misleads players with reverse sound distance; The softer his whistling sounds, the closer he is.",
+    "strength": "Confused teams completely about his actual position during events and hunts.",
+    "weakness": "Average speed as soon as you spot him visually."
+  },
+  "197": {
+    "culture": "Colombian & Amazone-Folklore",
+    "lore": "A fearful forest spirit that lures travelers with a helpless voice into the deep forest before showing her true, ferocious form.",
+    "behavior": "Uses deceptive Spirit Box voices to lure players to dark rooms only.",
+    "strength": "Extremely fast attack on players who separate themselves from the group.",
+    "weakness": "Stays at a distance with large groups of players."
+  },
+  "198": {
+    "culture": "Filipino Mythology",
+    "lore": "A shadowy night creature that walks backwards with its head low to the ground and remains invisible to ordinary eyes.",
+    "behavior": "Moves unpredictable, is barely visible and leaves strong UV and EMF traces.",
+    "strength": "Very short visibility phases during a hunt.",
+    "weakness": "Short hunting time of 25 seconds."
+  },
+  "199": {
+    "culture": "Arnhem Shadow Chronicles & The Devil's House (Ultra-Rare)",
+    "lore": "According to secret Arnhem archives that go back to the construction of the Devil's House in 1543, a second, much older shadow prince awakened under the old vaults of Arnhem: Anhemsedevil2. Where ordinary spirits are bound to one room, this entity controls the soul of the entire building. Eyewitnesses speak of a deep, ominous silence just before all the lights at the same time dim, closing doors from themselves and pulling an icy red glow through the corridors.",
+    "behavior": "Extremely rare supreme entity that controls the entire building, glitches all electronics and combines both shadow and poltergeist forces.",
+    "strength": "Can manipulate doors all over the building at the same time, disrupt electronics and build up his speed as soon as he has a target in sight.",
+    "weakness": "A coordinated team working with Smudge Sticks, Crucifixes and calm communication can break his hunting rhythm and capture his 3 evidence."
+  },
+  "200": {
+    "culture": "Modern High voltage & Cyber Paranormal Anomalie (Ultra-Rare)",
+    "lore": "Neonbomber is an extremely rare, modern energy entity that was first captured during nighttime measurements at abandoned transformer stations and underground bunkers. According to paranormal researchers, this appearance consists of concentrated electromagnetic radiation and dazzling neon discharges. Where Neonbomber appears, EMF meters immediately strike at the maximum, light bulbs burst with an electric flash and the entity charges itself to any flashlight or camera that stays on.",
+    "behavior": "Extremely rare high voltage entity that charges to electronics, emits dazzling EMF shock waves and strikes with lightning-fast sprints.",
+    "strength": "Reaches unprecedented top speed when players leave flashlights, Spirit Boxes or meters enabled and can overload electronics within a radius of 25 meters.",
+    "weakness": "When the entire team turns off all electronic equipment and stops in the dark, Neonbomber loses its charge and drastically slows down."
+  }
+};
 // === END_GHOSTS_EN ===
 
 let lang = (navigator.language || 'nl').toLowerCase().startsWith('nl') ? 'nl' : 'en';

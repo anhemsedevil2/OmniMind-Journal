@@ -1,4 +1,4 @@
-const CACHE_NAME = 'omnimind-journal-v3';
+const CACHE_NAME = 'omnimind-journal-v4';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
