@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniMind Paranormal Field Journal (200 Entiteiten)</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e1916">
+<style>
+  :root {
+    --bg-desk: #120f0d;
+    --paper: #f3ead8;
+    --paper-dark: #e5d7be;
+    --ink: #231c16;
+    --ink-muted: #5c4d3f;
+    --accent-red: #8b261d;
+    --accent-green: #245c36;
+    --border-ink: #b8a68a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at center, #241d18 0%, var(--bg-desk) 100%);
+    color: var(--ink);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+  }
+  .book-wrapper {
+    width: 100%;
+    max-width: 1180px;
+    background: var(--paper);
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.85), inset 0 0 40px rgba(139,108,66,0.25);
+    border: 3px solid #3a2c22;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    background: #1f1915;
+    padding: 8px 10px 0;
+    gap: 4px;
+    border-bottom: 3px solid #3a2c22;
+  }
+  .tab-btn {
+    background: #332922;
+    color: #d8c8b0;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: 0.15s;
+  }
+  .tab-btn:hover { background: #4a3b31; }
+  .tab-btn.active { background: var(--paper); color: var(--ink); }
+  .tab-btn.secret-tab { background: #3b1616; color: #f2b8b5; }
+  .tab-btn.secret-tab.active { background: #591c1c; color: #fff; }
+
+  .book-spread {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    min-height: 670px;
+  }
+  @media (max-width: 850px) { .book-spread { grid-template-columns: 1fr; } }
+
+  .left-page {
+    background: var(--paper-dark);
+    padding: 18px;
+    border-right: 2px solid var(--border-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .section-title {
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-red);
+    border-bottom: 1px solid var(--border-ink);
+    padding-bottom: 4px;
+    margin: 0 0 8px 0;
+  }
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .ev-btn {
+    background: var(--paper);
+    border: 1px solid var(--border-ink);
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 0.78rem;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ev-btn.included {
+    background: #d4edda;
+    border-color: var(--accent-green);
+    color: #12381e;
+    font-weight: bold;
+  }
+  .ev-btn.excluded {
+    background: #f8d7da;
+    border-color: var(--accent-red);
+    color: #5c1410;
+    text-decoration: line-through;
+  }
+  .search-input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-ink);
+    border-radius: 4px;
+    background: var(--paper);
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .candidate-list {
+    flex: 1;
+    max-height: 290px;
+    overflow-y: auto;
+    border: 1px solid var(--border-ink);
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 4px;
+  }
+  .cand-item {
+    padding: 6px 8px;
+    border-bottom: 1px dashed #d5c5ab;
+    cursor: pointer;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+  }
+  .cand-item:hover { background: #e8dcc4; }
+  .cand-item.active { background: #3a2c22; color: #f3ead8; font-weight: bold; }
+
+  .right-page {
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .ghost-title { margin: 0; font-size: 1.75rem; color: var(--ink); }
+  .ghost-meta { font-size: 0.88rem; color: var(--ink-muted); font-style: italic; margin-top: 4px; }
+  .page-badge {
+    background: #3a2c22;
+    color: #f3ead8;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  .ultra-badge {
+    background: var(--accent-red);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    display: inline-block;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .evidence-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    background: #e2d1b3;
+    border: 1px solid #9e8969;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.84rem;
+    font-weight: bold;
+  }
+  .lore-box { margin-bottom: 12px; line-height: 1.5; font-size: 0.94rem; }
+  .lore-box h4 { margin: 0 0 3px 0; color: var(--accent-red); font-size: 0.82rem; text-transform: uppercase; }
+  .secret-note-box {
+    background: #ebd9be;
+    border-left: 4px solid var(--accent-red);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.88rem;
+  }
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    background: var(--paper-dark);
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-ink);
+    font-size: 0.78rem;
+    text-align: center;
+    margin-top: 8px;
+  }
+  @media (max-width: 600px) { .stats-bar { grid-template-columns: repeat(2, 1fr); } }
+  .stats-bar strong { display: block; font-size: 0.9rem; color: var(--ink); }
+
+  .page-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--border-ink);
+    padding-top: 14px;
+    margin-top: 16px;
+  }
+  .nav-btn {
+    background: #3a2c22;
+    color: #f3ead8;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+  }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .small-btn {
+    background: transparent;
+    border: 1px solid var(--border-ink);
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    color: var(--ink);
+  }
+  .tools-modal { display: none; padding: 20px; background: var(--paper); }
+  .tools-modal.open { display: block; }
+  .tool-card { border-bottom: 1px solid var(--border-ink); padding: 8px 0; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<div class="book-wrapper">
+  <div class="top-tabs" id="categoryTabs">
+    <button class="tab-btn active" onclick="setCategory('ALL', this)">Alle (200)</button>
+    <button class="tab-btn" onclick="setCategory('Folklore', this)">Folklore</button>
+    <button class="tab-btn" onclick="setCategory('Yokai', this)">Yokai</button>
+    <button class="tab-btn" onclick="setCategory('Demonology', this)">Demonology</button>
+    <button class="tab-btn" onclick="setCategory('WorldFolklore', this)">World</button>
+    <button class="tab-btn" onclick="setCategory('ModernCryptid', this)">Cryptids</button>
+    <button class="tab-btn" onclick="setCategory('DutchFolklore', this)">Nederland & Veluwe</button>
+    <button class="tab-btn secret-tab" id="secretTabBtn" onclick="toggleSecretArchive(this)">🔒 Geheim Archief</button>
+    <button class="tab-btn" onclick="toggleToolsGuide(this)">🧰 22 Tools Gids</button>
+  </div>
+
+  <div id="toolsGuideView" class="tools-modal">
+    <h2 style="margin-top:0; color:var(--accent-red);">Real-World Ghost Hunting Uitrusting (22 Tools)</h2>
+    <div id="toolsListContainer"></div>
+  </div>
+
+  <div class="book-spread" id="journalSpread">
+    <div class="left-page">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 class="section-title">1. Bewijs Filter (12 Tools)</h3>
+          <button class="small-btn" onclick="resetFilters()">Reset</button>
+        </div>
+        <div style="font-size:0.75rem; color:var(--ink-muted); margin-bottom:6px;">
+          1x klik = Gevonden (✓) | 2x klik = Uitgesloten (✗)
+        </div>
+        <div class="evidence-grid" id="evidenceButtons"></div>
+      </div>
+
+      <div>
+        <h3 class="section-title">2. Zoek op Naam / Regio</h3>
+        <input type="text" id="searchBox" class="search-input" placeholder="Bijv. Velp, Biljoen, Banshee..." oninput="renderList()">
+      </div>
+
+      <div style="flex:1; display:flex; flex-direction:column;">
+        <h3 class="section-title" id="matchCountTitle">Mogelijke Entiteiten (198)</h3>
+        <div class="candidate-list" id="candidateList"></div>
+      </div>
+    </div>
+
+    <div class="right-page" id="dossierPage"></div>
+  </div>
+</div>
+
+<script>
+const EVIDENCE_LABELS = {
+  EMF5: "EMF Level 5",
+  SpiritBox: "Spirit Box",
+  UVFingerprints: "UV Vingerafdrukken",
+  GhostOrb: "Ghost Orbs",
+  GhostWriting: "Ghost Writing",
+  FreezingTemps: "Vrieskou",
+  DOTSProjector: "D.O.T.S. Projector",
+  SLSSkeleton: "SLS Camera Skelet",
+  REMPodAlert: "REM-Pod Veldbreuk",
+  EVPRecording: "EVP Stemopname",
+  OvilusWord: "Ovilus Woordrespons",
+  ThermalAnomaly: "FLIR Warmtebeeld"
+};
+
+const REAL_WORLD_TOOLS = [
+  ["K-II / Mel EMF Meter", "Meet plotselinge pieken in elektromagnetische velden (EMF Level 5)."],
+  ["P-SB7 Spirit Box", "Scant razendsnel radiofrequenties voor directe live stemresponsen."],
+  ["UV Zaklamp / Gloeilamp", "Maakt onzichtbare handafdrukken, klauwen en voetstappen zichtbaar."],
+  ["Full-Spectrum Videocamera", "Legt zwevende lichtbollen (Ghost Orbs) vast op nachtzicht."],
+  ["Automatisch Schrijfboek", "Notitieboek waarin entiteiten boodschappen of symbolen schrijven."],
+["Infrarood Thermometer", "Detecteert ijskoude plekken en vrieskou (< 0°C)."],
+["Laser Grid / D.O.T.S.", "Projecteert groene laserpunten die een lopend silhouet onthullen."],
+["SLS Camera (Skelet-tracker)", "Gebruikt infrarood-structuurlicht om een menselijk 'stick-figure' skelet te tekenen."],
+["REM-Pod (Statisch Veld)", "Cilinder met antenne die piept en oplicht zodra het statisch veld doorbroken wordt."],
+["Digitale EVP Voice Recorder", "Neemt onhoorbare fluisteringen op die pas bij terugluisteren te horen zijn."],
+["Ovilus V Woordgenerator", "Zet omgevingsdata om in gesproken woorden uit een interne woordenbank."],
+["FLIR Warmtebeeldcamera", "Toont ijskoude of gloeiende thermische silhouetten in totale duisternis."],
+["Parabolische Richtmicrofoon", "Vangt zachte paranormale geluiden en gefluister door muren heen op."],
+["Motion Light Ball (Cat Ball)", "Lichtgevend balletje dat fel knippert bij de kleinste fysieke aanraking."],
+["Koperen Wichelroedes", "19e-eeuwse koperen staven die kruisen richting de kamer van de entiteit."],
+["Séance Bel (Dead Bell)", "Klassieke bel die rinkelt wanneer een geest fysieke energie uitoefent."],
+["Victoriaanse Spirit Trumpet", "Metalen conus die zwakke fluisteringen tijdens een seance versterkt."],
+["Crucifix & Salie (Smudge)", "Beschermingsmiddelen om een op handen zijnde jacht te blokkeren of vertragen."],
+["Zout & Poedergrafiet", "Maakt voetstappen op de vloer zichtbaar zodra een entiteit erdoorheen loopt."],
+["Ouijabord (Vervloekt)", "Communicatiebord om direct vragen te stellen ten koste van mentale gezondheid."]
+];
+// 1-op-1 exact uit OmniGhostDatabase.cpp:
+// [ID, GhostName, Category, OriginCulture, RealWorldLore, BehaviorSummary, UniqueStrength, UniqueWeakness, [Ev1,Ev2,Ev3], PrimaryTrait, Threshold, Duration, BaseSpd, LoSSpd, ActMult, SanityDrain, BlinkInt, SmudgeSec, bIsUltraRareLegend]
+const RAW_GHOSTS = [
+[1,"Banshee","Folklore","Ierse & Schotse Folklore","De Bean Sidhe is een vrouwelijke geest uit de Keltische mythologie wiens doordringende weeklacht een naderend sterfgeval binnen een familie aankondigt.","Richt zich tijdens een hunt uitsluitend op één geselecteerd doelwit en negeert andere spelers.","Haar bovennatuurlijke gegil via de Parabolic Mic verlaagt de sanity van omstanders razendsnel.","Negeert tijdens een hunt alle andere spelers zolang haar gekozen doelwit zich in het gebouw bevindt.",["UVFingerprints","GhostOrb","DOTSProjector"],"IsolatedHunter",50,32,325,490,1.15,0.35,0.45,90,false],
+[2,"Poltergeist","Folklore","Duitse & Europese Parapsychologie","Letterlijk 'rumoergeest'; bekend uit historische dossiers vanwege het spontaan smijten van meubilair, breken van servies en klopgeluiden zonder fysieke bron.","Extreem fysiek actief en kan meerdere objecten tegelijkertijd met hoge kracht door de kamer slingeren.","Kan meerdere voorwerpen in één explosie weggooien, wat enorme sanity-schade veroorzaakt bij spelers die kijken.","In een volledig lege kamer zonder losse voorwerpen verliest hij vrijwel al zijn kracht en activiteit.",["SpiritBox","UVFingerprints","GhostWriting"],"PoltergeistThrower",50,30,320,470,1.85,0.30,0.40,90,false],
+[3,"Wraith","Folklore","Schotse Folklore","Een doorzichtige, zwevende schim die in Schotse sagen werd gezien vlak voor of na het overlijden van een reiziger, vaak zonder voetstappen achter te laten.","Zweeft boven de grond, laat geen voetstappen na en kan plotseling teleporteren naar een willekeurige speler.","Teleporteert regelmatig naar een speler op de map en geeft daarbij een plotselinge EMF-piek.","Reageert heftig op zout; vermijdt zoutlijnen en stopt tijdelijk met ronddwalen na contact.",["EMF5","SpiritBox","DOTSProjector"],"ShadowStalker",50,30,330,500,1.25,0.28,0.45,90,false],
+[4,"Phantom","Folklore","Klassieke Westerse Spookleer","Een bedrieglijke verschijning die de gedaante van levenden of overledenen aanneemt om slachtoffers weg te lokken van de groep.","Knippert zeer traag tijdens een hunt en verdwijnt onmiddellijk als er een foto van hem wordt gemaakt.","Kijken naar een Phantom tijdens een manifestatie trekt de sanity van spelers twee keer zo snel leeg.","Een succesvolle foto laat hem direct verdwijnen en voorkomt zijn zichtbaarheid tijdelijk.",["SpiritBox","UVFingerprints","DOTSProjector"],"ShadowStalker",50,30,315,480,1.05,0.45,0.95,90,false],
+[5,"Revenant","Folklore","Middeleeuws Europa","Een wraakzuchtig, uit het graf opgestaan lijk dat in middeleeuwse kronieken terugkeerde om levenden op te jagen die hem onrecht hadden aangedaan.","Beweegt tergend langzaam wanneer hij niemand ziet, maar sprint met dodelijke snelheid zodra hij een speler spot.","Zodra hij zichtlijn of elektronica van een speler detecteert, haalt hij bijna elke speler in.","Vertraagt onmiddellijk tot kruipsnelheid zodra spelers uit zijn zichtlijn verdwijnen en zich verstoppen.",["GhostOrb","GhostWriting","FreezingTemps"],"LineOfSightSprinter",50,35,190,640,0.90,0.25,0.45,90,false],
+[6,"Shade","Folklore","Griekse & Romeinse Oudheid (Umbra)","In de klassieke oudheid de schaduwziel in de onderwereld die teruggetrokken in het donker leeft en fel licht of drukte schuwt.","Een extreem verlegen geest die vrijwel alle activiteit stopt zodra meerdere spelers in dezelfde kamer staan.","Moeilijk op te sporen in grote 8-16 speler teams omdat hij pas actief wordt als iedereen weg is.","Kan nooit een hunt starten als er één of meerdere spelers in dezelfde kamer aanwezig zijn.",["EMF5","GhostWriting","FreezingTemps"],"CrowdAgitated",35,28,300,440,0.55,0.20,0.50,90,false],
+[7,"Mare","Folklore","Germaanse & Scandinavische Folklore","De nachtmerrie-geest die 's nachts op de borst van slapende mensen zit, verstikkende dromen brengt en het duister beheerst.","Put kracht uit duisternis; valt veel eerder aan in donkere kamers en schakelt vaak lichtschakelaars uit.","Kan al bij een hoge sanity (60%) jagen wanneer de kamer waarin hij zich bevindt onverlicht is.","Het inschakelen van de verlichting in zijn kamer verlaagt zijn aanvalskans drastisch en dwingt hem vaak te verhuizen.",["SpiritBox","GhostOrb","GhostWriting"],"LightAverse",60,30,325,485,1.30,0.32,0.45,90,false],
+[8,"Dullahan","Folklore","Ierse Mythologie","De onthoofde ruiter uit Ierse legenden die zijn eigen hoofd onder zijn arm draagt en bij iemands deur stopt om diens naam te roepen.","Zeer agressieve jager die deuren openbreekt en versnelt wanneer spelers zijn naam uitspreken.","Beweegt met constante, meedogenloze snelheid en kan gesloten binnendeuren tijdens een hunt openzwiepen.","Spelers die volledig stil blijven tijdens een hunt zijn moeilijker voor hem te traceren.",["EMF5","UVFingerprints","FreezingTemps"],"DoorManipulator",55,36,365,520,1.35,0.30,0.35,90,false],
+[9,"Draugr","Folklore","Oudnoorse Sagen","Een ondode krijger uit de Vikingtijd die zijn grafheuvel en schatten bewaakt met bovenmenselijke kracht en een verstikkende grafkou.","Zware, langzame krijger die objecten hard neersmijt en de omgevingstemperatuur razendsnel laat dalen.","Laat de kamertemperatuur extreem ver onder nul zakken en richt zware sanity-schade aan bij interacties.","Door zijn zware tred is hij van grote afstand al te horen aankomen tijdens een hunt.",["EMF5","FreezingTemps","GhostWriting"],"ColdBlooded",50,34,285,460,1.40,0.35,0.40,90,false],
+[10,"Rusalka","Folklore","Slavische Folklore","De rusteloze geest van een verdronken jonge vrouw uit Oost-Europese rivier- en meerlegenden die reizigers met gezang het water in lokt.","Extreem actief rond badkamers, kelders en waterbronnen; gebruikt fluisteringen om spelers te lokken.","Activeert automatisch kranen en douches en heeft een grotere detectieradius voor stemgeluid.","Verliest snelheid en agressie in droge, goed verlichte ruimtes ver weg van water.",["SpiritBox","GhostOrb","FreezingTemps"],"WaterBound",55,30,340,500,1.30,0.30,0.45,90,false],
+[11,"Strigoi","Folklore","Roemeense Folklore","Een onrustige ziel uit Transsylvaanse overleveringen die 's nachts zijn graf verlaat om levensenergie van de levenden af te tappen.","Wordt sterker en sneller naarmate de gemiddelde sanity van het team verder daalt.","Hoe lager de sanity van de spelers, hoe hoger zijn basissnelheid tijdens een hunt wordt.","Wanneer spelers hun sanity hoog houden met medicatie of licht, blijft hij traag en passief.",["EMF5","UVFingerprints","GhostOrb"],"SlowRelentless",55,34,310,540,1.25,0.40,0.40,90,false],
+[12,"Moroi","Folklore","Balkan & Roemeense Mythologie","Een vervloekte geest uit Oost-Europese volksverhalen die via de stem een sluipende uitputting over zijn slachtoffers uitspreekt.","Vervloekt spelers die hem via de Spirit Box of Parabolic Mic horen, waardoor hun sanity continu wegloopt.","Spelers die zijn fluistering opvangen verliezen zelfs in het licht hun sanity tot ze medicatie nemen.","Smudge Sticks verblinden hem tijdens een hunt anderhalf keer zo lang als bij normale geesten.",["SpiritBox","GhostWriting","FreezingTemps"],"HatesNoise",50,32,330,530,1.20,0.45,0.45,135,false],
+[13,"Wight","Folklore","Oudengelse & Noorse Mythologie (Vættr)","Een lijkbleke, door haat bezielde grafbewoner die de levenden met een ijzige aanraking verlamt en schaduwen beheerst.","Blijft dicht bij zijn favoriete kamer en bestraft spelers die zijn territorium langdurig betreden.","Laat een duidelijke ijzige ademwolk achter en verlaagt de lichaamstemperatuur van nabije spelers.","Dwaalt zelden ver weg van zijn spawn-kamer, waardoor hij makkelijk te ontwijken is op grote maps.",["EMF5","FreezingTemps","DOTSProjector"],"ColdBlooded",50,30,320,480,1.10,0.30,0.45,90,false],
+[14,"Barghest","Folklore","Noord-Engelse Folklore (Yorkshire)","Een monsterlijke zwarte spookhond met gloeiende ogen uit Noord-Engelse legenden, wiens verschijning op eenzame paden onheil voorspelt.","Extreem snelle achtervolger die op sporen van spelers afgaat en luid gromt in de nabijheid.","Sprint direct op spelers af die zich alleen door gangen verplaatsen zonder groepsdekking.","Blijft op afstand wanneer een grote groep spelers bij elkaar blijft met felle zaklampen.",["EMF5","UVFingerprints","DOTSProjector"],"IsolatedHunter",55,28,385,550,1.25,0.30,0.35,90,false],
+[15,"Kelpie","Folklore","Schotse Hooglanden","Een gedaanteverwisselende watergeest uit Schotse lochs die reizigers misleidt voordat hij hen meesleurt naar de diepte.","Manipuleert deuren en lichtbronnen om spelers van elkaar te scheiden in smalle gangen.","Veroorzaakt frequente valse manifestaties om spelers in een hinderlaag te lokken.","Verliest zijn snelheidsvoordeel zodra hij uit de buurt van waterleidingen wordt gelokt.",["UVFingerprints","GhostOrb","FreezingTemps"],"WaterBound",50,30,345,495,1.35,0.28,0.45,90,false],
+[16,"Bogeyman","Folklore","Europese Huis- & Kastfolklore","De eeuwenoude schaduwverschijning die zich in kasten, onder bedden en in donkere hoeken verschuilt om angst te zaaien.","Controleert actief kasten en schuilplaatsen tijdens een hunt en trekt deuren open.","Heeft een veel hogere kans om spelers te vinden die zich in kasten verstoppen zonder de deur vast te houden.","Kaarsen en UV-licht in een schuilplaats houden hem op veilige afstand.",["SpiritBox","UVFingerprints","GhostWriting"],"DoorManipulator",50,32,320,490,1.30,0.35,0.50,90,false],
+[17,"Nachzehrer","Folklore","Noord-Duitse & Silezische Folklore","Een rusteloze dode uit 17e-eeuwse pestkronieken die vanuit zijn graf zijn familieleden naar het dodenrijk trekt.","Wordt agressiever naarmate er meer spelers in de lobby gewond of uitgeschakeld zijn.","Elke gedode speler verlaagt zijn benodigde hunt-drempel en verlengt zijn volgende jacht.","Zolang alle spelers in leven zijn, heeft hij een lange afkoelperiode tussen hunts.",["EMF5","GhostOrb","GhostWriting"],"SlowRelentless",45,35,305,470,1.00,0.30,0.45,90,false],
+[18,"Puck","Folklore","Engelse & Keltische Folklore (Robin Goodfellow)","Een grillige natuur- en huisgeest uit Engelse volksverhalen die reizigers op een dwaalspoor brengt met vreemde lichten en geluiden.","Speelt met elektronica en laat apparatuur op willekeurige plekken storen om het team te verwarren.","Veroorzaakt apparatuur-glitches op grotere afstand dan andere geesten.","Zijn hunts zijn relatief kort en hij schrikt snel terug van Smudge Sticks.",["EMF5","SpiritBox","DOTSProjector"],"LightEmpowered",50,24,340,480,1.70,0.22,0.40,110,false],
+[19,"Bean Nighe","Folklore","Schotse Hooglanden","De 'wasvrouw bij de voorde', een voorteken uit de Schotse folklore die de bebloede kleren wast van hen die spoedig zullen sterven.","Laat duidelijke handafdrukken en sporen achter bij deuren en ramen, maar houdt zich stil.","Laat bijna altijd UV-bewijs achter bij elke interactie met deuren en schakelaars.","Zeer lage hunt-snelheid zolang spelers niet in haar directe zichtlijn rennen.",["UVFingerprints","FreezingTemps","GhostWriting"],"WaterBound",45,30,290,460,1.15,0.28,0.50,90,false],
+[20,"Alp","Folklore","Duitse & Alpen-Folklore","Een sluipende nachtgeest uit Duitse sagen die de adem van slapenden belemmert en verwarring in het hoofd zaait.","Veroorzaakt zware visuele en auditieve hallucinaties bij spelers met lage sanity.","Tijdens zijn aanwezigheid horen spelers valse voetstappen en hartslagen, zelfs zonder hunt.","Blijft volledig rustig in kamers waar meerdere zaklampen of kamerlichten branden.",["SpiritBox","GhostOrb","DOTSProjector"],"LightAverse",55,28,325,485,1.25,0.38,0.55,90,false],
+[21,"Domovoi","Folklore","Slavische Huisfolklore","De eeuwenoude beschermgeest van het huis en de haard in Slavische tradities, die woedend wordt wanneer zijn woning wordt verstoord.","Blijft kalm zolang spelers niets verplaatsen, maar explodeert in woede wanneer voorwerpen worden opgepakt.","Elke keer dat spelers voorwerpen uit zijn kamer meenemen stijgt zijn woede direct.","Als zijn kamer met rust gelaten wordt, valt hij bijna nooit aan.",["EMF5","GhostWriting","DOTSProjector"],"PoltergeistThrower",45,30,320,480,1.35,0.25,0.45,90,false],
+[22,"Leshy","Folklore","Slavische Bosmythologie","De oeroude heer van het woud die van gestalte wisselt tussen grasspriet en boomtop en reizigers laat verdwalen.","Wisselt vaak van favoriete kamer en past zijn snelheid aan afhankelijk van de grootte van de ruimte.","Beweegt razendsnel in grote open hallen, tuinen en gangen.","Is traag en onhandig in kleine badkamers, kasten en krappe slaapkamers.",["GhostOrb","GhostWriting","DOTSProjector"],"Standard",50,32,350,510,1.20,0.28,0.45,90,false],
+[23,"Witte Wieven","Folklore","Nederlandse & Saksische Folklore (Veluwe / Drenthe)","Nevelachtige, wijze vrouwengestalten uit de lage landen die bij grafheuvels en mistige heidevelden verschijnen om indringers te misleiden.","Omhult haar kamer met dichte mist en ijzige kou en reageert sterk op gefluister.","Haar manifestaties in mistige ruimtes zijn nauwelijks te onderscheiden van de omgeving.","Reageert eerlijk en frequent op zowel de Spirit Box als het Ghost Writing Book.",["SpiritBox","FreezingTemps","GhostWriting"],"ColdBlooded",50,30,315,475,1.20,0.30,0.60,90,false],
+[24,"Klabautermann","Folklore","Noordzee & Oostzee Scheepvaartfolklore","De geheimzinnige scheepsgeest uit de Noordzee-overlevering die met klopsignalen waarschuwt voor gevaar maar onheil brengt als hij zich toont.","Produceert ritmische klopgeluiden op muren en deuren en verstoort elektrische bedrading.","Kan zekeringen en hoofdschakelaars over het hele gebouw vanuit elke kamer uitschakelen.","Zolang de hoofdstroom aan staat blijft zijn huntsnelheid laag.",["EMF5","UVFingerprints","GhostOrb"],"DoorManipulator",50,30,310,480,1.45,0.25,0.45,90,false],
+[25,"Oni","Yokai","Japanse Mythologie & Folklore","Een kolossale, hoorndragende Japanse demon-ogre met ongekende fysieke kracht die onrust en vernieling zaait waar mensen samenkomen.","Extreem actief wanneer er veel spelers in zijn buurt zijn en smijt voorwerpen met enorme kracht weg.","Hoe meer spelers in zijn kamer staan, hoe vaker hij zich volledig zichtbaar manifesteert en voorwerpen slingert.","Door zijn hoge zichtbaarheid en bijna constante aanwezigheid tijdens hunts is hij makkelijk te herkennen.",["EMF5","FreezingTemps","DOTSProjector"],"CrowdAgitated",50,32,345,510,1.75,0.35,0.25,90,false],
+[26,"Yurei","Yokai","Japanse Spookleer (Edo-periode)","Een rusteloze geest die door diep verdriet, wrok of een gewelddadige dood aan de fysieke wereld gekluisterd blijft.","Trekt een zware emotionele wolk over de kamer waardoor de sanity van spelers razendsnel keldert.","Kan plotseling een deur volledig dichtslaan en tegelijk een enorme klap aan de sanity van omstanders uitdelen.","Smudge Sticks in zijn kamer dwingen hem om lange tijd niet rond te dwalen.",["GhostOrb","FreezingTemps","DOTSProjector"],"DoorManipulator",50,30,320,480,1.20,0.45,0.45,120,false],
+[27,"Onryo","Yokai","Japanse Wraakgeest-Traditie","Een wraakzuchtige geest die met zoveel haat sterft dat zijn vloek iedereen treft die in aanraking komt met de plek van zijn dood.","Vreest open vuur; kaarsen en aanstekers houden hem tegen, maar zodra de laatste vlam dooft valt hij direct aan.","Kan op elk moment een hunt starten nadat hij drie brandende kaarsen heeft uitgeblazen, ongeacht de sanity.","Zolang er brandende kaarsen in zijn buurt staan kan hij geen hunt starten.",["SpiritBox","GhostOrb","FreezingTemps"],"FireFearing",60,32,330,495,1.30,0.30,0.45,90,false],
+[28,"Yokai","Yokai","Japanse Volksverhalen","Bovennatuurlijke verschijningen uit de Japanse folklore die aangetrokken worden door menselijke stemmen en lawaai in stille gebouwen.","Wordt extreem prikkelbaar wanneer spelers in zijn buurt praten, maar is tijdens een hunt bijna doof op afstand.","Kan al bij een zeer hoge sanity (80%) aanvallen als spelers luid praten in zijn kamer.","Tijdens een hunt hoort hij stemmen en apparatuur alleen binnen een zeer korte straal van 2,5 meter.",["SpiritBox","GhostOrb","DOTSProjector"],"HatesNoise",80,28,325,485,1.35,0.28,0.45,90,false],
+[29,"Raiju","Yokai","Japanse Dondermythologie","Een bliksemwezen uit de Japanse mythologie dat meereist met onweersbuien en zijn energie voedt met elektrische ladingen.","Abnormaal snel zodra er ingeschakelde elektronische apparatuur in zijn buurt ligt.","Bereikt topsnelheid zodra spelers zaklampen, EMF-meters of camera's aan laten staan.","Verstoort elektronica op grote afstand, waardoor je zijn komst van ver ziet aankomen.",["EMF5","GhostOrb","DOTSProjector"],"LightEmpowered",65,30,340,580,1.40,0.30,0.40,90,false],
+[30,"Obake","Yokai","Japanse Gedaanteverwisselaar-Lore","Een sluwe gedaanteverwisselaar uit de Japanse folklore die zijn uiterlijk tijdelijk verandert om jagers op het verkeerde been te zetten.","Laat soms unieke zesvingerige UV-afdrukken achter en wisselt tijdens een hunt kortstondig van model.","Kan tijdens een hunt voor één knipper-moment een compleet andere gestalte aannemen.","Laat niet altijd UV-sporen achter en zijn afdrukken verdwijnen sneller dan normaal.",["EMF5","UVFingerprints","GhostOrb"],"MimicBehavior",50,30,320,480,1.15,0.28,0.45,90,false],
+[31,"Goryo","Yokai","Japanse Aristocratische Spookverhalen","De wraakzuchtige geest van een onrechtvaardig gestorven edele uit de Heian-periode die vastgeklonken blijft aan de plek van zijn overlijden.","Zeer territoriaal; verlaat zelden zijn favoriete kamer en toont zich alleen op camera als niemand kijkt.","Zijn D.O.T.S.-silhouet is alleen zichtbaar via een videocamera wanneer er geen spelers in de kamer staan.","Dwaalt vrijwel nooit ver weg van zijn startkamer.",["EMF5","UVFingerprints","DOTSProjector"],"Standard",50,30,320,480,0.95,0.25,0.45,90,false],
+[32,"Kuchisake-Onna","Yokai","Japanse Stadslegende & Edo-Folklore","De 'vrouw met de gespleten mond' die met een masker of waaier haar gezicht verbergt en slachtoffers achtervolgt die verkeerd antwoorden.","Reageert furieus op directe vragen via de Spirit Box en sprint achter een gekozen slachtoffer aan.","Versnelt merkbaar zodra zij een speler hoort praten via voice chat of Spirit Box.","Verliest haar spoor sneller als spelers hun zaklamp doven en de hoek omslaan.",["SpiritBox","UVFingerprints","FreezingTemps"],"LineOfSightSprinter",55,32,340,560,1.30,0.35,0.35,90,false],
+[33,"Teke-Teke","Yokai","Moderne Japanse Spookverhalen","De rusteloze geest van een jong meisje dat na een fataal ongeluk op haar ellebogen voortkruipt met een schrapend tikkend geluid.","Laag bij de grond, geruisloos in de schaduwen tot ze met razende snelheid op een eenzame speler afschiet.","Door haar lage profiel moeilijk te spotten achter meubilair tijdens een hunt.","Haar kenmerkende tikkende krabgeluid verraadt haar richting van ver.",["EMF5","UVFingerprints","DOTSProjector"],"IsolatedHunter",55,28,375,545,1.25,0.32,0.40,90,false],
+[34,"Jorogumo","Yokai","Japanse Spin-Yokai Folklore","Een verleidelijke maar dodelijke spin-yokai die haar prooi ongemerkt inwikkelt en isoleert van zijn metgezellen.","Wacht geduldig tot één speler zich afzondert van het grote team voordat ze toeslaat.","In een groep van 8 tot 16 spelers pikt ze feilloos de achterblijver uit de rij.","Wanneer spelers in tweetallen of groepjes blijven, durft zij zelden aan te vallen.",["UVFingerprints","GhostOrb","GhostWriting"],"IsolatedHunter",55,32,335,510,1.15,0.30,0.45,90,false],
+[35,"Kitsune","Yokai","Japanse Vosgeest Mythologie","Een intelligente vosgeest met meerdere staarten die meester is in illusies, misleiding en het nabootsen van menselijke aanwezigheid.","Creëert valse EMF-signalen en misleidende geluiden om onderzoekers naar de verkeerde verdieping te lokken.","Kan valse ghost events op grote afstand van zijn echte kamer laten afspelen.","Laat altijd betrouwbaar bewijs achter in zijn daadwerkelijke kernkamer.",["EMF5","SpiritBox","GhostOrb"],"MimicBehavior",50,30,330,495,1.50,0.25,0.45,90,false],
+[36,"Tengu","Yokai","Japanse Berg- & Krijgsfolklore","Een gevleugelde berggeest uit de Japanse mythologie die meester is in krijgskunst, stormwinden en het bewaken van heilige bergpassen.","Beweegt razendsnel door lange gangen en smijt deuren met rukwinden open.","Hoge basissnelheid en zeer korte reactietijd bij het betreden van zijn ruimte.","Knippert zeer zichtbaar tijdens een hunt en houdt van eerlijke directe achtervolgingen.",["EMF5","SpiritBox","DOTSProjector"],"DoorManipulator",55,30,370,520,1.40,0.28,0.30,90,false],
+[37,"Kappa","Yokai","Japanse Rivier- & Vijverfolklore","Een amfibische water-yokai met een waterkommetje op zijn hoofd die bij rivieren en vochtige plekken op de loer ligt.","Zeer actief in badkamers, kelders en ruimtes met stromend water; zuigt vocht uit de lucht.","Veroorzaakt snelle temperatuurdaling en water-interacties in zijn favoriete kamer.","Verliest zijn kracht zodra hij naar droge bovenverdiepingen wordt gelokt.",["UVFingerprints","GhostOrb","FreezingTemps"],"WaterBound",50,30,335,490,1.30,0.25,0.45,90,false],
+[38,"Nukekubi","Yokai","Japanse Nachtfolklore","Een ogenschijnlijk gewone verschijning waarvan 's nachts het hoofd loskomt om zwevend door gangen op zoek te gaan naar prooi.","Kan tijdens events zwevende verschijningen maken terwijl zijn fysieke bron elders blijft.","Verrast spelers door vanuit onverwachte hoeken zonder voetstappen te verschijnen.","Zijn hunts duren relatief kort en zijn zichtlijn-versnelling is beperkt.",["SpiritBox","GhostOrb","DOTSProjector"],"ShadowStalker",50,25,340,465,1.25,0.30,0.50,90,false],
+[39,"Yuki-Onna","Yokai","Japanse Sneeuwstorm-Legenden","De ijskoude sneeuwvrouw uit Japanse winterverhalen die verdwaalde reizigers met haar bevroren adem in een diepe slaap brengt.","Verlaagt de temperatuur in het hele gebouw en wordt dodelijk snel in vrieskou.","Bereikt enorme snelheid in kamers onder het vriespunt (onder 0 graden Celsius).","In verwarmde kamers met ingeschakelde zekeringkast beweegt zij merkbaar trager.",["GhostOrb","FreezingTemps","DOTSProjector"],"ColdBlooded",50,34,300,570,1.15,0.32,0.45,90,false],
+[40,"Gashadokuro","Yokai","Japanse Oorlogs- & Hongersnoodfolklore","Een gigantisch skeletwezen gevormd uit de botten van onbegraven slachtoffers, bekend om het klapperen van zijn tanden in de duisternis.","Zware, onstuitbare entiteit die enorme sanity-schade aanricht zodra je zijn klapperende geluid hoort.","Zijn angstaanjagende aanwezigheid trekt de sanity van een hele groep tegelijk naar beneden.","Beweegt traag en is door zijn zware geluid makkelijk te ontwijken met voldoende afstand.",["EMF5","FreezingTemps","GhostWriting"],"SlowRelentless",55,38,275,440,1.30,0.42,0.35,90,false],
+[41,"Rokurokubi","Yokai","Japanse Edo-Spookverhalen","Een geest die overdag onopvallend blijft maar 's nachts zijn nek eindeloos uitrekt om spelers vanuit aangrenzende kamers te bespieden.","Kan spelers detecteren en hun sanity verlagen door muren en deuren heen.","Heeft een grotere waarnemingsradius voor spelers in aangrenzende gangen.","Lage basissnelheid wanneer hij eenmaal een directe achtervolging inzet.",["UVFingerprints","GhostWriting","DOTSProjector"],"ShadowStalker",50,30,305,460,1.25,0.32,0.45,90,false],
+[42,"Nurikabe","Yokai","Japanse Reizigersfolklore","Een onzichtbare muur-yokai die 's nachts plotseling het pad van reizigers blokkeert en deuren onbeweeglijk vergrendelt.","Meester in het blokkeren van vluchtroutes; sluit en vergrendelt deuren tijdens events.","Kan meerdere deuren in een gang tegelijk dichtgooien om teams op te splitsen.","Zeer lage wandelsnelheid en korte huntduur.",["EMF5","UVFingerprints","FreezingTemps"],"DoorManipulator",50,25,280,430,1.45,0.25,0.40,90,false],
+[43,"Wanyudo","Yokai","Japanse Boeddhistische & Volksoverlevering","Een brandend ossenwagenwiel met een gekweld gezicht in het midden dat door straten raast en de zielen steelt van wie toekijkt.","Extreem snelle en chaotische geest die objecten omver blaast tijdens zijn razende patrouilles.","Enorme basissnelheid tijdens een hunt, waardoor verstoppen belangrijker is dan wegrennen.","Kaarsen en Smudge Sticks vertragen hem aanzienlijk.",["EMF5","SpiritBox","GhostOrb"],"FireFearing",55,26,410,560,1.60,0.35,0.30,110,false],
+[44,"Akaname","Yokai","Japanse Huis- & Badhuisfolklore","Een vreemde yokai die verlaten badhuizen en vochtige kelders binnensluipt en sporen achterlaat op tegels en spiegels.","Laat uitzonderlijk veel UV-sporen achter in badkamers, keukens en kelders.","Vrijwel elke aanraking laat een heldere, langdurige UV-afdruk achter.","Relatief timide en heeft een lage hunt-drempel voordat hij daadwerkelijk aanvalt.",["UVFingerprints","GhostOrb","GhostWriting"],"WaterBound",40,28,310,460,1.40,0.22,0.45,90,false],
+[45,"Ushi-Oni","Yokai","West-Japanse Kustfolklore","Een meedogenloos zeemonster met de kop van een os en het lichaam van een spin dat zijn slachtoffers met een dodelijke blik verlamt.","Brute krachtpatser die objecten wegslingert en langdurige hunts ontketent.","Hunts duren langer dan gemiddeld en hij verliest zijn zichtlijn minder snel.","Door zijn logge omvang maakt hij zware voetstappen en schakelt hij vaak lichten uit.",["EMF5","FreezingTemps","GhostWriting"],"PoltergeistThrower",50,38,325,495,1.45,0.34,0.40,90,false],
+[46,"Kamaitachi","Yokai","Japanse Bergwind-Folklore","Een drietal sikkeldragende windwezels dat met wervelwindsnelheid toeslaat zonder dat het slachtoffer direct merkt wat er gebeurde.","Bliksemsnelle korte uitbarstingen van activiteit gevolgd door volkomen stilte.","Sprint in korte stoten tijdens een hunt waardoor spelers verrast worden op rechte stukken.","Korte huntduur van slechts 22 seconden.",["EMF5","SpiritBox","DOTSProjector"],"LineOfSightSprinter",55,22,390,575,1.50,0.25,0.35,90,false],
+[47,"Baku","Yokai","Japanse Droom- & Nachtmerriefolklore","Een mythisch wezen dat nachtmerries verslindt maar bij onverzadigbare honger ook de hoop en mentale rust van mensen opeet.","Voedt zich met lage sanity; hoe lager de mentale staat van het team, hoe actiever hij wordt.","Trekt passief sanity weg bij spelers die in het donker staan.","Verliest zijn agressie volledig wanneer spelers in goed verlichte ruimtes blijven.",["SpiritBox","GhostOrb","GhostWriting"],"LightAverse",50,30,320,480,1.15,0.40,0.50,90,false],
+[48,"Inugami","Yokai","Japanse Vloek- & Sjamanismefolklore","Een bezeten hondengeest uit oude Japanse bezweringsrituelen die zich vastbijt in zijn doelwit tot zijn vloek is voltrokken.","Kiest een doelwit bij binnenkomst en blijft die speler hardnekkig volgen door het gebouw.","Zijn target-tracking is uiterst nauwkeurig en hij negeert afleidingen van andere spelers.","Smudge Sticks breken zijn focus op het doelwit direct.",["EMF5","UVFingerprints","SpiritBox"],"IsolatedHunter",55,32,355,520,1.30,0.30,0.40,100,false],
+[49,"Demon","Demonology","Christelijke & Westerse Demonologie","Een kwaadaardige, onreine entiteit uit klassieke exorcisme-kronieken die met nietsontziende agressie levenden aanvalt zonder provocatie.","De meest agressieve jager; kan op elk moment aanvallen ongeacht de sanity van het team.","Kan een hunt starten bij 70% sanity of zelfs bij 100% via zijn unieke aanvalsvaardigheid, met minimale cooldown.","Crucifixen hebben een vergrote beschermingsradius (5 meter in plaats van 3 meter) tegen een Demon.",["UVFingerprints","GhostWriting","FreezingTemps"],"DoorManipulator",70,35,345,515,1.55,0.35,0.40,60,false],
+[50,"Jinn","Demonology","Arabische & Islamitische Traditie","Een wezen geschapen uit rookloos vuur dat beschikt over bovenmenselijke snelheid, vrije wil en een sterke band met energie.","Gebruikt de elektrische stroom van het gebouw om met hoge snelheid op verre doelwitten af te schieten.","Reist met razende snelheid zodra hij een speler op afstand ziet terwijl de zekeringkast aan staat.","Kan nooit zelf de hoofdschakelaar uitzetten en verliest zijn snelheidsvoordeel als de stroom uit is.",["EMF5","UVFingerprints","FreezingTemps"],"LightEmpowered",50,30,325,590,1.30,0.30,0.45,90,false],
+[51,"Myling","Demonology","Scandinavische & Demonologische Lore","Een rusteloze geest uit Noord-Europese overleveringen die 's nachts klagende geluiden maakt maar geruisloos op zijn prooi afsluip.","Extreem stil tijdens een hunt; zijn voetstappen zijn pas hoorbaar als hij al vlakbij is.","Voetstappen en stemgeluiden tijdens een hunt zijn alleen binnen 12 meter hoorbaar.","Produceert veel vaker paranormale geluiden op de Parabolic Microphone.",["EMF5","UVFingerprints","GhostWriting"],"ShadowStalker",50,30,325,490,1.15,0.28,0.45,90,false],
+[52,"Thaye","Demonology","Oosterse & Demonologische Overlevering","Een entiteit die razendsnel veroudert wanneer zij in de nabijheid van levende zielen verkeert, waarbij haar aanvankelijke woede langzaam afneemt.","Begint de missie extreem snel en agressief, maar wordt steeds trager naarmate spelers tijd bij hem doorbrengen.","Kan aan het begin van het contract al bij 75% sanity aanvallen met razende snelheid.","Hoe langer spelers in zijn kamer blijven, hoe ouder, trager en zwakker hij wordt.",["GhostOrb","GhostWriting","DOTSProjector"],"CrowdAgitated",75,30,430,430,1.80,0.30,0.40,90,false],
+[53,"Deogen","Demonology","Nederlandse & Belgische Demonologie (De Ogen)","Een alziende schaduwentiteit uit de Lage Landen die zich in mist en duisternis ophoudt en elke schuilplaats doorziet.","Weet altijd exact waar elke speler zich verstopt, maar vertraagt tot kruipsnelheid zodra hij vlakbij komt.","Verstoppen in kasten werkt niet: hij loopt rechtstreeks op de dichtstbijzijnde speler af.","Zodra hij binnen enkele meters van een speler komt, zakt zijn snelheid drastisch waardoor je hem makkelijk kunt omlopen.",["SpiritBox","GhostWriting","DOTSProjector"],"SlowRelentless",40,32,520,160,1.30,0.30,0.25,90,false],
+[54,"Bael","Demonology","Ars Goetia (Lemegeton)","De eerste koning der hel in de Ars Goetia, afgebeeld met drie koppen, die heerst over onzichtbaarheid en sluwe misleiding.","Kan zichzelf langdurig onzichtbaar maken tijdens manifestaties en laat zelden voetstappen horen.","Zeer lange onzichtbaarheidsfases tijdens het knipperen in een hunt.","Laat duidelijke EMF 5-pieken achter bij elke interactie.",["EMF5","SpiritBox","UVFingerprints"],"ShadowStalker",55,32,330,500,1.25,0.35,0.85,90,false],
+[55,"Paimon","Demonology","Ars Goetia & Pseudomonarchia Daemonum","Een machtige koning uit de demonologie die aangekondigd wordt door trompetgeschal en meester is in kennis en manipulatie.","Beheerst de ruimte met luide auditieve manifestaties en verlaagt de sanity van groepen.","Kan grote groepen spelers tegelijk in verwarring brengen met valse geluidsbronnen.","Crucifixen blokkeren zijn aanvallen betrouwbaar.",["SpiritBox","GhostOrb","GhostWriting"],"CrowdAgitated",55,34,335,505,1.50,0.36,0.40,90,false],
+[56,"Asmodeus","Demonology","Boek Tobit & Talmoedische Demonologie","De demon van woede en vernietiging die huiselijke vrede verstoort en voorwerpen met geweld verbrijzelt.","Extreem destructief; smijt objecten weg en slaat deuren dicht met maximale kracht.","Hoge activiteit en versnelde woede-opbouw wanneer spelers zijn kamer betreden.","Korte afkoeltijd tussen events, waardoor hij makkelijk te lokaliseren is.",["EMF5","UVFingerprints","GhostWriting"],"PoltergeistThrower",60,34,345,515,1.75,0.35,0.35,90,false],
+[57,"Belial","Demonology","Dode Zeerollen & Klassieke Demonologie","De demon van wetteloosheid en duisternis die licht haat en elektronische hulpmiddelen saboteert.","Schakelt constant de zekeringkast en kamerlichten uit en voedt zich met totale duisternis.","Versnelt merkbaar wanneer het hele gebouw zonder stroom zit.","Verliest zijn kracht zodra de stroom wordt hersteld en lichten aangaan.",["EMF5","FreezingTemps","DOTSProjector"],"LightAverse",55,32,340,525,1.45,0.35,0.45,90,false],
+[58,"Abaddon","Demonology","Openbaring & Hebreeuwse Demonologie","De engel van de afgrond en vernietiging, geassocieerd met bodemloze duisternis en verstikkende wanhoop.","Laat een zware drukkende sfeer achter die de sanity van elk teamlid gestaag uitput.","Langere huntduur van 40 seconden en hoge zichtlijn-versnelling.","Smudge Sticks houden hem gedurende volle 100 seconden tegen.",["UVFingerprints","FreezingTemps","GhostWriting"],"SlowRelentless",55,40,325,520,1.25,0.40,0.40,100,false],
+[59,"Azazel","Demonology","Boek van Henoch","Een gevallen wachter die verboden kennis bracht en verbannen werd naar de ruige woestijn van Dudael.","Reageert intens op menselijke communicatie en schrijft uitgebreide waarschuwingen in het boek.","Schrijft bijna onmiddellijk in het Ghost Writing Book zodra het in zijn buurt ligt.","Houdt niet van fel UV-licht en kaarsen.",["SpiritBox","GhostWriting","DOTSProjector"],"FireFearing",50,32,330,495,1.35,0.30,0.45,95,false],
+[60,"Lilith","Demonology","Mesopotamische & Hebreeuwse Demonologie","Een oeroude nachtdemon uit Babylonische en Hebreeuwse teksten die in de duisternis rondwaart en alleenstaande reizigers belaagt.","Jaagt bij voorkeur op geïsoleerde spelers in het donker en gebruikt fluisteringen om hen te lokken.","Kan teleporteren naar een speler die alleen op een andere verdieping staat.","Blijft weg van grote groepen spelers die dicht bij elkaar blijven.",["SpiritBox","UVFingerprints","GhostOrb"],"IsolatedHunter",55,32,345,515,1.30,0.36,0.45,90,false],
+[61,"Mammon","Demonology","Nieuwe Testament & Middeleeuwse Demonologie","De demon van hebzucht en bezit die fel reageert wanneer onderzoekers voorwerpen aanraken of meenemen.","Bewaakt de voorwerpen in zijn kamer met extreme jaloezie en valt aan als spullen worden verplaatst.","Elke keer dat een speler een item oppakt in zijn kamer stijgt zijn woede direct.","Zolang spelers niets meenemen uit het gebouw blijft hij opvallend rustig.",["EMF5","GhostOrb","GhostWriting"],"PoltergeistThrower",45,30,320,485,1.35,0.28,0.45,90,false],
+[62,"Beelzebub","Demonology","Oude Nabije Oosten & Demonologie","De 'Heer der Vliegen', een machtige vorst uit de demonologie die geassocieerd wordt met verval, zoemende geluiden en verontreiniging.","Vult de ruimte met een onheilspellend gezoem op de Parabolic Mic en verlaagt de kamertemperatuur.","Veroorzaakt snelle sanity-daling in zijn nabijheid en geeft sterke EMF-pieken.","Smudge Sticks verdrijven hem direct uit zijn actieve kamer.",["EMF5","FreezingTemps","GhostOrb"],"CrowdAgitated",55,34,330,500,1.45,0.38,0.40,95,false],
+[63,"Astaroth","Demonology","Ars Goetia & Grand Grimoire","Een groothertog der hel die antwoorden geeft over verleden en toekomst, maar bekendstaat om zijn verstikkende adem.","Zeer communicatief via Spirit Box en Ghost Writing, maar straft spelers die te lang met hem praten.","Elke Spirit Box-vraag die hij beantwoordt verlaagt de sanity van de vrager merkbaar.","Hoge kans op snelle bewijzen waardoor het contract vlot op te lossen is.",["SpiritBox","GhostWriting","FreezingTemps"],"HatesNoise",50,30,325,490,1.40,0.35,0.45,90,false],
+[64,"Belphegor","Demonology","Middeleeuwse Demonologie","De demon van gemakzucht en misleidende uitvindingen die onderzoekers met schijnbare rust in slaap sust voordat hij toeslaat.","Lijkt lange tijd volledig inactief te zijn, om vervolgens plotseling een lange, dodelijke hunt te starten.","Lage voorafgaande activiteit geeft teams een vals gevoel van veiligheid.","Beweegt relatief langzaam tijdens zijn hunts.",["GhostOrb","FreezingTemps","DOTSProjector"],"SlowRelentless",55,38,290,455,0.70,0.30,0.50,90,false],
+[65,"Leviathan","Demonology","Bijbelse & Demonologische Traditie","Een kolossaal oerwezen uit de diepten der zee dat staat voor onbedwingbare chaos en overweldigende kracht.","Domineert grote ruimtes en kelders en beïnvloedt alle waterbronnen in het gebouw.","Enorme detectieradius en hoge weerstand tegen onderbreking tijdens een hunt.","Voelt zich minder thuis op hoge zolders ver weg van de fundering.",["EMF5","FreezingTemps","DOTSProjector"],"WaterBound",55,36,335,515,1.35,0.34,0.40,80,false],
+[66,"Incubus","Demonology","Middeleeuwse Demonologie (Kramer)","Een nachtelijke demon die de levenskracht van slapende en uitgeputte slachtoffers aftapt.","Richt zich op de speler met de laagste sanity in het team en achtervolgt die met hoge snelheid.","Versnelt aanzienlijk wanneer hij achter een speler met minder dan 30% sanity aanzit.","Spelers met hoge sanity (boven 70%) lopen aanzienlijk trager gevaar.",["SpiritBox","UVFingerprints","GhostWriting"],"IsolatedHunter",50,30,330,540,1.25,0.38,0.45,90,false],
+[67,"Succubus","Demonology","Middeleeuwse Demonologie","Een verleidelijke nachtdemon die met fluisterende stemmen en bedrieglijke manifestaties spelers weglokt van hun groep.","Gebruikt frequente manifestaties en Spirit Box-stemmen om spelers geïsoleerd te krijgen.","Manifestaties trekken spelers magnetisch aan en veroorzaken zware sanity-drain.","Blijft uit de buurt van Crucifixen en felle zaklampen.",["SpiritBox","GhostOrb","DOTSProjector"],"LightAverse",50,30,335,500,1.40,0.40,0.45,90,false],
+[68,"Pazuzu","Demonology","Assyrische & Babylonische Demonologie","De koning van de demonen van de zuidwestenwind, bekend om zijn monsterlijke uiterlijk en het brengen van koorts en stormen.","Beheerst luchtstromen, slaat ramen en deuren open en laat de temperatuur schommelen.","Zeer snelle verplaatsing door gangen en frequente deur-manipulaties.","Laat duidelijke UV-sporen en EMF 5-pieken achter.",["EMF5","UVFingerprints","SpiritBox"],"DoorManipulator",55,32,360,520,1.50,0.32,0.35,90,false],
+[69,"Moloch","Demonology","Oude Kanaänitische & Demonologische Lore","Een gevreesde entiteit uit de oudheid geassocieerd met vuur, offers en onverbiddelijke wreedheid.","Wordt juist sterker door hitte en reageert agressief op elektronica en lichtbronnen.","In tegenstelling tot andere geesten schrikt hij minder snel van vuur en kaarsen.","Lage basissnelheid waardoor teams hem op afstand kunnen houden.",["EMF5","GhostWriting","DOTSProjector"],"LightEmpowered",55,34,310,475,1.35,0.35,0.40,75,false],
+[70,"Stolas","Demonology","Ars Goetia (Prins der Hel)","Een grote prins uit de Ars Goetia die verschijnt in de gedaante van een gekroonde uil en de geheimen van sterren en kruiden kent.","Observeert spelers geruisloos vanuit donkere hoeken voordat hij plotseling toeslaat.","Minimale geluidsvoetstappen en scherp zicht in het donker.","Reageert zeer rustig en voorspelbaar zolang spelers niet rennen.",["GhostOrb","GhostWriting","DOTSProjector"],"ShadowStalker",45,30,320,480,1.10,0.25,0.50,90,false],
+[71,"Malphas","Demonology","Ars Goetia (President der Hel)","Een machtige president der hel die als een raaf verschijnt en bekendstaat om het verwoesten van bouwwerken en het misleiden van vijanden.","Saboteert deuren, lichten en apparatuur om de coördinatie van grote teams te breken.","Verstoort radio- en voice-communicatie op grotere afstand dan normaal.","Laat altijd duidelijke sporen na op deuren en schakelaars.",["EMF5","UVFingerprints","DOTSProjector"],"DoorManipulator",50,30,335,500,1.55,0.28,0.40,90,false],
+[72,"Andras","Demonology","Ars Goetia (Markies der Hel)","Een gevreesde markies der hel die verschijnt met het hoofd van een nachtuil en een scherp zwaard, berucht om het zaaien van tweedracht en bloedvergieten.","Een meedogenloze achtervolger die agressiever wordt wanneer spelers dicht bij elkaar staan.","Versnelt wanneer meerdere spelers tegelijk in zijn zichtlijn lopen.","Verspreiden en uit het zicht blijven breekt zijn achtervolging het snelst.",["EMF5","UVFingerprints","FreezingTemps"],"CrowdAgitated",60,34,355,540,1.45,0.35,0.35,90,false]
+,[73,"Hantu","WorldFolklore","Maleisische & Indonesische Folklore","Een boosaardige natuur- en vooroudergeest uit Zuidoost-Azië die zich voedt met ijzige kou en vaak bij mistige bergen en verlaten huizen rondwaart.","Beweegt razendsnel in koude kamers en vertraagt in warme ruimtes; blaast zichtbare ijsadem uit tijdens hunts.","Bereikt topsnelheid in ruimtes onder het vriespunt en heeft nooit zichtlijn-versnelling nodig.","Schakelt nooit de zekeringkast aan; in verwarmde kamers is hij extreem traag.",["UVFingerprints","GhostOrb","FreezingTemps"],"ColdBlooded",50.0,30.0,260.0,540.0,1.25,0.30,0.45,90.0,false],
+[74,"Mylingar","WorldFolklore","Scandinavische Noordse Folklore","De zielen van ongedoopte kinderen uit Zweedse en Noorse sagen die reizigers 's nachts bespringen en dwingen hen naar gewijde grond te dragen.","Vertraagt spelers die zich in zijn directe schaduw bevinden en fluistert onheilspellend in het donker.","Zorgt voor een merkbare zwaarte en sanity-verlies bij spelers die alleen in donkere gangen lopen.","Felle zaklampen en kaarsen verdrijven zijn effect onmiddellijk.",["SpiritBox","UVFingerprints","FreezingTemps"],"LightAverse",50.0,28.0,325.0,485.0,1.20,0.35,0.50,90.0,false],
+[75,"La Llorona","WorldFolklore","Mexicaanse & Latijns-Amerikaanse Folklore","De 'Huilende Vrouw' die langs rivieren en kanalen dwaalt terwijl ze wanhopig weeklaagt om haar verloren kinderen.","Haar hartverscheurende gehuil is op grote afstand hoorbaar via de Parabolic Mic en trekt sanity leeg.","Kan spelers met haar gehuil desoriënteren en kranen in het hele gebouw openzetten.","Door haar luide huilgeluid tijdens een hunt weet het hele team altijd exact waar zij loopt.",["SpiritBox","GhostOrb","FreezingTemps"],"WaterBound",55.0,32.0,330.0,505.0,1.35,0.38,0.40,90.0,false],
+[76,"Chupacabra","WorldFolklore","Puerto Ricaanse & Latijns-Amerikaanse Folklore","Een sluipend nachtroofdier met stekels langs de rug dat geruisloos toeslaat in het duister en diepe klauwsporen achterlaat.","Extreem wendbare en snelle jager die vanuit hinderlagen toeslaat zonder voorafgaande waarschuwing.","Hoge sprintsnelheid en minimale elektronische storing totdat hij al dichtbij is.","Laat duidelijke UV-klauwsporen achter en heeft een relatief korte huntduur.",["EMF5","UVFingerprints","DOTSProjector"],"LineOfSightSprinter",55.0,24.0,385.0,565.0,1.30,0.25,0.35,90.0,false],
+[77,"Wendigo","WorldFolklore","Algonquin & Noord-Amerikaanse Folklore","Een uitgehongerde, mensetende wintergeest uit de noordelijke bossen die onverzadigbare honger en bittere vrieskou met zich meebrengt.","Meedogenloze achtervolger in de kou; hoe lager de temperatuur en hoe meer spelers rennen, hoe sneller hij wordt.","Ongekende snelheid in vrieskamers en zeer agressieve jachtstijl.","Warmtebronnen en verlichte ruimtes remmen zijn achtervolging af.",["SpiritBox","FreezingTemps","DOTSProjector"],"ColdBlooded",60.0,35.0,360.0,595.0,1.40,0.35,0.35,90.0,false],
+[78,"Skinwalker","WorldFolklore","Navajo & Zuidwest-Amerikaanse Overlevering","Een duistere gedaanteverwisselaar die de vorm en stem van dieren of andere mensen aanneemt om slachtoffers te misleiden.","Bootst het gedrag, de snelheid en zelfs de ghost orbs van andere entiteiten na.","Kan tijdens een contract wisselen welk geestgedrag hij imiteert, wat identificatie lastig maakt.","Vertoont altijd Ghost Orbs als extra herkenningspunt naast zijn drie reguliere bewijzen.",["SpiritBox","UVFingerprints","FreezingTemps"],"MimicBehavior",50.0,30.0,330.0,500.0,1.30,0.30,0.45,90.0,false],
+[79,"Pontianak","WorldFolklore","Maleisische & Indonesische Spookverhalen","De wraakzuchtige geest van een vrouw die in het kraambed overleed, aangekondigd door de zoete geur van bloemen die omslaat in stank.","Wisselt tussen misleidende kalmte en plotse, razendsnelle aanvallen wanneer spelers haar naderen.","Kan teleporteren achter spelers die alleen in een gang staan.","Smudge Sticks en felle zaklampen verstoren haar aanval direct.",["SpiritBox","UVFingerprints","GhostOrb"],"IsolatedHunter",55.0,30.0,350.0,535.0,1.35,0.35,0.40,95.0,false],
+[80,"Penanggalan","WorldFolklore","Maleisische & Zuidoost-Aziatische Folklore","Een nachtelijke verschijning waarvan het hoofd met zwevende ingewanden door de duisternis zweeft met een zacht schitterend licht.","Laat zwevende lichtbollen en sporen achter in donkere kamers zonder ooit voetstappen te maken.","Volledig geruisloze verplaatsing over de vloer tijdens een hunt.","Heeft een zeer duidelijke visuele verschijning waardoor ze makkelijk te spotten is.",["UVFingerprints","GhostOrb","DOTSProjector"],"ShadowStalker",50.0,28.0,335.0,490.0,1.25,0.30,0.30,90.0,false],
+[81,"Aswang","WorldFolklore","Filipijnse Mythologie","Een gevreesde gedaanteverwisselaar uit de Filipijnen die overdag onopvallend blijft en 's nachts met bovenmenselijke behendigheid toeslaat.","Meester in hinderlagen; verandert tijdens manifestaties van gedaante en beweegt geruisloos.","Hoge behendigheid en snelle bochten tijdens achtervolgingen.","Laat betrouwbare UV-sporen en Ghost Writing achter.",["UVFingerprints","GhostWriting","DOTSProjector"],"MimicBehavior",55.0,30.0,355.0,520.0,1.30,0.30,0.40,90.0,false],
+[82,"Manananggal","WorldFolklore","Filipijnse Visayas-Folklore","Een gevleugeld nachtwezen dat zich in tweeën splitst en vanaf daken en hoge verdiepingen op prooi neerkijkt.","Zeer actief op bovenverdiepingen en zolders en laat duidelijke schaduwen op de D.O.T.S. projector zien.","Snelle verplaatsing tussen verdiepingen en hoge D.O.T.S.-activiteit.","Verliest snelheid en activiteit in kelders.",["SpiritBox","UVFingerprints","DOTSProjector"],"ShadowStalker",50.0,28.0,350.0,510.0,1.35,0.28,0.40,90.0,false],
+[83,"Tikbalang","WorldFolklore","Filipijnse Bos- & Bergfolklore","Een lange, magere gestalte met het hoofd van een paard die reizigers verdwaald laat raken in bossen en verlaten gebouwen.","Verwart de navigatie van spelers door deuren te sluiten en valse voetstappen te laten klinken.","Hoge wandelsnelheid door lange gangen en frequente deur-interacties.","Zeer voorspelbare rechte looproutes tijdens een hunt.",["EMF5","GhostOrb","DOTSProjector"],"DoorManipulator",50.0,30.0,365.0,505.0,1.40,0.25,0.40,90.0,false],
+[84,"Dybbuk","WorldFolklore","Joodse Kabbalistische & Oost-Europese Folklore","Een rusteloze, ontheemde ziel die zich vastklampt aan levende personen of voorwerpen om onvoltooide zaken af te handelen.","Hecht zich aan een speler of voorwerp en veroorzaakt extreme activiteit rond die specifieke persoon.","Veroorzaakt hoog sanity-verlies bij de speler waaraan hij zich tijdelijk heeft gehecht.","Smudge Sticks en kaarsen verbreken zijn band met de speler direct.",["SpiritBox","GhostWriting","FreezingTemps"],"IsolatedHunter",50.0,32.0,325.0,495.0,1.35,0.38,0.45,105.0,false],
+[85,"Golem","WorldFolklore","Praagse & Joodse Mystieke Traditie","Een logge, uit klei en aarde gevormde kolos die zonder emotie opdrachten uitvoert en niet door gewone obstakels wordt gestopt.","Onverzettelijke, langzame krachtpatser die deuren openbeukt en zware trillingen veroorzaakt.","Wordt niet vertraagd door deuren en heeft een zeer lange huntduur.","Extreem lage basissnelheid waardoor spelers hem te voet kunnen voorblijven.",["EMF5","UVFingerprints","GhostWriting"],"SlowRelentless",45.0,42.0,255.0,390.0,1.15,0.25,0.30,90.0,false],
+[86,"Anansi","WorldFolklore","West-Afrikaanse & Caribische Folklore (Akan)","De sluwe spin-trickster uit Ashanti-verhalen die met intelligentie en webben van misleiding grotere tegenstanders te slim af is.","Zet valstrikken met deuren en lichtschakelaars om het team van elkaar te scheiden.","Hoogste interactie-frequentie met schakelaars, deuren en camera's.","Lage aanvalskracht en relatief lage huntsnelheid.",["EMF5","SpiritBox","GhostWriting"],"DoorManipulator",45.0,28.0,315.0,470.0,1.75,0.24,0.45,90.0,false],
+[87,"Tokoloshe","WorldFolklore","Zoeloe & Zuid-Afrikaanse Folklore","Een kleine, ondeugende maar gevaarlijke water- en schaduwgeest die 's nachts onzichtbaar rondsluipt om slapenden te kwellen.","Klein postuur, geruisloos en uiterst moeilijk te raken of te spotten achter meubels.","Zeer lage zichtbaarheid en snelle verplaatsing tussen schuilplaatsen.","Zoutlijnen en felle verlichting verstoren zijn bewegingen.",["UVFingerprints","GhostOrb","GhostWriting"],"ShadowStalker",55.0,28.0,345.0,505.0,1.45,0.30,0.55,90.0,false],
+[88,"Impundulu","WorldFolklore","Xhosa & Zoeloe Mythologie","De 'Bliksemvogel' uit Zuid-Afrikaanse overleveringen die onweer oproept en met elektrische ladingen op zijn doelwit neerschiet.","Laadt zichzelf op via elektronica en onweer, met extreme snelheid in verlichte kamers.","Veroorzaakt frequente EMF 5-pieken en bliksemsnelle aanvallen nabij apparatuur.","Wanneer alle elektronica in zijn kamer is uitgeschakeld valt hij terug naar normale snelheid.",["EMF5","SpiritBox","DOTSProjector"],"LightEmpowered",60.0,30.0,340.0,585.0,1.50,0.30,0.35,90.0,false],
+[89,"Bunyip","WorldFolklore","Aboriginal Australische Mythologie","Een gevreesd moeras- en rivierwezen uit de Australische droomtijdverhalen wiens diepe gebrul reizigers verlamt van angst.","Domineert vochtige ruimtes en kelders met oorverdovende geluiden die de sanity doen kelderen.","Enorme sanity-drain wanneer spelers zijn diepe brul horen.","Traag buiten zijn favoriete kamer en gevoelig voor Smudge Sticks.",["EMF5","GhostOrb","FreezingTemps"],"WaterBound",50.0,32.0,310.0,480.0,1.25,0.42,0.40,100.0,false],
+[90,"Yowie","WorldFolklore","Australische Outback-Folklore","Een reusachtige, schuwe maar territoriaal agressieve wildernis-entiteit die zware voetstappen en gebroken takken achterlaat.","Blijft op afstand bij grote groepen maar valt direct aan als zijn territorium te lang wordt bezet.","Gooit zware voorwerpen met grote kracht en maakt luide zware voetstappen.","Schrikt terug van grote groepen spelers met felle zaklampen.",["EMF5","UVFingerprints","DOTSProjector"],"CrowdAgitated",50.0,30.0,340.0,510.0,1.40,0.25,0.35,90.0,false],
+[91,"Taniwha","WorldFolklore","Maori Mythologie (Nieuw-Zeeland)","Machtige beschermgeesten en diepwatermonsters uit de Maori-traditie die heilige plekken bewaken tegen onrespectvolle indringers.","Reageert op verstoring van zijn ruimte; hoe meer spelers schreeuwen of rommelen, hoe sneller hij jaagt.","Wordt extreem agressief bij hoog geluidsniveau van het team.","Stilte en rust in zijn kamer houden zijn woede laag.",["EMF5","FreezingTemps","DOTSProjector"],"HatesNoise",55.0,32.0,335.0,515.0,1.30,0.30,0.40,90.0,false],
+[92,"Jiangshi","WorldFolklore","Chinese Qing-Dynastie Folklore","Een verstijfde 'springende vampier' uit Chinese spookverhalen die met uitgestrekte armen voortbeweegt en levensenergie (Qi) opzuigt.","Beweegt in ritmische sprongen met hoge rechtlijnige snelheid maar moeite met scherpe bochten.","Extreem snel op rechte gangen en zuigt sanity leeg in zijn directe nabijheid.","Korte zichtlijn-hoeken en obstakels vertragen zijn ritmische voortbeweging aanzienlijk.",["UVFingerprints","FreezingTemps","GhostWriting"],"LineOfSightSprinter",55.0,32.0,370.0,530.0,1.20,0.38,0.45,90.0,false],
+[93,"Mogwai","WorldFolklore","Chinese Demonen- & Geestenleer","Kwaadaardige natuurgeesten uit Chinese overleveringen die chaos veroorzaken wanneer regels en balans worden geschonden.","Zeer onvoorspelbaar gedrag; wisselt snel tussen totale stilte en explosieve poltergeist-activiteit.","Hoge kans op dubbele interacties en plotselinge EMF 5-pieken.","Korte huntduur en duidelijke bewijsafgifte.",["EMF5","SpiritBox","GhostOrb"],"PoltergeistThrower",50.0,26.0,330.0,490.0,1.65,0.28,0.45,90.0,false],
+[94,"Preta","WorldFolklore","Boeddhistische & Hindoeïstische Traditie","De 'hongerige geest' uit Aziatische kosmologie, gekweld door onlesbare dorst en honger door hebzucht in een vorig leven.","Wordt aangetrokken door voorwerpen en apparatuur die spelers op de grond leggen.","Verplaatst en gooit alle neergelegde tools in zijn kamer razendsnel door de ruimte.","Houd je apparatuur in de hand om zijn agressie te beperken.",["SpiritBox","GhostOrb","GhostWriting"],"PoltergeistThrower",50.0,30.0,325.0,485.0,1.55,0.30,0.45,90.0,false],
+[95,"Vetala","WorldFolklore","Hindoeïstische & Indiase Folklore","Een intelligente geest uit oude Indiase verhalen die op begraafplaatsen huist en reizigers raadsels en psychologische beproevingen oplegt.","Reageert intens op de Spirit Box en beantwoordt vragen met griezelige precisie.","Zeer snelle Spirit Box- en Ghost Writing-respons en hoge sanity-drain bij gesprek.","Laag fysiek activiteitsniveau zolang niemand tegen hem praat.",["SpiritBox","GhostWriting","DOTSProjector"],"HatesNoise",50.0,30.0,320.0,480.0,1.15,0.36,0.45,90.0,false],
+[96,"Rakshasa","WorldFolklore","Hindoeïstische & Boeddhistische Mythologie","Een machtige, gedaanteverwisselende demonische krijger uit de Ramayana die meester is in illusies en nachtelijke hinderlagen.","Combineert fysieke kracht met misleidende manifestaties en hoge zichtlijn-snelheid.","Zeer krachtige jager met hoge snelheid zodra hij een speler in het vizier krijgt.","Crucifixen en kaarsen remmen zijn woede-opbouw merkbaar af.",["EMF5","UVFingerprints","FreezingTemps"],"LineOfSightSprinter",60.0,34.0,345.0,555.0,1.40,0.35,0.40,90.0,false],
+[97,"The Mimic","ModernCryptid","Moderne Paranormale Onderzoeksdossiers","Een mysterieuze, vormloze entiteit die de eigenschappen, geluiden en gedragingen van elke andere bekende geest feilloos kopieert.","Imiteert om de paar minuten een willekeurige andere geest uit de encyclopedie en toont altijd valse Ghost Orbs.","Kan op elk moment wisselen tussen de snelheid van een Revenant, de agressie van een Demon of de throw van een Poltergeist.","Vertoont altijd Ghost Orbs als vierde 'nep-bewijs' naast zijn 3 echte bewijzen.",["SpiritBox","UVFingerprints","FreezingTemps"],"MimicBehavior",50.0,30.0,330.0,500.0,1.35,0.30,0.45,90.0,false],
+[98,"Twins","ModernCryptid","Parapsychologisch Tweeling-Fenomeen","Twee onafscheidelijke geesten die gelijktijdig op verschillende plekken in een gebouw actief zijn om onderzoekers te verwarren.","Eén tweelinghelft blijft in de hoofdkamer (langzaam), terwijl de ander op afstand toeslaat (snel).","Kan tegelijkertijd twee interacties op verschillende verdiepingen uitvoeren.","De twee helften hebben duidelijk verschillende voetstapsnelheden tijdens hunts.",["EMF5","SpiritBox","FreezingTemps"],"MimicBehavior",50.0,30.0,355.0,510.0,1.50,0.28,0.45,90.0,false],
+[99,"Shadow Person","ModernCryptid","Moderne Slaapverlamming & Schaduwverschijnselen","Een pikzwarte, mensachtige schaduw zonder gezichtskenmerken die in ooghoeken en deuropeningen verschijnt en plotseling oplost.","Vrijwel onzichtbaar in donkere gangen en voedt zich met het doven van alle lichtbronnen.","Zeer moeilijk te zien tijdens een hunt door zijn donkere silhouet en snelle knipper-fases.","Felle zaklampen en kamerverlichting verjagen hem uit een ruimte.",["UVFingerprints","GhostWriting","DOTSProjector"],"LightAverse",50.0,30.0,330.0,495.0,1.20,0.35,0.70,90.0,false],
+[100,"Hat Man","ModernCryptid","Wereldwijde Moderne Schaduw-Meldingen","Een lange schaduwgestalte met een breedgerande hoed en lange jas die door duizenden getuigen wereldwijd aan het voeteneind wordt gezien.","Blijft kalm observeren vanaf afstand en veroorzaakt een verstikkende verlamming en sanity-daling.","Hoe langer je naar hem kijkt, hoe sneller je sanity zakt en hoe dichterbij hij teleporteert.","Beweegt gestaag en rustig zonder plotselinge sprints.",["SpiritBox","FreezingTemps","DOTSProjector"],"SlowRelentless",50.0,34.0,305.0,455.0,1.05,0.45,0.40,90.0,false],
+[101,"Mothman","ModernCryptid","Point Pleasant, West Virginia (1966)","Een gevleugelde, mensachtige cryptide met hypnotiserende rode ogen die gezien werd vlak voor grote rampen en bruginstortingen.","Verschijnt als een onheilspellend voorteken en verstoort alle elektronische apparatuur in de omtrek.","Extreem snelle verplaatsing en rode oog-manifestaties die de sanity van spelers doen kelderen.","Korte huntduur en laat duidelijke EMF 5- en D.O.T.S.-sporen achter.",["EMF5","GhostOrb","DOTSProjector"],"LightEmpowered",55.0,25.0,380.0,550.0,1.40,0.35,0.35,90.0,false],
+[102,"Jersey Devil","ModernCryptid","Pine Barrens, New Jersey (1735–heden)","Een gevleugeld wezen met hoeven, vleermuisvleugels en een doordringende schreeuw dat al eeuwen in de bossen van New Jersey wordt gemeld.","Onrustige, luide entiteit die door lange gangen raast en doordringende kreten slaakt.","Zeer hoge basissnelheid en frequente fysieke interacties met deuren.","Zijn luide geschreeuw maakt hem makkelijk te volgen op de Parabolic Mic.",["EMF5","SpiritBox","UVFingerprints"],"DoorManipulator",55.0,30.0,375.0,535.0,1.50,0.30,0.35,90.0,false],
+[103,"Rake","ModernCryptid","Moderne Internet & Bos-Sightings","Een bleek, uitgemergeld mensachtig wezen met lange klauwen dat op handen en voeten sluipt en slapende slachtoffers bespiedt.","Sluipende jager die laag bij de grond blijft en met explosieve snelheid toeslaat op eenzame spelers.","Bijna onhoorbaar totdat hij de aanval inzet en op zijn prooi afsprint.","Groepen van drie of meer spelers die hun zaklamp op hem richten vertragen hem.",["UVFingerprints","FreezingTemps","DOTSProjector"],"IsolatedHunter",55.0,28.0,365.0,560.0,1.30,0.32,0.40,90.0,false],
+[104,"Black Eyed Kid","ModernCryptid","Moderne Noord-Amerikaanse Stadslegenden","Kinderen met pikzwarte ogen zonder iris die 's nachts op deuren kloppen en met monotone stem vragen om binnengelaten te worden.","Klopt herhaaldelijk op deuren en ramen en wacht tot spelers een deur openen.","Zodra een speler een deur opent tijdens zijn klop-event, stijgt zijn woede direct naar hunt-niveau.","Gesloten deuren houden hem lange tijd tegen voordat hij ze forceert.",["SpiritBox","UVFingerprints","GhostWriting"],"DoorManipulator",50.0,30.0,320.0,490.0,1.35,0.36,0.45,90.0,false],
+[105,"Doppelganger","ModernCryptid","Duitse & Moderne Paranormale Psychologie","De exacte dubbelganger van een levend persoon wiens verschijning in folklore geldt als een onheilspellend voorteken.","Neemt het uiterlijk aan van een van de verbonden spelers in de lobby om het team te misleiden.","In een 8-16 speler lobby loopt hij tussen de groep mee zonder direct op te vallen tot de hunt start.","Heeft geen zaklamp-lichtbundel en geeft een duidelijke EMF-uitslag van dichtbij.",["EMF5","SpiritBox","DOTSProjector"],"MimicBehavior",50.0,30.0,330.0,495.0,1.25,0.32,0.45,90.0,false],
+[106,"Nightcrawler","ModernCryptid","Fresno, Californië (2007)","Een dunne, witte gestalte zonder armen die bijna volledig uit lange benen bestaat en met een zwevende tred op bewakingscamera's is vastgelegd.","Zeer duidelijk zichtbaar op camera's en D.O.T.S., maar beweegt met een vreemde, zwevende pas.","Geruisloze voetstappen en snelle verplaatsing door open ruimtes.","Relatief timide en heeft een lage hunt-drempel.",["GhostOrb","FreezingTemps","DOTSProjector"],"ShadowStalker",45.0,28.0,340.0,485.0,1.15,0.25,0.40,90.0,false],
+[107,"Flatwoods Monster","ModernCryptid","Braxton County, West Virginia (1952)","Een drie meter hoge, zwevende entiteit met gloeiende ogen en een schopvormige kap, vergezeld van een verstikkende metallische nevel.","Vult zijn kamer met elektronische interferentie en verlaagt de temperatuur en luchtkwaliteit.","Verstoort alle zaklampen en meters binnen een enorme straal van 20 meter.","Door de zware interferentie weet je altijd precies op welke verdieping hij zich bevindt.",["EMF5","GhostOrb","FreezingTemps"],"LightEmpowered",50.0,32.0,325.0,490.0,1.40,0.35,0.40,90.0,false],
+[108,"Dover Demon","ModernCryptid","Dover, Massachusetts (1977)","Een klein, pezig wezen met een groot watermeloenvormig hoofd en gloeiende oranje ogen dat langs stenen muren kroop.","Schuwe maar snelle entiteit die wegduikt voor fel licht en langs muren sluipt.","Moeilijk te spotten in donkere hoeken en versnelt zodra hij in het nauw gedreven wordt.","Korte huntduur en hoge kans op D.O.T.S.-waarnemingen.",["UVFingerprints","GhostOrb","DOTSProjector"],"LightAverse",45.0,24.0,360.0,515.0,1.20,0.25,0.45,90.0,false],
+[109,"Slender Entity","ModernCryptid","Moderne Digitale & Bos-Mythologie","Een onnatuurlijk lange, gezichtsloze gestalte in een donker pak die elektronische opnames verstoort en slachtoffers achtervolgt.","Veroorzaakt zware visuele ruis op camera's en teleporteert zonder voetstappen achter spelers.","Kijken naar de entiteit veroorzaakt onmiddellijke static-ruis en razendsnelle sanity-drain.","Langzame loopsnelheid; gebruikt vooral teleportatie tijdens events.",["EMF5","GhostWriting","DOTSProjector"],"ShadowStalker",50.0,32.0,295.0,470.0,1.25,0.48,0.60,90.0,false],
+[110,"Smiling Man","ModernCryptid","Moderne Nachtelijke Stadsfolklore","Een zonderlinge gestalte met een onnatuurlijk brede, starre glimlach die 's nachts dansend door lege straten en gangen nadert.","Beweegt op een onvoorspelbare manier en lacht zachtjes in de buurt van eenzame spelers.","Versnelt onverwacht wanneer spelers weglopen zonder achterom te kijken.","Laat duidelijke UV-afdrukken en Spirit Box-antwoorden achter.",["SpiritBox","UVFingerprints","DOTSProjector"],"IsolatedHunter",55.0,30.0,345.0,525.0,1.35,0.34,0.40,90.0,false],
+[111,"Hopkinsville Goblin","ModernCryptid","Kelly-Hopkinsville, Kentucky (1955)","Kleine, metaalachtig glanzende wezens met puntige oren en klauwen die urenlang een boerderij belegerden en voor ramen zweefden.","Nieuwsgierige, hyperactieve entiteit die op ramen tikt en continu voorwerpen verplaatst.","Extreem hoge interactiefrequentie met ramen, deuren en losse voorwerpen.","Lage agressie en korte hunts zolang spelers niet in paniek raken.",["EMF5","UVFingerprints","GhostOrb"],"PoltergeistThrower",45.0,25.0,340.0,480.0,1.80,0.22,0.40,90.0,false],
+[112,"Loveland Frog","ModernCryptid","Loveland, Ohio (1955–1972)","Een rechtop lopende amfibische cryptide langs rivieroevers die vonken en vreemde lichtflitsen produceerde voordat hij in het water verdween.","Actief nabij waterleidingen en kelders en produceert kleine elektrische vonken en EMF-pieken.","Combineert water-affiniteit met sterke EMF 5- en Ghost Orb-activiteit.","Traag in droge ruimtes op de bovenverdieping.",["EMF5","GhostOrb","FreezingTemps"],"WaterBound",45.0,28.0,320.0,475.0,1.30,0.25,0.45,90.0,false],
+[113,"Beast of Bray Road","ModernCryptid","Elkhorn, Wisconsin (1989–heden)","Een krachtig, wolfachtig wezen op twee benen met gloeiende ogen dat langs verlaten landwegen en schuren werd waargenomen.","Krachtige, snelle jager die deuren openbreekt en met hoge snelheid sprint.","Zware voetstappen, hoge huntsnelheid en sterke zichtlijn-versnelling.","Smudge Sticks en Crucifixen houden hem betrouwbaar tegen.",["EMF5","UVFingerprints","FreezingTemps"],"LineOfSightSprinter",55.0,32.0,370.0,555.0,1.35,0.30,0.35,90.0,false],
+[114,"Crawler","ModernCryptid","Moderne Grotten- & Tunnel-Sightings","Een bleek, langwerpig grotwezen dat zich met onnatuurlijke lenigheid over plafonds, muren en donkere kelders voortbeweegt.","Voelt zich thuis in kelders, tunnels en krappe gangen waar hij razendsnel toeslaat.","Extra hoge snelheid in kelders en gangen zonder daglicht.","Fel licht verblindt hem en vertraagt zijn achtervolging.",["UVFingerprints","FreezingTemps","GhostWriting"],"LightAverse",50.0,30.0,355.0,520.0,1.30,0.30,0.45,90.0,false],
+[115,"Gorgon","ModernCryptid","Klassieke & Moderne Mythologische Cryptide","Een huiveringwekkende verschijning wiens directe blik slachtoffers als versteend laat bevriezen van doodsangst.","Vertraagt spelers die rechtstreeks in zijn gezicht kijken tijdens een manifestatie of hunt.","Direct oogcontact tijdens een manifestatie veroorzaakt zware sanity-drain en desoriëntatie.","Wegkijken of naar de grond kijken voorkomt zijn blik-effect volledig.",["SpiritBox","FreezingTemps","GhostWriting"],"SlowRelentless",50.0,32.0,315.0,480.0,1.20,0.40,0.40,90.0,false],
+[116,"Wraith of Borley","ModernCryptid","Borley Rectory, Engeland (1929)","Geïnspireerd door het beroemdste spookhuis van Engeland, bekend om geschreven boodschappen op muren, rinkelende bellen en schimmen.","Communiceert intensief via geschreven teksten, belgeluiden en plotselinge koude plekken.","Schrijft vrijwel altijd als eerste in het Ghost Writing Book en laat heldere UV-sporen na.","Voorspelbaar gedrag en gemiddelde huntsnelheid.",["UVFingerprints","FreezingTemps","GhostWriting"],"DoorManipulator",50.0,30.0,320.0,480.0,1.45,0.28,0.45,90.0,false],
+[117,"Bell Witch","ModernCryptid","Adams, Tennessee (1817–1821)","Een van de beroemdste poltergeist-zaken uit de Amerikaanse geschiedenis, waarbij een onzichtbare stem sprak, zong en voorwerpen wierp.","Combineert heldere Spirit Box-stemmen met agressieve poltergeist-worpen.","Zeer actief met zowel geluid als fysieke objecten in elke kamer.","Reageert eerlijk op alle onderzoekstools waardoor bewijs snel verzameld is.",["SpiritBox","UVFingerprints","GhostWriting"],"PoltergeistThrower",55.0,32.0,330.0,495.0,1.70,0.32,0.40,90.0,false],
+[118,"Brown Lady","ModernCryptid","Raynham Hall, Norfolk (1936)","De beroemde gesluierde geestverschijning op de eikenhouten trap van Raynham Hall, vastgelegd op een van de bekendste spookfoto's ooit.","Zweeft statig over trappen en bordessen en verschijnt graag op camera's.","Verhoogde manifestatiekans op trappen en in centrale hallen.","Zeer rustige, langzame hunt-snelheid.",["GhostOrb","FreezingTemps","DOTSProjector"],"ShadowStalker",45.0,30.0,295.0,450.0,1.15,0.25,0.45,90.0,false],
+[119,"Enfield Poltergeist","ModernCryptid","Brimsdown, Londen (1977–1979)","Een beruchte Britse poltergeist-zaak gekenmerkt door klopgeluiden in muren, vliegend speelgoed en een diepe, raspende stem.","Slaat op muren, smijt voorwerpen weg en spreekt met een zware stem door de Spirit Box.","Enorme fysieke activiteit wanneer meerdere spelers in de kamer staan.","Verliest zijn energie in lege ruimtes zonder losse voorwerpen.",["EMF5","SpiritBox","GhostWriting"],"PoltergeistThrower",55.0,32.0,335.0,500.0,1.85,0.30,0.40,90.0,false],
+[120,"The Watcher","ModernCryptid","Moderne Paranormale Observatie-Dossiers","Een zwijgzame, alwetende aanwezigheid die onderzoekers vanuit schaduwen observeert en pas toeslaat wanneer alle bewijzen zijn verzameld.","Blijft kalm tijdens het onderzoek, maar wordt razend zodra het team het 2e of 3e bewijsstuk vastlegt.","Elke keer dat spelers een bewijsstuk registreren stijgt zijn woede en huntsnelheid permanent.","Zolang er nog geen bewijzen zijn geregistreerd, is hij extreem passief en traag.",["EMF5","FreezingTemps","DOTSProjector"],"CrowdAgitated",45.0,35.0,310.0,560.0,1.10,0.30,0.45,90.0,false],
+[121,"Bokkenrijders","DutchFolklore","Limburg & Brabant (18e Eeuw)","De beruchte spookachtige roversbende uit Limburgse sagen die op vurige bokken door de nachtelijke hemel reden en op eenzame heidevelden een duister pact sloten.","Extreem snelle, rusteloze verschijning die in stormachtige stoten door gangen raast en deuren openbreekt.","Zeer hoge basissnelheid en agressieve deur-manipulatie wanneer spelers in grote groepen bijeen zijn.","Crucifixen en kaarsen verbreken hun duistere pact en verlagen hun aanvalskracht drastisch.",["EMF5","SpiritBox","UVFingerprints"],"CrowdAgitated",60.0,32.0,380.0,545.0,1.55,0.35,0.35,90.0,false],
+[122,"Vliegende Hollander","DutchFolklore","Nederlandse Zeevaartfolklore (17e Eeuw)","Het vervloekte spookschip van kapitein Willem van der Decken dat gedoemd is eeuwig rond Kaap de Goede Hoop te varen in een gloeiende rode nevel.","Omhult zijn kamer met ijskoude zeemist, laat zware voetstappen horen en verstoort alle elektronica.","Veroorzaakt zware sanity-drain en EMF-storingen in elke ruimte met waterleidingen of kelders.","Beweegt gestaag en voorspelbaar zonder plotselinge sprints.",["EMF5","GhostOrb","FreezingTemps"],"WaterBound",55.0,35.0,320.0,485.0,1.35,0.38,0.40,90.0,false],
+[123,"Ossaert","DutchFolklore","Zeeuwse & Vlaamse Waterfolklore","Een boosaardige water- en plaaggeest uit Zeeland die reizigers 's nachts op de schouders springt en loodzwaar wordt tot ze uitgeput neervallen.","Vertraagt nabije spelers tijdens een hunt met een onzichtbare, loodzware druk op hun schouders.","Spelers binnen 6 meter van de Ossaert kunnen niet sprinten en verliezen snel sanity.","Vluchten door stromend water of het aansteken van een Smudge Stick schudt hem direct af.",["UVFingerprints","FreezingTemps","GhostWriting"],"WaterBound",50.0,32.0,315.0,475.0,1.30,0.36,0.45,100.0,false],
+[124,"Kludde","DutchFolklore","Brabantse & Vlaamse Volksoverlevering","Een gedaanteverwisselende demonische hond of zwarte schim met rammelende kettingen die reizigers op eenzame kruispunten bespringt.","Aangekondigd door rammelende kettingen; sprint met enorme snelheid op geïsoleerde spelers af.","Extreem snelle zichtlijn-achtervolging en luide kettinggeluiden die paniek zaaien.","Door zijn rammelende kettingen hoor je hem al van ver aankomen voordat de hunt begint.",["EMF5","UVFingerprints","DOTSProjector"],"IsolatedHunter",55.0,30.0,365.0,555.0,1.40,0.32,0.35,90.0,false],
+[125,"Dwaallicht","DutchFolklore","Drentse & Overijsselse Veenfolklore","Zwevende blauwachtige vlammetjes boven moerassen en veengebieden, volgens volksgeloof de rusteloze zielen van ongedoopte kinderen of landmeters.","Zweeft geruisloos door kamers als een misleidende lichtbol die spelers weglokt van de uitgang.","Creëert valse lichtbronnen en Ghost Orbs om onderzoekers in een hinderlaag te lokken.","Zeer lage fysieke kracht en schrikt terug van felle zaklampen.",["GhostOrb","FreezingTemps","DOTSProjector"],"LightAverse",45.0,28.0,335.0,480.0,1.25,0.30,0.50,90.0,false],
+[126,"Gloeiige","DutchFolklore","Noord-Brabantse & Peel-Sagen","De geest van een oneerlijke landmeter uit de Peel die 's nachts als een vurige, gloeiende gestalte met een brandende meetketting zijn grensstenen verzet.","Laat brandende sporen en elektronische storingen achter zodra spelers voorwerpen in zijn kamer verplaatsen.","Extreem territoriaal; valt vrijwel direct aan als iemand spullen uit zijn kamer meeneemt.","Zijn gloeiende verschijning is zelfs in het pikkedonker duidelijk zichtbaar.",["EMF5","SpiritBox","GhostOrb"],"PoltergeistThrower",55.0,30.0,340.0,505.0,1.50,0.32,0.25,90.0,false],
+[127,"Ellert en Brammert","DutchFolklore","Drentse Heide- & Hondsrug-Sagen (Schoonoord)","De twee beruchte reuzenrovers van het Ellertsveld die met gespannen draden en bellen reizigers op de heide in de val lokten.","Gebruikt geluiden en deurvallen om spelers van het team te isoleren voordat hij toeslaat.","Kan plotseling binnendeuren dichtslaan zodra één speler een kamer binnenloopt.","Door zijn logge omvang maakt hij zware, trage voetstappen.",["EMF5","UVFingerprints","GhostWriting"],"DoorManipulator",50.0,34.0,300.0,470.0,1.35,0.30,0.40,90.0,false],
+[128,"Nachtmerrie (Maere)","DutchFolklore","Oudnederlandse & Friese Huisfolklore","Een sluipende nachtgeest uit Friese en Hollandse volksverhalen die door het sleutelgat kruipt om slapenden te verstikken.","Kan door gesloten deuren heen sluipen en trekt de sanity van spelers in donkere slaapkamers leeg.","Verliest geen snelheid bij gesloten binnendeuren en jaagt veel eerder in het donker.","Felle verlichting en open deuren verminderen zijn activiteit aanzienlijk.",["SpiritBox","GhostWriting","DOTSProjector"],"LightAverse",60.0,30.0,330.0,495.0,1.25,0.40,0.50,90.0,false],
+[129,"Helhond van de Veluwe","DutchFolklore","Veluwse & Gelderse Sagen (Arnhem / Velp)","Een pikzwarte spookhond met vurige ogen die op mistige Veluwse bospaden en landgoederen verschijnt als onheilspellend voorteken.","Razendsnelle achtervolger op lange gangen en buitenpaden die zijn doelwit onophoudelijk opjaagt.","Extreem hoge sprintsnelheid zodra hij een speler in het vizier krijgt.","Blijft op afstand bij grote groepen spelers die met zaklampen op hem schijnen.",["EMF5","FreezingTemps","DOTSProjector"],"LineOfSightSprinter",55.0,30.0,375.0,565.0,1.35,0.32,0.35,90.0,false],
+[130,"Klabauter van Texel","DutchFolklore","Waddeneilanden & Zuiderzee-Folklore","De grillige scheeps- en strandgeest van de Waddeneilanden die met klopsignalen waarschuwt maar kisten en deuren op slot gooit bij onraad.","Manipuleert deuren, lichtschakelaars en elektronica om onderzoekers op het verkeerde been te zetten.","Hoogste interactiesnelheid met schakelaars en deuren in het hele gebouw.","Relatief lage huntsnelheid en korte huntduur.",["EMF5","SpiritBox","GhostWriting"],"DoorManipulator",45.0,26.0,310.0,465.0,1.65,0.25,0.45,90.0,false],
+[131,"Spook van Kasteel Doorwerth","DutchFolklore","Gelderse Kasteelsagen (Doorwerth)","De rusteloze geest uit de kelders van Kasteel Doorwerth aan de Rijn, bekend om zware kettingen, ijskoude tocht en plotselinge verschijningen.","Domineert kelders en stenen gangen met vrieskou en zware poltergeist-activiteit.","Verlaagt de temperatuur in kelders en aangrenzende kamers extreem snel.","Beweegt traag en voorspelbaar op bovenverdiepingen.",["UVFingerprints","FreezingTemps","GhostWriting"],"ColdBlooded",50.0,32.0,315.0,480.0,1.35,0.30,0.40,90.0,false],
+[132,"Vrouw van Stavoren","DutchFolklore","Friese Sagen (Stavoren / IJsselmeer)","De trotse, vervloekte koopmansweduwe wier hoogmoed leidde tot de ondergang van Stavoren, wiens geest nog altijd over rijkdom en voorwerpen waakt.","Reageert furieus wanneer spelers voorwerpen oprapen en smijt kostbaarheden door de kamer.","Elke interactie van spelers met items verhoogt haar woede en sanity-drain.","Laat duidelijke Ghost Writing- en EMF 5-sporen na als je haar kamer met rust laat.",["EMF5","GhostOrb","GhostWriting"],"PoltergeistThrower",50.0,30.0,325.0,490.0,1.50,0.32,0.45,90.0,false],
+[133,"Kabouterkoning Kyrië","DutchFolklore","Brabantse Kempen-Sagen (Hoogeloon)","De eeuwenoude koning van het aardvolk in de Brabantse Kempen wiens dood met een mysterieuze stem over de heide werd aangekondigd.","Zeer communicatief via de Spirit Box maar blijft zelf bijna onzichtbaar in lage schaduwen.","Geeft snel antwoord op de Spirit Box en beweegt geruisloos onder ooghoogte.","Zeer lage agressie en korte hunts zolang spelers respectvol blijven.",["SpiritBox","GhostOrb","DOTSProjector"],"ShadowStalker",40.0,25.0,330.0,470.0,1.30,0.22,0.55,90.0,false],
+[134,"Waterwolf","DutchFolklore","Hollandse Polder- & Haarlemmermeer-Folklore","De gevreesde personificatie van het oprukkende water dat eeuwenlang Hollandse dijken en polders verzwolg voordat de gemalen hem temden.","Meedogenloze, snelle waterentiteit die kranen openzet en spelers in vochtige ruimtes opjaagt.","Extreme snelheid in kelders, badkamers en ruimtes met stromend water.","In droge kamers met ingeschakelde verwarming verliest hij zijn snelheid.",["EMF5","UVFingerprints","FreezingTemps"],"WaterBound",55.0,32.0,355.0,535.0,1.45,0.34,0.40,90.0,false],
+[135,"Meermin van Edam","DutchFolklore","Noord-Hollandse Kronieken (1403)","Het mysterieuze zeewezen dat na een stormvloed in het Purmermeer werd gevangen en zwijgend tussen de mensen leefde maar altijd terugverlangde naar de zee.","Stille, melancholische entiteit die de sanity van spelers langzaam uitput en plotseling toeslaat.","Geruisloze voetstappen en sterke aantrekkingskracht op alleenstaande spelers.","Laat duidelijke UV-afdrukken en D.O.T.S.-silhouetten achter.",["UVFingerprints","GhostOrb","DOTSProjector"],"WaterBound",45.0,30.0,320.0,480.0,1.15,0.35,0.45,90.0,false],
+[136,"Duivel van de Duivelsberg","DutchFolklore","Rijk van Nijmegen & Berg en Dal Sagen","De duistere figuur uit Nijmeegse heuvelsagen die zijn ziel en heuvel verdedigt met vuur, zwavelgeur en plotse woede-uitbarstingen.","Zeer agressieve demonische entiteit die deuren dichtslaat en de zekeringkast saboteert.","Hoge hunt-drempel en snelle woede-opbouw wanneer spelers zijn kamer betreden.","Crucifixen en Smudge Sticks blokkeren hem zeer effectief.",["EMF5","SpiritBox","FreezingTemps"],"DoorManipulator",65.0,34.0,345.0,515.0,1.50,0.35,0.40,95.0,false],
+[137,"Spook van de Posbank","DutchFolklore","Veluwezoom (Rheden / Velp)","De eenzame, in mist gehulde gestalte die bij schemering over de heuvels van de Posbank dwaalt en wandelaars in de dichte nevel laat verdwalen.","Verschijnt in dichte nevel, verstoort oriëntatie en beweegt met onvoorspelbare snelheid.","Knippert zeer traag tijdens een hunt en is lastig te volgen in donkere gangen.","Reageert betrouwbaar op zowel Spirit Box als D.O.T.S. Projector.",["SpiritBox","FreezingTemps","DOTSProjector"],"ShadowStalker",50.0,30.0,325.0,490.0,1.20,0.32,0.75,90.0,false],
+[138,"Witte Juffer van Cannenburch","DutchFolklore","Gelderse Kasteelfolklore (Vaassen)","De treurende witte verschijning van Kasteel de Cannenburch die 's nachts over de binnenplaats en trappen zweeft op zoek naar haar verloren geliefde.","Zweeft geruisloos over trappen en galerijen en laat ijzige plekken achter.","Geen hoorbare voetstappen tijdens events en snelle sanity-drain bij oogcontact.","Zeer kalm zolang spelers niet schreeuwen of haar kamer verstoren.",["GhostOrb","FreezingTemps","GhostWriting"],"HatesNoise",50.0,30.0,315.0,475.0,1.15,0.34,0.45,90.0,false],
+[139,"Weerwolf van Nederweert","DutchFolklore","Limburgse & Kempische Weerwolf-Sagen","De vervloekte gedaanteverwisselaar uit Limburgse volksverhalen die bij volle maan met een riem een wolfachtige gedaante aanneemt.","Explosieve, dierlijke jager die met ongekende snelheid op zichtlijn afsprint.","Hoogste zichtlijn-versnelling in zijn categorie en agressieve aanvalskracht.","Laat altijd duidelijke UV-klauwafdrukken achter op deuren.",["EMF5","UVFingerprints","DOTSProjector"],"LineOfSightSprinter",60.0,32.0,370.0,575.0,1.40,0.30,0.35,90.0,false],
+[140,"Roggemoeder","DutchFolklore","Achterhoekse & Twentse Oogstfolklore","De mysterieuze velddemon uit de Achterhoek die zich tussen het hoge koren verschuilt en iedereen grijpt die onvoorzichtig haar domein betreedt.","Wacht geduldig in haar favoriete kamer en slaat genadeloos toe zodra een speler te dichtbij komt.","Extreem gevaarlijk binnen haar eigen kamer met snelle aanvalsreactie.","Verlaat haar favoriete kamer bijna nooit om op andere verdiepingen te jagen.",["UVFingerprints","GhostWriting","DOTSProjector"],"IsolatedHunter",50.0,30.0,340.0,510.0,1.10,0.32,0.45,90.0,false],
+[141,"Lange Wapper","DutchFolklore","Antwerpse & Schelde-Folklore","De reusachtige, gedaanteverwisselende plaaggeest die 's nachts boven huizen en straten uittorent en dronkaards en nachtbrakers de stuipen op het lijf jaagt.","Kan van formaat en snelheid wisselen afhankelijk van de grootte van de kamer waarin hij loopt.","In grote hallen en open ruimtes is hij razendsnel en niet te missen.","In krappe kamers en gangen beweegt hij onhandig en traag.",["EMF5","SpiritBox","DOTSProjector"],"MimicBehavior",55.0,32.0,360.0,530.0,1.50,0.30,0.35,90.0,false],
+[142,"Heilige Evermarus-Schim","DutchFolklore","Limburgse & Maaslandse Sagen (Rutten / Tongeren)","De eeuwenoude pelgrimsschaduw uit het Maasland die in stille kapellen en oude hoeves rondwaart en reageert op bezweringen.","Zeer gevoelig voor rituele voorwerpen; reageert heftig op Crucifixen en Smudge Sticks.","Veroorzaakt sterke EMF-pieken en schrijft uitgebreide boodschappen in het boek.","Houdt van stilte; harde geluiden en drukte dwingen hem in de aanval.",["EMF5","FreezingTemps","GhostWriting"],"HatesNoise",50.0,30.0,315.0,475.0,1.25,0.28,0.45,110.0,false],
+[143,"Zwart Water-Geest","DutchFolklore","Peel- & Venlo-Sagen (Zwart Water)","De verdronken ridders en monniken van het Zwart Water bij Venlo, waar volgens de sage nog altijd klokken onder het donkere water luiden.","Laat spookachtige bel- en watergeluiden horen op de Parabolic Mic en trekt sanity omlaag.","Combinatie van ijskoude temperatuur en sterke water-interacties.","Relatief lage wandelsnelheid op droge bovenverdiepingen.",["SpiritBox","GhostOrb","FreezingTemps"],"WaterBound",50.0,32.0,315.0,480.0,1.30,0.36,0.45,90.0,false],
+[144,"Vuurman van Friesland","DutchFolklore","Friese Wouden & Veen-Sagen","Een brandende, zwevende gedaante uit de Friese Wouden die 's nachts langs sloten en paden raast en wie hem uitdaagt achtervolgt tot aan de voordeur.","Reageert direct op provocatie en stemgeluid met een razendsnelle achtervolging.","Zodra spelers zijn naam noemen of hem uitdagen via Spirit Box, schiet zijn woede omhoog.","Zolang niemand hem uitdaagt blijft hij op veilige afstand.",["EMF5","SpiritBox","GhostOrb"],"HatesNoise",60.0,30.0,365.0,540.0,1.55,0.32,0.30,90.0,false]
+,[145,"De Zwarte Kaat","DutchFolklore","Noord-Brabantse Kempen (Hapert / Bladel)","De beruchte heksenleider van de Brabantse Kempen die volgens de sage na haar dood nog altijd bij de Heksenboom over de heide waart.","Vervloekt spelers die haar kamer betreden en trekt hun sanity razendsnel omlaag in het donker.","Hoge sanity-drain en agressieve reactie op stemgeluid via de Spirit Box.","Smudge Sticks en brandende kaarsen breken haar vloek onmiddellijk.",["SpiritBox","GhostWriting","FreezingTemps"],"LightAverse",55.0,32.0,330.0,495.0,1.35,0.38,0.45,100.0,false],
+[146,"De Vuige Bruidegom van Rozendaal","DutchFolklore","Rozendaal & Velp (Kasteel Rosendael)","De rusteloze schim rond de Bedriegertjes en de oude toren van Kasteel Rosendael, waar verraad en verdronken liefde eeuwenlang echoën.","Manipuleert waterbronnen en deuren om onderzoekers van elkaar te scheiden.","Activeert automatisch kranen en laat duidelijke EMF 5- en UV-sporen achter.","Beweegt traag buiten vochtige ruimtes en kelders.",["EMF5","UVFingerprints","GhostOrb"],"WaterBound",50.0,30.0,320.0,485.0,1.35,0.30,0.45,90.0,false],
+[147,"De Witte Juffer van de Beekhuizerbeek","DutchFolklore","Velp & Rozendaal (Beekhuizerbeek)","De nevelachtige vrouwengestalte die bij schemering langs de sprengen en beken tussen Velp en Rozendaal zweeft en wandelaars het moeras in lokt.","Zweeft geruisloos langs waterbronnen en trekt de sanity van eenzame onderzoekers omlaag.","Geen hoorbare voetstappen tijdens events en sterke aantrekkingskracht op alleenstaande spelers.","Felle verlichting en groepsvorming houden haar volledig op afstand.",["GhostOrb","FreezingTemps","DOTSProjector"],"WaterBound",50.0,30.0,320.0,480.0,1.20,0.34,0.50,90.0,false],
+[148,"Mooi-Ann van Velp","DutchFolklore","Velp (Veluwezoom & Landgoed Biljoen)","De tragische verschijning uit de beroemde Velpse sage van Mooi-Ann, die bij schemering langs de Beekhuizerbeek en de lanen rond Kasteel Biljoen rondwaart.","Verschijnt als een heldere, bedrieglijke gestalte die spelers naar koude ruimtes lokt voordat zij toeslaat.","Haar manifestaties veroorzaken een snelle sanity-daling bij iedereen die direct naar haar kijkt.","Knippert zeer zichtbaar tijdens een hunt en is gevoelig voor Smudge Sticks.",["SpiritBox","UVFingerprints","GhostOrb"],"ShadowStalker",50.0,30.0,330.0,495.0,1.25,0.38,0.30,95.0,false],
+[149,"Barones van Kasteel Biljoen","DutchFolklore","Velp (Kasteel Biljoen, gesticht 1530)","De trotse adellijke schim uit de barokke torens en de grote zaal van Kasteel Biljoen in Velp, die nog altijd haar kunstschatten en huisvrede bewaakt.","Bewaakt haar favoriete kamer met jaloezie en gooit voorwerpen omver zodra spelers iets verplaatsen.","Elke aanraking van voorwerpen in haar kamer versnelt haar woede en volgende aanval.","Laat duidelijke Ghost Writing- en UV-sporen achter wanneer spelers kalm blijven.",["UVFingerprints","GhostWriting","DOTSProjector"],"PoltergeistThrower",50.0,30.0,320.0,485.0,1.45,0.30,0.45,90.0,false],
+[150,"Witte Wieven van de Ginkelse Heide","DutchFolklore","Ede (Ginkelse Heide & Oud-Reemst)","De nevelgeesten rond de prehistorische grafheuvels op de Ginkelse Heide bij Ede, waar bij grondmist gedaanten uit de heide oprijzen en reizigers omcirkelen.","Wordt sterker wanneer een grote groep spelers samenkomt en omhult de kamer met ijzige mist.","Zeer actief bij groepen van 4 of meer spelers en verlaagt de temperatuur razendsnel.","Verspreiden in kleine tweetallen en fel licht verminderen haar activiteit.",["SpiritBox","FreezingTemps","DOTSProjector"],"CrowdAgitated",55.0,32.0,335.0,505.0,1.35,0.35,0.55,90.0,false],
+[151,"De Wilde Jager van Ede","DutchFolklore","Ede & Veluwse Bossen","De vervloekte edelman uit de Gelderse sage die door zijn vader werd verdoemd om tot in de eeuwigheid met zijn meute honden door de Edese bossen te razen.","Onstuitbare, razendsnelle achtervolger die met het geblaf van spookhonden op zijn prooi afstormt.","Extreem hoge sprintsnelheid zodra hij een speler in het vizier krijgt.","Door het luide gehuil van zijn meute is zijn nadering van grote afstand hoorbaar.",["EMF5","UVFingerprints","DOTSProjector"],"LineOfSightSprinter",60.0,32.0,385.0,580.0,1.45,0.32,0.35,90.0,false],
+[152,"Veenlijk van de Blauwe Hel","DutchFolklore","Veenendaal (Binnenveld & De Blauwe Hel)","De rusteloze geest uit het moerassige Binnenveld tussen Veenendaal en Ede, waar turfstekers in het verraderlijke veen verdwenen en 's nachts lichtjes dansten.","Beweegt geruisloos over vochtige vloeren en kelders en trekt spelers met kou en duisternis mee.","Versnelt in onverlichte, koude ruimtes en laat ijzige voetsporen achter.","Felle zaklampen en verwarmde ruimtes vertragen hem aanzienlijk.",["GhostOrb","FreezingTemps","GhostWriting"],"ColdBlooded",50.0,32.0,295.0,520.0,1.25,0.32,0.45,90.0,false],
+[153,"Turfsteker van het Veen","DutchFolklore","Veenendaal (Veenendaalse Vaart & Grebbelinie)","De uitgeputte schim uit de oude Veenendaalse turfgraverijen die met zware klompen door gangen stampt en gereedschap door de ruimte slingert.","Zware fysieke poltergeist die zware objecten gooit en sterke EMF 5-pieken afgeeft.","Kan meerdere voorwerpen tegelijk wegslingeren wanneer spelers hem provoceren.","Lage basissnelheid waardoor teams hem tijdens een hunt makkelijk kunnen ontwijken.",["EMF5","UVFingerprints","GhostWriting"],"PoltergeistThrower",50.0,30.0,290.0,455.0,1.65,0.28,0.40,90.0,false],
+[154,"Spook van de Brummense Spookboerderij","DutchFolklore","Brummen (Oude IJsselstreek & Spookboerderij)","De beruchte klopgeest uit de oude boerderij-overleveringen van Brummen, bekend om onverklaarbare dierengeluiden, rammelende deuren en vliegend huisraad.","Extreem luidruchtige poltergeist die deuren laat klapperen en voorwerpen door de kamer smijt.","Hoogste interactiefrequentie met deuren en losse voorwerpen in zijn kamer.","In een lege kamer zonder losse items verliest hij vrijwel al zijn kracht.",["EMF5","SpiritBox","UVFingerprints"],"PoltergeistThrower",55.0,30.0,330.0,495.0,1.80,0.30,0.40,90.0,false],
+[155,"De Brummense Spookboom-Schim","DutchFolklore","Brummen & Voorst (De Spookboom)","De duistere verschijning gebonden aan de eeuwenoude Brummense Spookboom, waar volgens het volksgeloof koortsen, vloeken en nachtelijke schaduwen werden vastgeketend.","Klampt zich vast aan geïsoleerde spelers en laat de kamertemperatuur razendsnel dalen.","Veroorzaakt zware sanity-drain bij spelers die alleen door donkere gangen lopen.","Smudge Sticks en kaarsen verbreken zijn vloek onmiddellijk.",["UVFingerprints","FreezingTemps","DOTSProjector"],"IsolatedHunter",50.0,32.0,325.0,490.0,1.25,0.38,0.45,105.0,false],
+[156,"De Verzonken Kerk van de Kanonsdijk","DutchFolklore","Brummen & Zutphen (Kanonsdijk / IJssel)","Volgens de oude IJsselsage verzonk hier in de kerstnacht een kerk in de diepte; op stille nachten klinkt vanuit het water nog altijd klokgelui en gezang.","Laat spookachtige klok- en gezanggeluiden horen op de Parabolic Mic en beheerst waterbronnen.","Kan kranen openzetten en spelers met zijn gezang hypnotiseren en sanity aftappen.","Traag buiten zijn favoriete kamer en makkelijk te lokaliseren via audio.",["SpiritBox","GhostOrb","FreezingTemps"],"WaterBound",45.0,32.0,310.0,470.0,1.30,0.36,0.45,90.0,false],
+[157,"De Prinselijke Jager van Hof te Dieren","DutchFolklore","Dieren (Landgoed Hof te Dieren & Veluwezoom)","De rusteloze schim uit de verdwenen jachtslot-geschiedenis van Hof te Dieren, waar eeuwenlang vorsten op de Veluwezoom jaagden voordat het slot afbrandde.","Sluipende jager die vanuit donkere hoeken zijn doelwit bespiedt en met hoge snelheid toeslaat.","Sterke zichtlijn-versnelling in lange gangen en trappenhuizen.","Vreest open vuur en brandende kaarsen door de herinnering aan de slotbrand.",["EMF5","SpiritBox","DOTSProjector"],"FireFearing",55.0,30.0,345.0,535.0,1.30,0.30,0.40,95.0,false],
+[158,"Schipper van het Westervoortse Veer","DutchFolklore","Westervoort (IJssel- en Rijnmonding)","De zwijgzame veerman uit oude Westervoortse rivierverhalen die 's nachts bij mistige oversteken opduikt waar Rijn en IJssel splitsen.","Omhult zijn ruimte met koude riviermist en manipuleert deuren om spelers de weg te versperren.","Zeer actief in kelders en gangen en verlaagt de temperatuur merkbaar.","Gestaag, rustig looptempo tijdens een hunt.",["UVFingerprints","GhostOrb","FreezingTemps"],"WaterBound",50.0,30.0,315.0,475.0,1.25,0.32,0.45,90.0,false],
+[159,"De Ridder van de Magerhorst","DutchFolklore","Duiven (Havezate De Magerhorst)","De in harnas gestorven ridder van De Magerhorst in Duiven, die tijdens een kerstnacht in een dodelijk duel viel en wiens wraakzuchtige geest nog altijd rondwaart.","Zware, gepantserde krijger met hoorbaar metaalgekletter die deuren openbreekt en niet stopt.","Wordt niet vertraagd door gesloten binnendeuren en richt hoge sanity-schade aan.","Door het luide gekletter van zijn harnas en zwaard hoor je hem van ver aankomen.",["EMF5","FreezingTemps","GhostWriting"],"DoorManipulator",55.0,35.0,330.0,505.0,1.40,0.35,0.35,90.0,false],
+[160,"De Heer van De Ploen","DutchFolklore","Duiven (Havezate De Ploen)","De zwaargewonde rivaal uit Duiven wiens kasteel De Ploen na zijn duel op raadselachtige wijze afbrandde, en wiens schim eeuwig strijdt met De Magerhorst.","Vurige, onrustige verschijning die elektronica verstoort en razendsnel door kamers patrouilleert.","Hoge basissnelheid en frequente EMF 5-pieken bij elke interactie.","Kaarsen en Smudge Sticks jagen hem direct terug in de schaduwen.",["EMF5","SpiritBox","DOTSProjector"],"FireFearing",55.0,30.0,360.0,530.0,1.50,0.32,0.35,100.0,false],
+[161,"De Zwarte Ridder van Loenen","DutchFolklore","Loenen & Veluwezoom (Kasteel Ter Horst)","De in zwart harnas gehulde krijger uit oude Veluwse kronieken die 's nachts over de boswegen tussen Loenen en Dieren rijdt.","Zware, vastberaden achtervolger die deuren openbreekt en geen genade kent bij zichtlijn.","Hoge zichtlijn-versnelling en zware voetstappen die de sanity van omstanders aantasten.","Crucifixen en Smudge Sticks vertragen hem merkbaar.",["EMF5","UVFingerprints","FreezingTemps"],"DoorManipulator",55.0,34.0,335.0,520.0,1.40,0.34,0.40,90.0,false],
+[162,"De Monnik van Aduard","DutchFolklore","Groningen (Abdij van Aduard)","De zwijgzame cisterciënzer monnik uit de eeuwenoude abdijgeschiedenis die met een lantaarn door stenen gangen zweeft.","Communiceert intens via geschreven teksten en laat ijskoude plekken achter in stille gangen.","Schrijft zeer snel in het boek en verlaagt de kamertemperatuur razendsnel.","Zeer lage wandelsnelheid zolang spelers kalm en stil blijven.",["FreezingTemps","GhostWriting","DOTSProjector"],"HatesNoise",45.0,30.0,305.0,465.0,1.15,0.28,0.45,100.0,false],
+[163,"De Witte Dame van Bergh","DutchFolklore","'s-Heerenberg (Kasteel Huis Bergh)","De treurende witte schim op de kantelen en trappen van Kasteel Huis Bergh aan de Gelderse grens.","Zweeft geruisloos over trappen en bordessen en verschijnt plotseling achter spelers.","Geen voetstapgeluiden tijdens manifestaties en sterke sanity-drain bij oogcontact.","Felle zaklampen laten haar direct oplossen in de schaduwen.",["GhostOrb","FreezingTemps","DOTSProjector"],"ShadowStalker",50.0,30.0,320.0,480.0,1.25,0.35,0.50,90.0,false],
+[164,"Vrouw van Ameland","DutchFolklore","Ameland (Hollum / Rixt van het Oerd)","De vervloekte strandjutster Rixt van het Oerd die met een lantaarn schepen op de zandbanken lokte en haar eigen zoon op het strand vond.","Lokt spelers met misleidende lichtbollen en fluisteringen naar afgelegen kamers.","Hoge manifestatie-frequentie en sterke aantrekkingskracht op eenzame spelers.","Verliest haar snelheid zodra ze uit vochtige ruimtes wordt gelokt.",["SpiritBox","GhostOrb","FreezingTemps"],"WaterBound",50.0,32.0,325.0,490.0,1.35,0.36,0.45,90.0,false],
+[165,"De Rode Haan van Zutphen","DutchFolklore","Zutphen & Gelderse IJsselstreek","Het gevreesde vuur- en brandvoorteken uit oude Gelderse stadslegenden, aangekondigd door het gekraai van een spookachtige haan.","Onrustige, vurige entiteit die elektronica overbelast en lichten laat knipperen.","Hoge activiteit met elektrische apparaten en sterke EMF 5-uitslagen.","Kaarsen en Smudge Sticks remmen zijn woede-opbouw sterk af.",["EMF5","SpiritBox","GhostOrb"],"FireFearing",55.0,30.0,345.0,510.0,1.50,0.30,0.35,95.0,false],
+[166,"De Grebbe-Schim","DutchFolklore","Rhenen & Wageningen (Grebbeberg)","De stille wachters van de Grebbeberg en de Grebbelinie, waar in mistige nachten nog altijd schaduwen langs de oude wallen trekken.","Observeert spelers vanuit donkere hoeken en reageert op radiocommunicatie.","Sterke Spirit Box- en EMF-activiteit en hoge weerstand tegen onderbreking.","Lage basissnelheid waardoor spelers hem makkelijk kunnen ontwijken.",["EMF5","SpiritBox","DOTSProjector"],"SlowRelentless",50.0,32.0,310.0,475.0,1.25,0.30,0.45,90.0,false],
+[167,"De Klopgeest van Waardenburg","DutchFolklore","Betuwe (Kasteel Waardenburg / Faust-legende)","De beruchte poltergeist verbonden aan het kasteel van Doctor Faustus in Waardenburg, bekend om vliegende boeken en helse klopgeluiden.","Extreem actieve poltergeist die boeken, stoelen en voorwerpen met grote kracht door de kamer smijt.","Kan meerdere objecten tegelijk wegslingeren en schrijft agressief in het boek.","In een kamer zonder losse voorwerpen daalt zijn gevaar drastisch.",["EMF5","UVFingerprints","GhostWriting"],"PoltergeistThrower",55.0,30.0,335.0,500.0,1.85,0.32,0.40,90.0,false],
+[168,"Witte Juffer van Loevestein","DutchFolklore","Gelderland (Slot Loevestein)","De geest van een gevangene die nog altijd door de dikke muren en torens van Slot Loevestein dwaalt op zoek naar vrijheid.","Manipuleert deuren en grendels en laat duidelijke UV-handafdrukken op muren achter.","Sluit regelmatig deuren achter spelers om hen op te sluiten in kamers.","Korte huntduur en voorspelbaar looppatroon.",["UVFingerprints","FreezingTemps","GhostWriting"],"DoorManipulator",50.0,28.0,320.0,480.0,1.45,0.28,0.45,90.0,false],
+[169,"Geest van Mary King's Close","Folklore","Edinburgh, Schotland (17e Eeuw)","De rusteloze zielen uit de ondergrondse, dichtgemetselde steegjes van oud-Edinburgh, bekend om fluisteringen en aanrakingen in het donker.","Voelt zich thuis in krappe gangen en kelders en verlaagt de temperatuur razendsnel.","Extra hoge snelheid in smalle gangen en kelders.","Verliest zijn kracht in grote, open en goed verlichte hallen.",["SpiritBox","UVFingerprints","FreezingTemps"],"LightAverse",50.0,30.0,340.0,505.0,1.30,0.34,0.45,90.0,false],
+[170,"The Tower Raven Specter","Folklore","Tower of London, Engeland","De donkere schaduwgestalte uit de historische kerkers van de Tower of London, vergezeld van het gekras van raven en zware voetstappen.","Bewaakt zijn kamer met zware voetstappen en smijt deuren dicht bij indringers.","Hoge sanity-drain wanneer spelers langdurig in zijn kamer blijven.","Laat duidelijke EMF 5- en Ghost Writing-sporen achter.",["EMF5","GhostWriting","DOTSProjector"],"DoorManipulator",50.0,32.0,325.0,490.0,1.35,0.32,0.40,90.0,false],
+[171,"La Dame Blanche","Folklore","Franse & Normandische Kasteelfolklore","De beroemde Witte Vrouw uit Franse kasteellegenden die op bruggen en trappen verschijnt om onheil of verraad aan te kondigen.","Zweeft statig over trappen en reageert intens op menselijke stemmen.","Verhoogde manifestatiekans wanneer spelers praten in haar nabijheid.","Lage huntsnelheid en duidelijke D.O.T.S.-waarnemingen.",["SpiritBox","GhostOrb","DOTSProjector"],"HatesNoise",50.0,30.0,315.0,475.0,1.25,0.30,0.45,90.0,false],
+[172,"Draugr of Lindisfarne","Folklore","Northumbria, Engeland (793)","De geest van een gevallen Vikingkrijger aan de ruige Noordzeekust, gehuld in ijskoude zeenevel en strijdlust.","Agressieve jager die versnelt in koude kamers en voorwerpen met brute kracht wegslingert.","Sterke koude-uitstraling en snelle woede-opbouw.","Warmte en licht remmen zijn achtervolging af.",["EMF5","FreezingTemps","GhostWriting"],"ColdBlooded",55.0,32.0,330.0,515.0,1.40,0.34,0.40,90.0,false],
+[173,"Ankou","Folklore","Bretonse Mythologie (Frankrijk)","De gevreesde dienaar van de dood uit Bretagne die met zijn krakende dodenkar 's nachts de zielen van stervenden ophaalt.","Kiest bij aanvang één doelwit en achtervolgt die speler met onverbiddelijke precisie.","Zijn gekozen doelwit kan zich nauwelijks voor hem verbergen tijdens een hunt.","Negeert andere spelers volledig zolang zijn gekozen doelwit leeft.",["EMF5","FreezingTemps","DOTSProjector"],"IsolatedHunter",50.0,34.0,335.0,510.0,1.20,0.35,0.40,90.0,false],
+[174,"Cailleach","Folklore","Gaelische & Schotse Wintermythologie","De oeroude gesluierde winterheks uit Schotse en Ierse mythologie die stormen, vorst en duisternis over het land brengt.","Beheerst de temperatuur van het hele gebouw en bereikt topsnelheid in vrieskou.","Extreme snelheid in kamers onder het vriespunt.","Zeer traag in verwarmde ruimtes.",["GhostOrb","FreezingTemps","GhostWriting"],"ColdBlooded",50.0,32.0,285.0,550.0,1.25,0.32,0.45,90.0,false],
+[175,"Nuckelavee","Folklore","Orkney-eilanden, Schotland","Het meest gevreesde zeemonster uit de Schotse eilandenfolklore, een huidloze ruiter-entiteit die ziekte en verstikkende damp verspreidt.","Zeer gevaarlijke, snelle water- en kustentiteit die elektronica en spelers uitput.","Hoge basissnelheid en zware sanity-drain in zijn nabijheid.","Zoet water en Smudge Sticks dwingen hem op afstand.",["EMF5","UVFingerprints","FreezingTemps"],"WaterBound",60.0,34.0,365.0,540.0,1.45,0.38,0.35,90.0,false],
+[176,"Sluagh","Folklore","Schotse & Ierse Hooglanden","De rusteloze zwerm van onvergeven zielen die 's nachts als een donkere wolk door de lucht raast om eenzame slachtoffers mee te sleuren.","Verplaatst zich razendsnel tussen kamers en valt aan wanneer één speler achterblijft.","Kan onverwacht van favoriete kamer wisselen tijdens het contract.","Groepen spelers die dicht bij elkaar blijven houden de Sluagh op afstand.",["SpiritBox","GhostOrb","DOTSProjector"],"IsolatedHunter",55.0,30.0,370.0,535.0,1.45,0.32,0.40,90.0,false],
+[177,"Erlkönig","Folklore","Duitse & Deense Romantische Folklore","De duistere Elfenkoning uit Germaanse boslegenden die met zoete beloften en gefluister reizigers in het donker verleidt.","Gebruikt fluisterende Spirit Box-stemmen om spelers te lokken en trekt hun sanity leeg.","Hoge Spirit Box-activiteit en sterke sanity-drain in onverlichte kamers.","Felle verlichting breekt zijn betovering onmiddellijk.",["SpiritBox","GhostWriting","DOTSProjector"],"LightAverse",50.0,30.0,330.0,495.0,1.30,0.38,0.45,90.0,false],
+[178,"Krampus","Folklore","Alpen- & Centraal-Europese Winterfolklore","De gehoornde winterdemon uit de Alpen die met rammelende kettingen en roeden onruststokers straft in de donkere decembernachten.","Agressieve, zware achtervolger die deuren openbeukt en woedend wordt van lawaai.","Versnelt merkbaar wanneer spelers schreeuwen of voorwerpen omgooien.","Door zijn rammelende kettingen hoor je hem van grote afstand aankomen.",["EMF5","UVFingerprints","FreezingTemps"],"HatesNoise",60.0,34.0,355.0,530.0,1.50,0.35,0.35,90.0,false],
+[179,"Perchta","Folklore","Oostenrijkse & Zuid-Duitse Folklore","De mysterieuze wintergodin en geestverschijning uit de Alpen die tijdens de Twaalf Nachten huizen inspecteert op orde en stilte.","Straft teams die rommel maken of met spullen gooien, maar laat rustige teams met rust.","Hoge woede-opbouw wanneer spelers items op de grond gooien.","Blijft opvallend passief als het team netjes en rustig werkt.",["FreezingTemps","GhostWriting","DOTSProjector"],"PoltergeistThrower",45.0,30.0,325.0,490.0,1.25,0.30,0.45,90.0,false],
+[180,"Vodyanoy","Folklore","Slavische Rivier- & Molenfolklore","De oude watergeest uit Russische en Tsjechische volksverhalen die bij watermolens en diepe poelen huist en indringers omlaag trekt.","Beheerst waterleidingen, badkamers en kelders en laat koude sporen achter.","Verhoogde snelheid in vochtige ruimtes en frequente water-interacties.","Traag en onhandig op droge bovenverdiepingen.",["UVFingerprints","GhostOrb","FreezingTemps"],"WaterBound",50.0,32.0,320.0,485.0,1.35,0.30,0.45,90.0,false],
+[181,"Kikimora","Folklore","Slavische Huis- & Schaduwfolklore","Een kleine, onrustige huisgeest die achter kachels en in kelders leeft en 's nachts met tikkende en krassende geluiden bewoners wakker houdt.","Hyperactief met kleine voorwerpen, lichtschakelaars en deuren in donkere kamers.","Zeer hoog interactietempo waardoor bewijs snel verzameld kan worden.","Lage aanvalskracht en korte hunts.",["EMF5","SpiritBox","GhostWriting"],"DoorManipulator",45.0,26.0,330.0,480.0,1.75,0.25,0.45,90.0,false],
+[182,"Baba Yaga","Folklore","Slavische Bos- & Heksenfolklore","De raadselachtige, gevreesde bosheks uit Oost-Europese sprookjes die zowel wijsheid als vernietiging brengt aan wie haar domein betreedt.","Onvoorspelbare entiteit die spreuken lijkt uit te spreken via de Spirit Box en voorwerpen laat zweven.","Combineert poltergeist-worpen met zware sanity-drain.","Smudge Sticks en kaarsen houden haar op veilige afstand.",["SpiritBox","GhostOrb","GhostWriting"],"PoltergeistThrower",55.0,32.0,335.0,505.0,1.50,0.36,0.40,100.0,false],
+[183,"Muma Padurii","Folklore","Roemeense Bosmythologie","De 'Moeder van het Woud' uit Roemeense legenden die met klagende stemmen reizigers in het donker misleidt maar verdwaalden soms spaart.","Bootst menselijke stemmen en voetstappen na om spelers van elkaar te scheiden.","Kan valse stemgeluiden laten horen op grote afstand van haar positie.","Zeer voorspelbare rechte looproutes tijdens een hunt.",["SpiritBox","GhostOrb","DOTSProjector"],"MimicBehavior",50.0,30.0,325.0,490.0,1.35,0.30,0.45,90.0,false],
+[184,"Lamia","Folklore","Oudgriekse Mythologie","Een vervloekte gestalte uit de Griekse oudheid die in duistere grotten en ruïnes op haar prooi wacht en met sissende geluiden nadert.","Sluipende jager met hoge zichtlijn-snelheid die geïsoleerde spelers opzoekt.","Versnelt explosief zodra zij een speler in het vizier krijgt.","Felle zaklampen vertragen haar achtervolging.",["UVFingerprints","FreezingTemps","DOTSProjector"],"LineOfSightSprinter",55.0,32.0,345.0,550.0,1.30,0.34,0.40,90.0,false],
+[185,"Empusa","Folklore","Griekse Onderwereld-Folklore","Een gedaanteverwisselende demon uit het gevolg van Hekate die 's nachts reizigers besluipt met vlammende ogen.","Wisselt van zichtbaarheid en snelheid tijdens manifestaties en verstoort elektronica.","Kan tijdens een hunt plotseling versnellen wanneer elektronica in de buurt aan staat.","Schakel zaklampen uit om haar spoor te breken.",["EMF5","SpiritBox","DOTSProjector"],"LightEmpowered",55.0,30.0,340.0,535.0,1.35,0.32,0.40,90.0,false],
+[186,"Puca","Folklore","Ierse & Welshe Keltische Folklore","Een grillige, nachtelijke gedaanteverwisselaar uit Keltische verhalen die reizigers op wilde nachtelijke ritten meeneemt.","Zeer onvoorspelbare bewegingssnelheid en speelse maar gevaarlijke interacties.","Hoog interactietempo met deuren, lichten en losse items.","Korte huntduur en duidelijke bewijzen.",["EMF5","GhostOrb","DOTSProjector"],"MimicBehavior",50.0,26.0,355.0,510.0,1.65,0.25,0.40,90.0,false],
+[187,"Gwrach y Rhibyn","Folklore","Welshe Mythologie","De gevleugelde, mistige heks uit Wales die met lederen vleugels tegen ramen tikt en de naam roept van wie spoedig sterft.","Tikt op ramen, zweeft geruisloos door gangen en verlaagt de sanity met haar roep.","Geen hoorbare voetstappen en sterke sanity-drain bij manifestaties.","Lage basissnelheid tijdens een directe achtervolging.",["SpiritBox","UVFingerprints","FreezingTemps"],"ShadowStalker",50.0,30.0,310.0,470.0,1.25,0.36,0.45,90.0,false],
+[188,"Nachtkrabb","Folklore","Zuid-Duitse & Zwabische Folklore","Een grote, raafachtige nachtgeest uit Zuid-Duitse volksverhalen die kinderen en nachtbrakers meeneemt die na zonsondergang buiten blijven.","Voedt zich met duisternis; hoe donkerder het gebouw, hoe sneller en agressiever hij wordt.","Hoge basissnelheid wanneer de zekeringkast uit staat.","In goed verlichte gangen beweegt hij traag en aarzelend.",["UVFingerprints","GhostOrb","DOTSProjector"],"LightAverse",55.0,30.0,350.0,525.0,1.30,0.32,0.45,90.0,false],
+[189,"Aufhocker","Folklore","Duitse & Rijnlandse Folklore","Een sluipende schaduwgeest uit het Rijnland die reizigers op de rug springt en steeds zwaarder wordt bij elke stap.","Vertraagt spelers die zich in zijn directe nabijheid bevinden en trekt hun uithoudingsvermogen leeg.","Spelers binnen 5 meter kunnen moeilijk wegrennen tijdens een hunt.","Felle zaklampen en kaarsen verdrijven zijn zwaarte direct.",["EMF5","UVFingerprints","GhostWriting"],"IsolatedHunter",50.0,30.0,320.0,480.0,1.25,0.34,0.45,90.0,false],
+[190,"Huldufólk","Folklore","IJslandse & Faeröerse Folklore","Het 'Verborgen Volk' uit IJslandse sagen dat onzichtbaar naast de mensen leeft en woedend wordt wanneer zijn rustplaats wordt verstoord.","Bijna volledig onzichtbaar tot het moment van de aanval, maar zeer eerlijk met bewijzen.","Zeer lange onzichtbaarheidsfases tijdens het knipperen in een hunt.","Valt zelden aan zolang spelers niet in zijn kamer schreeuwen.",["GhostOrb","GhostWriting","DOTSProjector"],"ShadowStalker",40.0,28.0,325.0,485.0,1.15,0.25,0.85,90.0,false],
+[191,"Draug","Folklore","Noorse Kust- & Visserijfolklore","De geest van een verdronken zeeman in oliejas uit Noorse kustlegenden die in een halve boot vaart en storm voorspelt.","Laat zoute vochtsporen en vrieskou achter en is extreem actief rond badkamers en kelders.","Sterke water- en koude-interacties en hoge sanity-drain.","Traag in droge kamers.",["UVFingerprints","GhostOrb","FreezingTemps"],"WaterBound",50.0,32.0,315.0,480.0,1.30,0.34,0.45,90.0,false],
+[192,"Fossegrim","Folklore","Noorse Waterval-Folklore","Een mysterieuze watergeest bij watervallen en beken die betoverende vioolmuziek speelt om luisteraars het water in te lokken.","Produceert spookachtige muzikale tonen op de Parabolic Mic die spelers desoriënteren.","Verlaagt de sanity van spelers die zijn muziek opvangen via audio-apparatuur.","Relatief lage huntsnelheid.",["SpiritBox","GhostOrb","DOTSProjector"],"WaterBound",45.0,30.0,315.0,470.0,1.25,0.35,0.45,90.0,false],
+[193,"Mara of Nidaros","Folklore","Middeleeuws Noorwegen (Trondheim)","Een historische nachtgeest uit Noordse kronieken die slapende wachters met verstikkende visioenen kwelde.","Veroorzaakt zware visuele storingen en sanity-verlies in donkere kamers.","Jaagt al bij 60% sanity in het donker.","Verlichting in de kamer stopt haar agressie vrijwel volledig.",["SpiritBox","FreezingTemps","GhostWriting"],"LightAverse",60.0,30.0,325.0,485.0,1.25,0.36,0.50,90.0,false],
+[194,"Kuchisake-Kage","Yokai","Japanse Schaduw-Yokai Traditie","Een schaduwachtige variant uit Japanse stadslegenden die zich in spiegels en donkere gangen verschuilt tot iemand spreekt.","Reageert explosief op stemgeluid en sprint door lange gangen.","Hoge sprintsnelheid bij stemdetectie.","Stilte maakt hem vrijwel blind op afstand.",["SpiritBox","UVFingerprints","DOTSProjector"],"HatesNoise",60.0,28.0,355.0,545.0,1.35,0.32,0.40,90.0,false],
+[195,"Acheri","WorldFolklore","Noord-Indiase & Himalaya-Folklore","Een schaduwgeest uit de bergen die 's nachts afdaalt naar nederzettingen en wiens schaduw uitputting en kou brengt.","Laat een ijzige schaduw achter die spelers verzwakt en sanity aftapt.","Sterke koude-uitstraling en snelle sanity-drain.","Felle verlichting en vuur verdrijven haar direct.",["GhostOrb","FreezingTemps","DOTSProjector"],"LightAverse",50.0,30.0,320.0,480.0,1.20,0.36,0.45,90.0,false],
+[196,"El Silbón","WorldFolklore","Venezolaanse & Colombiaanse Llanos-Folklore","De 'Fluisteraar/Fluiter', een lange, magere gestalte die een onheilspellende melodie fluit; klinkt het fluiten dichtbij, dan is hij ver weg — klinkt het ver weg, dan staat hij naast je.","Misleidt spelers met omgekeerde geluidsafstand; hoe zachter zijn gefluit klinkt, hoe dichterbij hij is.","Verwart teams compleet over zijn werkelijke positie tijdens events en hunts.","Gemiddelde loopsnelheid zodra je hem visueel spot.",["EMF5","SpiritBox","GhostWriting"],"MimicBehavior",55.0,32.0,340.0,510.0,1.35,0.32,0.40,90.0,false],
+[197,"Patasola","WorldFolklore","Colombiaanse & Amazone-Folklore","Een gevreesde woudgeest die reizigers met een hulpeloze stem het diepe woud in lokt voordat ze haar ware, razendsnelle gestalte toont.","Gebruikt bedrieglijke Spirit Box-stemmen om spelers alleen naar donkere kamers te lokken.","Extreem snelle aanval op spelers die zich afzonderen van de groep.","Blijft op afstand bij grote groepen spelers.",["SpiritBox","UVFingerprints","DOTSProjector"],"IsolatedHunter",55.0,30.0,365.0,545.0,1.30,0.34,0.40,90.0,false],
+[198,"Sigbin","WorldFolklore","Filipijnse Mythologie","Een schaduwachtig nachtwezen dat achteruit loopt met zijn kop laag bij de grond en onzichtbaar voor gewone ogen blijft.","Beweegt onvoorspelbaar, is nauwelijks zichtbaar en laat sterke UV- en EMF-sporen achter.","Zeer korte zichtbaarheidsfases tijdens een hunt.","Korte huntduur van 25 seconden.",["EMF5","UVFingerprints","GhostOrb"],"ShadowStalker",50.0,25.0,345.0,500.0,1.35,0.30,0.80,90.0,false],
+[199,"Anhemsedevil2","DutchFolklore","Arnhemse Schaduw-Chronieken & Het Duivelshuis (Ultra-Rare)","Volgens geheime Arnhemse archieven die teruggaan tot de bouw van het Duivelshuis in 1543, ontwaakte onder de oude gewelven van Arnhem een tweede, veel oudere schaduwvorst: Anhemsedevil2. Waar gewone geesten gebonden zijn aan één kamer, beheerst deze entiteit de ziel van het gehele gebouw. Ooggetuigen spreken van een diepe, onheilspellende stilte vlak voordat alle lichten tegelijk doven, deuren uit zichzelf sluiten en een ijzige, rode gloed door de gangen trekt.","Uiterst zeldzame opper-entiteit die het hele gebouw beheerst, alle elektronica laat glitchen en zowel schaduw- als poltergeist-krachten combineert.","Kan over het hele gebouw tegelijk deuren manipuleren, elektronica verstoren en zijn snelheid opbouwen zodra hij een doelwit in het vizier heeft.","Een gecoördineerd team dat met Smudge Sticks, Crucifixen en kalme communicatie samenwerkt kan zijn jachtritme breken en zijn 3 bewijzen vastleggen.",["EMF5","SpiritBox","FreezingTemps"],"DoorManipulator",65.0,38.0,360.0,575.0,1.80,0.42,0.35,110.0,true],
+[200,"Neonbomber","ModernCryptid","Moderne Hoogspannings- & Cyber-Paranormale Anomalie (Ultra-Rare)","Neonbomber is een uiterst zeldzame, moderne energie-entiteit die voor het eerst werd vastgelegd tijdens nachtelijke metingen bij verlaten transformatorstations en ondergrondse bunkers. Volgens paranormale onderzoekers bestaat deze verschijning uit geconcentreerde elektromagnetische straling en verblindende neon-ontladingen. Waar Neonbomber verschijnt, slaan EMF-meters direct uit naar het maximum, springen lampen met een elektrische flits uit elkaar en laadt de entiteit zichzelf op aan elke zaklamp of camera die aan blijft staan.","Uiterst zeldzame hoogspannings-entiteit die zich oplaadt aan elektronica, verblindende EMF-schokgolven uitzendt en met bliksemsnelle sprints toeslaat.","Bereikt ongekende topsnelheid zodra spelers zaklampen, Spirit Boxen of meters ingeschakeld laten en kan elektronica in een straal van 25 meter overbelasten.","Wanneer het gehele team alle elektronische apparatuur uitschakelt en in het donker stilstaat, verliest Neonbomber zijn lading en vertraagt hij drastisch.",["EMF5","GhostOrb","DOTSProjector"],"LightEmpowered",65.0,35.0,350.0,610.0,1.95,0.40,0.25,110.0,true]
+];
+// PLAK HIER DEEL 2 (73 t/m 144) EN DEEL 3 (145 t/m 200)
+];
+function assignUniqueLoreEvidence(list) {
+  const allEv = new Array("EMF5","SpiritBox","UVFingerprints","GhostOrb","GhostWriting","FreezingTemps","DOTSProjector","SLSSkeleton","REMPodAlert","EVPRecording","OvilusWord","ThermalAnomaly");
+  const pool = new Array();
+  for (let i = 0; i < allEv.length - 2; i++) {
+    for (let j = i + 1; j < allEv.length - 1; j++) {
+      for (let k = j + 1; k < allEv.length; k++) {
+        pool.push({ ev: new Array(allEv.at(i), allEv.at(j), allEv.at(k)), used: false });
+      }
+    }
+  }
+
+  for (const g of list) {
+    let pref = "ThermalAnomaly";
+    if (g.trait === "ShadowStalker" || g.trait === "IsolatedHunter") pref = "SLSSkeleton";
+    else if (g.trait === "LightEmpowered" || g.trait === "PoltergeistThrower") pref = "REMPodAlert";
+    else if (g.trait === "HatesNoise" || g.trait === "MimicBehavior") pref = "EVPRecording";
+    else if (g.trait === "DoorManipulator" || g.trait === "CrowdAgitated") pref = "OvilusWord";
+
+    let bestIdx = -1, bestScore = -1;
+    for (let p = 0; p < pool.length; p++) {
+      if (pool.at(p).used) continue;
+      let score = 0;
+      for (const oldEv of g.baseEv) {
+        if (pool.at(p).ev.includes(oldEv)) score += 3;
+      }
+      if (pool.at(p).ev.includes(pref)) score += 4;
+      if (score > bestScore) { bestScore = score; bestIdx = p; }
+    }
+    if (bestIdx !== -1) {
+      pool.at(bestIdx).used = true;
+      g.evidence = pool.at(bestIdx).ev;
+    } else {
+      g.evidence = g.baseEv;
+    }
+  }
+}
+
+function getSecretNote(g) {
+  if (g.name === "Anhemsedevil2") {
+    return {
+      title: "Geheim Archief #1543: Het Duivelshuis",
+      content: "Wanneer alle deuren in het pand tegelijk sluiten en een rode gloed verschijnt, sta je oog in oog met de Schaduwvorst van Arnhem. Blijf in beweging en gebruik direct Smudge Sticks."
+    };
+  }
+  if (g.name === "Neonbomber") {
+    return {
+      title: "Veldlogboek #99: Hoogspannings-Anomalie",
+      content: "Deze entiteit voedt zich met batterijen en zaklampen. Schakel onmiddellijk ALLE elektronische apparatuur uit zodra de meters uitslaan!"
+    };
+  }
+  return {
+    title: "Onderzoeksnotitie: " + g.name,
+    content: g.weakness
+  };
+}
+
+const GHOSTS = RAW_GHOSTS.map(r => ({
+  id: r.at(0), name: r.at(1), category: r.at(2), culture: r.at(3), lore: r.at(4),
+  behavior: r.at(5), strength: r.at(6), weakness: r.at(7), baseEv: r.at(8),
+  trait: r.at(9), threshold: r.at(10), duration: r.at(11), speed: r.at(12),
+  losSpeed: r.at(13), actMult: r.at(14), sanityDrain: r.at(15), blinkInt: r.at(16),
+  smudgeSec: r.at(17), ultraRare: r.at(18), evidence: new Array()
+}));
+assignUniqueLoreEvidence(GHOSTS);
+
+let activeCategory = 'ALL';
+let showSecrets = false;
+let evState = {};
+let filteredList = new Array();
+let currentIndex = 0;
+
+function initUI() {
+  const evContainer = document.getElementById('evidenceButtons');
+  Object.entries(EVIDENCE_LABELS).forEach(([key, label]) => {
+    const btn = document.createElement('button');
+    btn.className = 'ev-btn';
+    btn.id = 'ev_' + key;
+    btn.innerHTML = '<span>' + label + '</span><span id="st_' + key + '"></span>';
+    btn.onclick = () => cycleEvidence(key);
+    evContainer.appendChild(btn);
+  });
+
+  const toolsContainer = document.getElementById('toolsListContainer');
+  REAL_WORLD_TOOLS.forEach(([tName, tDesc]) => {
+    const div = document.createElement('div');
+    div.className = 'tool-card';
+    div.innerHTML = '<strong>' + tName + ':</strong> ' + tDesc;
+    toolsContainer.appendChild(div);
+  });
+
+  renderList();
+}
+
+function cycleEvidence(key) {
+  if (!evState[key]) evState[key] = 'inc';
+  else if (evState[key] === 'inc') evState[key] = 'exc';
+  else delete evState[key];
+
+  const btn = document.getElementById('ev_' + key);
+  const st = document.getElementById('st_' + key);
+  btn.className = 'ev-btn' + (evState[key] === 'inc' ? ' included' : evState[key] === 'exc' ? ' excluded' : '');
+  st.textContent = evState[key] === 'inc' ? '✓' : evState[key] === 'exc' ? '✗' : '';
+  renderList();
+}
+
+function resetFilters() {
+  evState = {};
+  Object.keys(EVIDENCE_LABELS).forEach(k => {
+    document.getElementById('ev_' + k).className = 'ev-btn';
+    document.getElementById('st_' + k).textContent = '';
+  });
+  document.getElementById('searchBox').value = '';
+  renderList();
+}
+
+function setCategory(cat, btnEl) {
+  document.getElementById('toolsGuideView').classList.remove('open');
+  document.getElementById('journalSpread').style.display = 'grid';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btnEl.classList.add('active');
+  activeCategory = cat;
+  renderList();
+}
+
+function toggleSecretArchive(btnEl) {
+  showSecrets = !showSecrets;
+  btnEl.textContent = showSecrets ? '🔓 Geheim Archief (Open)' : '🔒 Geheim Archief';
+  if (showSecrets) setCategory('ULTRA', btnEl);
+  else setCategory('ALL', document.querySelector('.tab-btn'));
+}
+
+function toggleToolsGuide(btnEl) {
+  const modal = document.getElementById('toolsGuideView');
+  const spread = document.getElementById('journalSpread');
+  const isOpen = modal.classList.toggle('open');
+  spread.style.display = isOpen ? 'none' : 'grid';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (isOpen) btnEl.classList.add('active');
+}
+
+function renderList() {
+  const query = document.getElementById('searchBox').value.toLowerCase().trim();
+  const incEv = Object.keys(evState).filter(k => evState[k] === 'inc');
+  const excEv = Object.keys(evState).filter(k => evState[k] === 'exc');
+
+  filteredList = GHOSTS.filter(g => {
+    if (g.ultraRare && !showSecrets && activeCategory !== 'ULTRA') return false;
+    if (activeCategory === 'ULTRA' && !g.ultraRare) return false;
+    if (activeCategory !== 'ALL' && activeCategory !== 'ULTRA' && g.category !== activeCategory) return false;
+    if (query && !g.name.toLowerCase().includes(query) && !g.culture.toLowerCase().includes(query) && !g.lore.toLowerCase().includes(query)) return false;
+    for (const e of incEv) if (!g.evidence.includes(e)) return false;
+    for (const e of excEv) if (g.evidence.includes(e)) return false;
+    return true;
+  });
+
+  document.getElementById('matchCountTitle').textContent = 'Mogelijke Entiteiten (' + filteredList.length + ')';
+  const listEl = document.getElementById('candidateList');
+  listEl.innerHTML = '';
+
+  filteredList.forEach((g, idx) => {
+    const item = document.createElement('div');
+    item.className = 'cand-item' + (idx === 0 ? ' active' : '');
+    item.innerHTML = '<span>#' + String(g.id).padStart(3,'0') + ' ' + g.name + '</span><span>' + (g.ultraRare ? '★' : '') + '</span>';
+    item.onclick = () => selectPage(idx);
+    listEl.appendChild(item);
+  });
+
+  currentIndex = 0;
+  renderPage();
+}
+
+function selectPage(idx) {
+  currentIndex = idx;
+  document.querySelectorAll('.cand-item').forEach((el, i) => {
+    el.classList.toggle('active', i === idx);
+  });
+  renderPage();
+}
+
+function renderPage() {
+  const pageEl = document.getElementById('dossierPage');
+  if (filteredList.length === 0) {
+    pageEl.innerHTML = '<div style="padding:40px; text-align:center; color:var(--ink-muted);"><h2>Geen entiteiten gevonden</h2><p>Pas je bewijs-filters of zoekterm aan.</p></div>';
+    return;
+  }
+
+  const g = filteredList.at(currentIndex);
+  const pillsHtml = g.evidence.map(e => '<span class="pill">🔍 ' + (EVIDENCE_LABELS[e] || e) + '</span>').join('');
+  const note = getSecretNote(g);
+  const ultraTag = g.ultraRare ? '<span class="ultra-badge">ULTRA-RARE 1%</span>' : '';
+
+  pageEl.innerHTML =
+    '<div>' +
+      '<div class="page-header">' +
+        '<div>' +
+          '<h2 class="ghost-title">' + g.name + ultraTag + '</h2>' +
+          '<div class="ghost-meta">' + g.category + ' — ' + g.culture + '</div>' +
+        '</div>' +
+        '<div class="page-badge">Pagina ' + g.id + ' / 200</div>' +
+      '</div>' +
+      '<div class="evidence-pills">' + pillsHtml + '</div>' +
+      '<div class="lore-box"><h4>Oorsprong & Folklore</h4><div>' + g.lore + '</div></div>' +
+      '<div class="lore-box"><h4>Paranormaal Gedrag</h4><div>' + g.behavior + '</div></div>' +
+      '<div class="lore-box"><h4>Sterkte</h4><div>' + g.strength + '</div></div>' +
+      '<div class="lore-box"><h4>Zwakke Plek & Tegenspel</h4><div>' + g.weakness + '</div></div>' +
+      '<div class="secret-note-box"><strong>📜 ' + note.title + ':</strong> ' + note.content + '</div>' +
+      '<div class="stats-bar">' +
+        '<div>Aanvalsdrempel<strong>' + g.threshold + '% Sanity</strong></div>' +
+        '<div>Hunt Duur / Smudge<strong>' + g.duration + 's / ' + g.smudgeSec + 's</strong></div>' +
+        '<div>Snelheid (Basis / Zicht)<strong>' + (g.speed/100).toFixed(2) + ' / ' + (g.losSpeed/100).toFixed(2) + ' m/s</strong></div>' +
+        '<div>Activiteit / Drain / Blink<strong>' + g.actMult + 'x / ' + g.sanityDrain + '/s / ' + g.blinkInt + 's</strong></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="page-nav">' +
+      '<button class="nav-btn" onclick="selectPage(' + (currentIndex - 1) + ')" ' + (currentIndex === 0 ? 'disabled' : '') + '>◀ Vorige Pagina</button>' +
+      '<span>Dossier ' + (currentIndex + 1) + ' van ' + filteredList.length + ' in selectie</span>' +
+      '<button class="nav-btn" onclick="selectPage(' + (currentIndex + 1) + ')" ' + (currentIndex >= filteredList.length - 1 ? 'disabled' : '') + '>Volgende Pagina ▶</button>' +
+    '</div>';
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+initUI();
+</script>
+</body>
+</html>
