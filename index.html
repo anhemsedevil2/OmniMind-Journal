@@ -492,9 +492,9 @@ const I18N = {
     untranslated: "English translation of this entry is not available yet — showing the Dutch original."
   }
 };
-// English texts per entity: GHOSTS_EN[id] = { culture, lore, behavior, strength, weakness }
-// Missing fields / entries fall back to the Dutch original.
+// === START_GHOSTS_EN ===
 const GHOSTS_EN = {};
+// === END_GHOSTS_EN ===
 
 let lang = (navigator.language || 'nl').toLowerCase().startsWith('nl') ? 'nl' : 'en';
 try { const saved = localStorage.getItem('lang'); if (saved === 'nl' || saved === 'en') lang = saved; } catch (e) {}
